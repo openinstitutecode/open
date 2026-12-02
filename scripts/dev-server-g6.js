@@ -46,17 +46,17 @@ const links = {};
 for (const [k, [sub, extra]] of Object.entries(roles)) { const role = k === 'candidate2' ? 'candidate' : k; links[k] = t.jwt(sub, role, { amr: ['pwd', 'mfa'], ...(extra || {}) }); }
 const handler = createHandler(t.ctx);
 const demoEntries = [
-  { label: 'Candidate — S1', href: `/app/candidate.html?exam=EX1#token=${links.candidate}` },
-  { label: 'Candidate — S2', href: `/app/candidate.html?exam=EX1#token=${links.candidate2}` },
-  { label: 'Invigilator — inv1', href: `/app/invigilator.html?exam=EX1#token=${links.invigilator}` },
-  { label: 'Supervisor — sup1', href: `/app/invigilator.html?exam=EX1#token=${links.supervisor}` },
-  { label: 'Exam officer — eo1', href: `/app/invigilator.html?exam=EX1#token=${links.exam_officer}` },
-  { label: 'Reviewer — rev1', href: `/app/review.html#token=${links.reviewer}` },
-  { label: 'Support — sup2', href: `/app/support.html#token=${links.support}` },
+  { label: 'Candidate — S1', href: `/app/g1.html#token=${links.candidate}` },
+  { label: 'Candidate — S2', href: `/app/g1.html#token=${links.candidate2}` },
+  { label: 'Invigilator — inv1', href: `/app/g1.html#token=${links.invigilator}` },
+  { label: 'Supervisor — sup1', href: `/app/g1.html#token=${links.supervisor}` },
+  { label: 'Exam officer — eo1', href: `/app/g1.html#token=${links.exam_officer}` },
+  { label: 'Reviewer — rev1', href: `/app/g1.html#token=${links.reviewer}` },
+  { label: 'Support — sup2', href: `/app/g1.html#token=${links.support}` },
   { label: 'Registrar — reg1', href: `/app/g1.html#token=${links.registrar}` },
-  { label: 'Administrator — adm1', href: `/app/admin.html#token=${links.admin}` },
+  { label: 'Administrator — adm1', href: `/app/g1.html#token=${links.admin}` },
 ];
-const demoHtml = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MEASUR Proctoring demo</title><link rel="stylesheet" href="/app/app.css"><style>.demo-user{display:block;color:inherit;text-decoration:none}.demo-user strong{display:block}.demo-user span{display:block;color:var(--muted);font-size:.92rem}</style></head><body><header><h1>MEASUR Proctoring</h1></header><main><div class="banner warn" role="note"><strong>Development demo only.</strong> This sandbox uses seeded users and temporary tokens with in-memory data. Do not use it for real examinations or production sign-in.</div><h2>Choose a seeded demo user</h2><p>Each role opens its matching examination view for the sample exam EX1.</p><section class="grid" aria-label="Seeded demo users">${demoEntries.map(({ label, href }) => `<a class="card demo-user" href="${href}"><strong>${label}</strong><span>Open the ${label.split(' — ')[0].toLowerCase()} view</span></a>`).join('')}</section><p>Demo records reset when the server restarts. For production, use the institution portal and configured PostgreSQL service.</p></main></body></html>`;
+const demoHtml = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MEASUR Proctoring demo</title><link rel="stylesheet" href="/app/app.css"><style>.demo-user{display:block;color:inherit;text-decoration:none}.demo-user strong{display:block}.demo-user span{display:block;color:var(--muted);font-size:.92rem}</style></head><body><header><h1>MEASUR Proctoring</h1></header><main><div class="banner warn" role="note"><strong>Development demo only.</strong> This sandbox uses seeded users and temporary tokens with in-memory data. Do not use it for real examinations or production sign-in.</div><h2>Choose a seeded demo user</h2><p>Each account opens the full MEASUR workspace tailored to that role, with seeded EX1 data where relevant.</p><section class="grid" aria-label="Seeded demo users">${demoEntries.map(({ label, href }) => `<a class="card demo-user" href="${href}"><strong>${label}</strong><span>Open the ${label.split(' — ')[0].toLowerCase()} workspace</span></a>`).join('')}</section><p>Demo records reset when the server restarts. For production, use the institution portal and configured PostgreSQL service.</p></main></body></html>`;
 const server = http.createServer((req, res) => {
   const { pathname } = new URL(req.url, 'http://localhost');
   if (pathname === '/' || pathname === '/app' || pathname === '/app/') {

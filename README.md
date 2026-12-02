@@ -12,7 +12,7 @@ Every feature code is its own service in `src/services/<area>/PRO-<CODE>.*.js`; 
 
 ## Local demo
     node --experimental-sqlite --no-warnings scripts/dev-server-g6.js 4300
-Open `http://localhost:4300` for the seeded role picker. It runs on in-memory SQLite and uses temporary demo tokens; do not expose it for real exams or use it in production.
+Open `http://localhost:4300` for the seeded role picker. Each account enters its dedicated G1 workspace at `/app/g1.html`. It runs on in-memory SQLite and uses temporary demo tokens; do not expose it for real exams or use it in production.
 
 ## Test / register
     npm test               # SQLite (node:sqlite), 77 tests
