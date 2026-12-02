@@ -1,0 +1,83 @@
+/* MEASUR Proctoring frontend, Batch G1: administrator styles. Shared card, table and form styles cover this module. */
+.admin-code {
+  font-family: var(--font-mono);
+}
+.config-diff {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-4);
+}
+.config-diff pre {
+  margin: 0;
+  padding: var(--s-3);
+  background: var(--surface-2);
+  border-radius: var(--r-sm);
+  overflow: auto;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 20px;
+}
+.flag-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: var(--s-3);
+  align-items: center;
+  padding: var(--s-3) 0;
+  border-bottom: 1px solid var(--line);
+}
+.flag-row:last-child {
+  border-bottom: 0;
+}
+.health-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.health-dot[data-status="ok"] {
+  background: var(--ok);
+}
+.health-dot[data-status="warn"] {
+  background: var(--warn);
+}
+.health-dot[data-status="bad"] {
+  background: var(--bad);
+}
+.typed-phrase {
+  font-family: var(--font-mono);
+  padding: var(--s-1) var(--s-2);
+  background: var(--surface-2);
+  border-radius: var(--r-sm);
+}
+@media (max-width: 800px) {
+  .config-diff {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* risk heat map */
+.risk-wrap { display: grid; grid-template-columns: auto 1fr; grid-template-rows: 1fr auto; gap: 8px; align-items: center; }
+.risk-axis { color: var(--muted, #52625c); font-size: 0.85rem; }
+.risk-axis-y { writing-mode: vertical-rl; transform: rotate(180deg); justify-self: center; }
+.risk-axis:last-child { grid-column: 2; text-align: right; }
+.risk-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; max-width: 520px; }
+.risk-cell { aspect-ratio: 1; display: grid; place-items: center; border-radius: 6px; color: #fff; font-size: 1.1rem; }
+.risk-low { background: #1E7B4A; opacity: 0.85; }
+.risk-mid { background: #F2C46D; color: #14201C; }
+.risk-high { background: #B3261E; }
+.big-number { font: 600 2rem/1 Fraunces, Georgia, serif; margin: 0; }
+
+/* status wall */
+.admin-wall:fullscreen { background: var(--canvas, #F6F5F1); padding: 32px; overflow: auto; }
+.wall-grid-admin { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.wall-card { border-radius: 14px; padding: 18px; border: 2px solid var(--line, #d6dbd8); background: #fff; display: grid; gap: 6px; }
+.wall-card h3 { margin: 0; font: 600 1.1rem Fraunces, Georgia, serif; }
+.wall-card p { margin: 0; }
+.wall-state { font-size: 1.25rem; font-weight: 600; }
+.wall-ok { border-color: #1E7B4A; }
+.wall-ok .wall-state { color: #1E7B4A; }
+.wall-warn { border-color: #8A5300; background: #FFF6E0; }
+.wall-warn .wall-state { color: #8A5300; }
+.wall-bad { border-color: #B3261E; background: #FCEBE9; }
+.wall-bad .wall-state { color: #B3261E; }
+.wall-info { border-color: #1D5FA8; }

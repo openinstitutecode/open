@@ -1,0 +1,99 @@
+/* G6 administrator screens. Tokens come from g1.css; nothing here sets a colour of its own. */
+.g6-region { min-width: 0; }
+.g6-scroll { overflow-x: auto; max-width: 100%; }
+.g6-stack-tight { display: flex; flex-direction: column; gap: 2px; }
+.g6-needs { display: inline-flex; flex-wrap: wrap; gap: var(--s-1); }
+.g6-note { max-width: 70ch; margin: 0; }
+.g6-actions-row { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+.g6-panel-title { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-3); }
+.g6-panel-title h3 { margin: 0; }
+.g6-panel-tools { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.g6-gauges { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: var(--s-5); }
+.g6-gauge { display: grid; gap: var(--s-2); }
+.g6-gauge-head { display: flex; justify-content: space-between; gap: var(--s-3); flex-wrap: wrap; }
+.g6-gauge-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); }
+.g6-findings { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
+.g6-finding { display: flex; align-items: flex-start; gap: var(--s-3); padding: var(--s-3) var(--s-4); border-radius: var(--r-sm); border: 1px solid var(--line); background: var(--surface); }
+.g6-finding-warn { background: var(--warn-bg); border-color: var(--warn); }
+.g6-finding-bad { background: var(--bad-bg); border-color: var(--bad); }
+.g6-finding > span { overflow-wrap: anywhere; min-width: 0; }
+.g6-clean { display: flex; align-items: center; gap: var(--s-2); margin: 0; color: var(--ok); font-weight: 600; }
+.g6-verdict { display: flex; align-items: center; gap: var(--s-3); margin: 0; }
+.g6-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: var(--s-3); }
+.g6-fact { display: grid; gap: 2px; padding: var(--s-3) var(--s-4); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
+.g6-fact-value { font-size: 1.25rem; overflow-wrap: anywhere; }
+.g6-fact-warn { background: var(--warn-bg); border-color: var(--warn); }
+.g6-fact-bad { background: var(--bad-bg); border-color: var(--bad); }
+.g6-fact-ok { background: var(--ok-bg); border-color: var(--ok); }
+.g6-order { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: var(--s-3); }
+.g6-order li { display: inline-flex; align-items: center; gap: var(--s-2); padding: var(--s-2) var(--s-3); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
+.g6-order-n { display: inline-grid; place-items: center; min-width: 1.6rem; height: 1.6rem; border-radius: 999px; background: var(--ink); color: var(--surface); font-size: 0.8rem; font-weight: 700; }
+.g6-diagram { max-width: none; height: auto; }
+.g6-node rect { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.5; }
+.g6-node-infrastructure rect { fill: var(--surface-2); }
+.g6-node-provider rect { stroke-dasharray: 4 3; }
+.g6-node-title { font-size: 12px; font-weight: 600; fill: var(--ink); }
+.g6-node-kind { font-size: 10px; fill: var(--ink-2); }
+.g6-edge { stroke: var(--ink-2); stroke-width: 1.5; }
+.g6-edge-may { stroke-dasharray: 5 4; opacity: 0.8; }
+.g6-arrow { fill: var(--ink-2); }
+@media (max-width: 40rem) {
+  .g6-gauges { grid-template-columns: 1fr; }
+  .g6-finding { flex-direction: column; gap: var(--s-2); }
+}
+.g6-wrap { overflow-wrap: anywhere; }
+.g6-narrow { max-width: 36rem; }
+.g6-plain { margin: 0; padding-left: 1.1em; display: grid; gap: var(--s-1); }
+.g6-filter-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: var(--s-4); align-items: end; }
+.g6-check { display: flex; align-items: center; gap: var(--s-2); min-height: 44px; }
+.g6-pick-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
+.g6-pick-row { width: 100%; justify-content: flex-start; text-align: left; overflow-wrap: anywhere; }
+.g6-diff { margin: 0; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.g6-diff-add { background: var(--ok-bg); text-decoration: underline; }
+.g6-diff-del { background: var(--bad-bg); text-decoration: line-through; }
+.g6-preview { border: 1px solid var(--line-strong); border-radius: var(--r-md); background: var(--surface-2); padding: var(--s-4); display: grid; gap: var(--s-2); }
+.g6-preview-subject { margin: 0; font-weight: 700; }
+.g6-preview-body { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.g6-pairs { display: grid; grid-template-columns: max-content 1fr; gap: var(--s-1) var(--s-5); margin: 0; }
+.g6-pairs dt { color: var(--ink-2); }
+.g6-pairs dd { margin: 0; font-weight: 600; }
+.g6-ids summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+.g6-switches { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: var(--s-4); }
+.g6-cover { display: grid; gap: var(--s-3); min-width: 40rem; }
+.g6-cover-row { display: grid; grid-template-columns: 13rem 1fr auto; gap: var(--s-4); align-items: center; }
+.g6-cover-who { display: grid; gap: 2px; }
+.g6-strip { width: 100%; height: 22px; }
+.g6-covered { fill: var(--ok); opacity: 0.35; }
+.g6-covered-part { fill: var(--ok); opacity: 0.35; }
+.g6-gap { fill: var(--bad); }
+.g6-tick { stroke: var(--surface); stroke-width: 1; }
+.g6-escalation { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: var(--s-4); }
+.g6-steps { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-3); }
+.g6-steps li { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); padding: var(--s-3); border: 1px solid var(--line); border-radius: var(--r-md); }
+.g6-step-main { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.g6-run { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-3); }
+.g6-run-step { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); padding: var(--s-3) var(--s-4); border: 1px solid var(--line); border-radius: var(--r-md); }
+.g6-run-done { background: var(--ok-bg); border-color: var(--ok); }
+.g6-run-next { border-color: var(--ink); border-width: 2px; }
+@media (max-width: 40rem) { .g6-cover-row { grid-template-columns: 1fr; } .g6-run-step, .g6-steps li { flex-direction: column; align-items: flex-start; } }
+.g6-promises { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: var(--s-4); }
+.g6-promise-nums { display: flex; justify-content: space-between; gap: var(--s-4); flex-wrap: wrap; }
+.g6-promise-nums > div { display: grid; gap: 2px; }
+.g6-big { font-size: 1.5rem; }
+.g6-tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--s-4); }
+.g6-key { margin-right: var(--s-2); }
+.g6-staff-list { display: grid; gap: var(--s-5); }
+.g6-staff-people { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
+.g6-staff-people li { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); flex-wrap: wrap; padding: var(--s-2) var(--s-3); border: 1px solid var(--line); border-radius: var(--r-md); }
+
+/* Rules for the g5-kit components (figures, notes, dialogs) copied here so the screens that supervisors, exam officers and reviewers load look right without the administrator stylesheet. */
+.g5-when { display: flex; flex-direction: column; gap: 2px; }
+.g5-ref, .g5-person { display: inline-flex; align-items: center; gap: var(--s-2); }
+.g5-ref code, .g5-person code { font-size: 0.85em; }
+.g5-row-actions { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.g5-figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: var(--s-3); margin: 0; }
+.g5-figure { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--s-3) var(--s-4); }
+.g5-figure dt { font-size: 0.85rem; color: var(--ink-2); }
+.g5-figure dd { margin: 0; font-size: 1.5rem; font-weight: 700; overflow-wrap: anywhere; }
+.g5-figure dd.small { font-size: 0.8rem; font-weight: 400; }
+.g6-over { color: var(--bad); font-weight: 600; }

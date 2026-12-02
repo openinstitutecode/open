@@ -1,0 +1,40 @@
+/* MEASUR Proctoring frontend, Batch G1: exam officer styles. Shared card, table and form styles cover this module. */
+.officer-hint {
+  color: var(--muted);
+}
+.officer-tile {
+  cursor: pointer;
+}
+.officer-tile:hover {
+  background: var(--surface-2);
+}
+.queue-score {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.emergency-panel {
+  border: 2px solid var(--bad);
+  border-radius: var(--r-md);
+  padding: var(--s-4);
+  background: var(--bad-bg);
+}
+.consequence-option {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--s-3);
+  padding: var(--s-3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+}
+.consequence-option[aria-checked="true"] {
+  border-color: var(--primary);
+  background: var(--primary-tint);
+}
+.governance-rule[data-on="0"] {
+  border-left: 6px solid var(--warn);
+}
+.governance-rule[data-on="1"] {
+  border-left: 6px solid var(--ok);
+}
+
+.reasons-preview { white-space: pre-wrap; font: 400 0.95rem/1.55 Figtree, system-ui, sans-serif; background: var(--mint, #E6F2EF); border-radius: 10px; padding: 14px; min-height: 160px; margin: 0; overflow-wrap: anywhere; }

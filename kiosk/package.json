@@ -1,0 +1,38 @@
+{
+  "name": "measur-kiosk",
+  "version": "1.0.0",
+  "description": "MEASUR enterprise proctoring kiosk: locked-down exam client (Electron + native hooks) for the MEASUR proctoring service",
+  "private": true,
+  "type": "module",
+  "main": "src/main/main.js",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "electron .",
+    "start:dev": "MEASUR_KIOSK_DEV=1 electron .",
+    "test": "node --test --test-concurrency=1 --no-warnings tests/*.test.js",
+    "native:build": "node-gyp rebuild --directory=native",
+    "native:verify": "node scripts/verify-native.js",
+    "dev:server": "node --experimental-sqlite --no-warnings ../scripts/dev-server-kiosk.js",
+    "manifest": "node scripts/build-integrity-manifest.js",
+    "keys": "node scripts/gen-keys.js",
+    "sign:update": "node scripts/sign-update-manifest.js",
+    "lint:syntax": "node scripts/check-syntax.js"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^25.1.8",
+    "node-addon-api": "^8.3.0",
+    "node-gyp": "^11.0.0"
+  },
+  "build": {
+    "appId": "ke.ac.measur.kiosk",
+    "productName": "MEASUR Exam Kiosk",
+    "asar": true,
+    "asarUnpack": ["native/build/Release/*.node"],
+    "files": ["src/**", "build/**", "package.json", "native/build/Release/*.node"],
+    "protocols": [{ "name": "MEASUR Kiosk", "schemes": ["measur-kiosk"] }],
+    "mac": { "category": "public.app-category.education", "hardenedRuntime": true, "entitlements": "build/entitlements.mac.plist", "entitlementsInherit": "build/entitlements.mac.plist" },
+    "win": { "target": ["nsis"], "requestedExecutionLevel": "asInvoker" },
+    "nsis": { "oneClick": false, "perMachine": true }
+  }
+}

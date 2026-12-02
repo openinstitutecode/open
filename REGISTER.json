@@ -1,0 +1,3429 @@
+{
+ "summary": {
+  "total": 282,
+  "built": 208,
+  "blackbox": 72,
+  "partial": 2,
+  "unbuilt": 0,
+  "services": 277
+ },
+ "rows": [
+  {
+   "code": "PRO-CORE-001",
+   "area": "CORE",
+   "name": "Proctoring Service Architecture",
+   "desc": "Create a modular proctoring service with defined interfaces for the LMS, exam engine, identity verification, evidence storage and invigilation dashboard.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/core/PRO-CORE-001.architecture.js",
+   "tests": [
+    "governance-reports.test.js"
+   ]
+  },
+  {
+   "code": "PRO-CORE-002",
+   "area": "CORE",
+   "name": "Examination Security Profiles",
+   "desc": "Support configurable security profiles for low-stakes quizzes, continuous assessments, practical examinations and high-stakes examinations.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/core/PRO-CORE-002.profiles.js",
+   "tests": [
+    "streams-integrity.test.js",
+    "unit-network.test.js"
+   ]
+  },
+  {
+   "code": "PRO-CORE-003",
+   "area": "CORE",
+   "name": "Policy Inheritance",
+   "desc": "Inherit institution-wide defaults while allowing authorized departments and examination administrators to configure approved exceptions.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/core/PRO-CORE-003.policy-inheritance.js",
+   "tests": [
+    "seb-policy.test.js"
+   ]
+  },
+  {
+   "code": "PRO-CORE-004",
+   "area": "CORE",
+   "name": "Per-Exam Feature Selection",
+   "desc": "Enable or disable webcam, microphone, screen capture, secondary camera, lockdown browser and live invigilation independently.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/core/PRO-CORE-004.feature-toggles.js",
+   "tests": [
+    "streams-integrity.test.js"
+   ]
+  },
+  {
+   "code": "PRO-CORE-005",
+   "area": "CORE",
+   "name": "Candidate-Specific Policies",
+   "desc": "Apply approved accommodations, device restrictions and alternative verification arrangements to individual candidates.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/core/PRO-CORE-005.candidate-policies.js",
+   "tests": [
+    "seb-policy.test.js",
+    "session-ops.test.js"
+   ]
+  },
+  {
+   "code": "PRO-CORE-006",
+   "area": "CORE",
+   "name": "Proctoring Readiness Checklist",
+   "desc": "Generate a checklist of required equipment, permissions, software versions, connectivity and candidate identity checks.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/core/PRO-CORE-006.readiness-checklist.js",
+   "tests": [
+    "streams-integrity.test.js"
+   ]
+  },
+  {
+   "code": "PRO-CORE-007",
+   "area": "CORE",
+   "name": "Capability Detection",
+   "desc": "Detect which required features the current device, browser and operating system can actually support.",
+   "status": "blackbox",
+   "note": "BATCH 3: the browser-side code that completes this feature (public/proctor-probe.js, public/proctor-client.js) is now written but has NOT been run in any real browser, camera, phone or throttled network, so the whole feature is untested end to end. Earlier note: Server-side evaluation of a client-reported capability report, cross-checked against the User-Agent header. The in-browser probe (public/capability-probe.js) is written but has not been run on real devices/browsers in this batch, so reported values are unverified by device testing.",
+   "file": "src/services/core/PRO-CORE-007.capability-detection.js",
+   "tests": []
+  },
+  {
+   "code": "PRO-CORE-008",
+   "area": "CORE",
+   "name": "Graceful Degradation",
+   "desc": "Prevent an unsupported feature from being falsely reported as active; offer an approved alternative or block exam entry when policy requires it.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/core/PRO-CORE-008.graceful-degradation.js",
+   "tests": [
+    "streams-integrity.test.js"
+   ]
+  },
+  {
+   "code": "PRO-CORE-009",
+   "area": "CORE",
+   "name": "Policy Versioning",
+   "desc": "Store a versioned snapshot of the security policy used for each examination attempt.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/core/PRO-CORE-009.policy-snapshot.js",
+   "tests": [
+    "seb-policy.test.js"
+   ]
+  },
+  {
+   "code": "PRO-CORE-010",
+   "area": "CORE",
+   "name": "Proctoring Health Monitoring",
+   "desc": "Track service availability, event delivery, evidence upload health and monitoring-service errors.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/core/PRO-CORE-010.health-monitoring.js",
+   "tests": [
+    "streams-integrity.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SEB-001",
+   "area": "SEB",
+   "name": "SEB Compatibility",
+   "desc": "Detect supported SEB installations and verify compatibility with the examination configuration.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/seb/PRO-SEB-001.seb-detection.js",
+   "tests": [
+    "seb-policy.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SEB-002",
+   "area": "SEB",
+   "name": "Exam-Specific Configuration",
+   "desc": "Generate or distribute an appropriate \".seb\" configuration for each examination.",
+   "status": "blackbox",
+   "note": "Generates the .seb configuration from the frozen policy and signs/pins it by exam. NOT opened in a real Safe Exam Browser: key names were written from the SEB settings reference and must be verified against the SEB version you deploy (docs/SEB-GUIDE.md).",
+   "file": "src/services/seb/PRO-SEB-002.config-generator.js",
+   "tests": [
+    "seb-policy.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SEB-003",
+   "area": "SEB",
+   "name": "Secure Launch Workflow",
+   "desc": "Provide an exam launch link that guides candidates into the approved SEB configuration.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/seb/PRO-SEB-003.launch-link.js",
+   "tests": [
+    "seb-policy.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SEB-004",
+   "area": "SEB",
+   "name": "Browser Exam Key Verification",
+   "desc": "Validate the appropriate Browser Exam Key or supported Config Key according to the selected integration method.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/seb/PRO-SEB-004.key-verification.js",
+   "tests": [
+    "seb-policy.test.js",
+    "streams-integrity.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SEB-005",
+   "area": "SEB",
+   "name": "Server-Side Verification",
+   "desc": "Perform exam-client verification on the server; do not trust a client-side JavaScript flag as proof of lockdown.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/seb/PRO-SEB-005.server-verification.js",
+   "tests": [
+    "seb-policy.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SEB-006",
+   "area": "SEB",
+   "name": "Version Policy",
+   "desc": "Define supported SEB versions and approved operating systems per examination.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/seb/PRO-SEB-006.version-policy.js",
+   "tests": [
+    "seb-policy.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SEB-007",
+   "area": "SEB",
+   "name": "URL Allowlisting",
+   "desc": "Restrict navigation to explicitly approved examination resources where supported.",
+   "status": "blackbox",
+   "note": "Allow-list decisions are server-side and tested; the browser guard cancels non-allow-listed links and fails closed if the server cannot be asked (tested in Chromium). Real Safe Exam Browser was not available, so SEB-side enforcement has not been run. The in-page guard (public/lockdown-client.js) runs in a real Chromium page and is tested there; the page cannot stop OS-level capture, other applications, or a user who disables scripts, so SEB or an OS control remains the backstop.",
+   "file": "src/services/seb/PRO-SEB-007.url-allowlist.js",
+   "tests": [
+    "lockdown-policy.test.js",
+    "unit-network.test.js",
+    "e2e/identity-lockdown.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SEB-008",
+   "area": "SEB",
+   "name": "Navigation Restrictions",
+   "desc": "Configure permitted tabs, windows, pop-ups, back navigation and external links using SEB's supported settings.",
+   "status": "blackbox",
+   "note": "Navigation controls (new window, back/forward, address bar, reload) are decided server-side; the page blocks window.open and keys and reports them (tested in Chromium). Real Safe Exam Browser was not available, so SEB-side enforcement has not been run. The in-page guard (public/lockdown-client.js) runs in a real Chromium page and is tested there; the page cannot stop OS-level capture, other applications, or a user who disables scripts, so SEB or an OS control remains the backstop.",
+   "file": "src/services/seb/PRO-SEB-008.navigation-restrictions.js",
+   "tests": [
+    "lockdown-policy.test.js",
+    "e2e/identity-lockdown.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SEB-009",
+   "area": "SEB",
+   "name": "Clipboard Policy",
+   "desc": "Apply appropriate restrictions on copying, pasting and clipboard access.",
+   "status": "blackbox",
+   "note": "Copy, cut, paste and the context menu are cancelled in the page and audited (tested in Chromium; clipboard contents are never read or sent). Real Safe Exam Browser was not available, so SEB-side enforcement has not been run. The in-page guard (public/lockdown-client.js) runs in a real Chromium page and is tested there; the page cannot stop OS-level capture, other applications, or a user who disables scripts, so SEB or an OS control remains the backstop.",
+   "file": "src/services/seb/PRO-SEB-009.clipboard-policy.js",
+   "tests": [
+    "lockdown-policy.test.js",
+    "e2e/candidate-flow.test.js",
+    "e2e/identity-lockdown.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SEB-010",
+   "area": "SEB",
+   "name": "Printing Restrictions",
+   "desc": "Disable printing where the examination policy and platform support it.",
+   "status": "blackbox",
+   "note": "Ctrl/Cmd+P and window.print() are intercepted and audited in the page (tested in Chromium). Real Safe Exam Browser was not available, so SEB-side enforcement has not been run. The in-page guard (public/lockdown-client.js) runs in a real Chromium page and is tested there; the page cannot stop OS-level capture, other applications, or a user who disables scripts, so SEB or an OS control remains the backstop.",
+   "file": "src/services/seb/PRO-SEB-010.printing-restrictions.js",
+   "tests": [
+    "lockdown-policy.test.js",
+    "e2e/candidate-flow.test.js",
+    "e2e/identity-lockdown.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SEB-011",
+   "area": "SEB",
+   "name": "Download and Upload Policy",
+   "desc": "Control permitted file transfers using supported SEB settings and the LMS assessment policy.",
+   "status": "blackbox",
+   "note": "File choice and drops are judged by name, size and type only and the input is cleared when refused (tested in Chromium). Real Safe Exam Browser was not available, so SEB-side enforcement has not been run. The in-page guard (public/lockdown-client.js) runs in a real Chromium page and is tested there; the page cannot stop OS-level capture, other applications, or a user who disables scripts, so SEB or an OS control remains the backstop.",
+   "file": "src/services/seb/PRO-SEB-011.transfer-policy.js",
+   "tests": [
+    "lockdown-policy.test.js",
+    "e2e/identity-lockdown.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SEB-012",
+   "area": "SEB",
+   "name": "Prohibited Application Policy",
+   "desc": "Configure supported restrictions on unauthorized applications and operating-system interactions.",
+   "status": "blackbox",
+   "note": "Process-name comparison against the policy list is tested with reported lists. A browser cannot list processes: this needs SEB or a native agent to report them, and a hostile client can omit entries. Not run with a real client.",
+   "file": "src/services/seb/PRO-SEB-012.prohibited-apps.js",
+   "tests": [
+    "lockdown-policy.test.js",
+    "unit-network.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SEB-013",
+   "area": "SEB",
+   "name": "Screen-Capture Controls",
+   "desc": "Apply supported capture restrictions and disclose their limitations; do not claim every external recording method is blocked.",
+   "status": "blackbox",
+   "note": "PrintScreen is detected and reported in the page (tested in Chromium); screen recording and mirroring by other software cannot be seen from a web page. Needs SEB/OS controls. Not run with a real client.",
+   "file": "src/services/seb/PRO-SEB-013.screen-capture-controls.js",
+   "tests": [
+    "lockdown-policy.test.js",
+    "e2e/identity-lockdown.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SEB-014",
+   "area": "SEB",
+   "name": "Virtual Machine Policy",
+   "desc": "Apply supported environment-integrity checks where available, with a documented exception process for legitimate assistive or institutional environments.",
+   "status": "blackbox",
+   "note": "Virtual-machine decision logic is tested with reported traits. VM detection needs SEB or a native agent; a web page cannot reliably see it. Not run with a real client.",
+   "file": "src/services/seb/PRO-SEB-014.virtual-machine-policy.js",
+   "tests": [
+    "lockdown-policy.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SEB-015",
+   "area": "SEB",
+   "name": "Secure Session Exit",
+   "desc": "Define approved exam exit, timeout, crash recovery and administrator-assisted termination procedures.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/seb/PRO-SEB-015.secure-exit.js",
+   "tests": [
+    "streams-integrity.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SEB-016",
+   "area": "SEB",
+   "name": "Configuration Integrity",
+   "desc": "Detect configuration mismatches and reject unauthorized or obsolete examination configurations.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/seb/PRO-SEB-016.config-integrity.js",
+   "tests": [
+    "seb-policy.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SEB-017",
+   "area": "SEB",
+   "name": "SEB Failure Handling",
+   "desc": "Record unsupported versions, launch errors and failed verification without silently downgrading a mandatory lockdown examination to an ordinary browser.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/seb/PRO-SEB-017.failure-handling.js",
+   "tests": [
+    "seb-policy.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SEB-018",
+   "area": "SEB",
+   "name": "Device-Specific Instructions",
+   "desc": "Provide tested Windows, macOS and supported mobile-device instructions.",
+   "status": "blackbox",
+   "note": "Candidate instructions are generated per operating system from the policy (docs/SEB-GUIDE.md has the operator steps). The steps were NOT checked against current releases of SEB on each OS, and the Swahili text has not been reviewed by a Swahili-speaking examiner.",
+   "file": "src/services/seb/PRO-SEB-018.device-instructions.js",
+   "tests": [
+    "lockdown-policy.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SEB-019",
+   "area": "SEB",
+   "name": "Integration Testing",
+   "desc": "Test supported SEB versions against login, exam entry, question navigation, autosave and final submission.",
+   "status": "blackbox",
+   "note": "The recorder and release-readiness calculation are tested: results per SEB version, operating system and stage (login, exam entry, question navigation, autosave, final submission), the required matrix, and which cells are still missing. NO Safe Exam Browser has been run against this system by this code or by the author of this batch; every cell starts as \"not_run\" and only a person who runs SEB on real devices can turn one green.",
+   "file": "src/services/qa/PRO-SEB-019.seb-integration-testing.js",
+   "tests": [
+    "batch3-governance-qa.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SEB-020",
+   "area": "SEB",
+   "name": "SEB Audit Events",
+   "desc": "Record launch verification, configuration identifiers, client version, exit events and verification failures.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/seb/PRO-SEB-020.seb-audit.js",
+   "tests": [
+    "streams-integrity.test.js"
+   ]
+  },
+  {
+   "code": "PRO-CAM-001",
+   "area": "CAM",
+   "name": "Webcam Preflight",
+   "desc": "Test camera availability, permission, frame delivery and image quality before the examination.",
+   "status": "blackbox",
+   "note": "BATCH 3: the browser-side code that completes this feature (public/proctor-probe.js, public/proctor-client.js) is now written but has NOT been run in any real browser, camera, phone or throttled network, so the whole feature is untested end to end. Earlier note: Evaluates measurements the candidate's browser reports (permission, resolution, frame rate, brightness, frames received) against fixed minimums and the policy's webcam mode. The measurements are self-reported and no browser client exists in this batch, so the probe itself has not run on real cameras. A failed check is advice to the candidate; it is not an accusation.",
+   "file": "src/services/streams/PRO-CAM-001.webcam-preflight.js",
+   "tests": [
+    "devices-identity.test.js",
+    "e2e/candidate-flow.test.js"
+   ]
+  },
+  {
+   "code": "PRO-CAM-002",
+   "area": "CAM",
+   "name": "Camera Selection",
+   "desc": "Allow the candidate to select an available camera where supported.",
+   "status": "blackbox",
+   "note": "BATCH 3: the browser-side code that completes this feature (public/proctor-probe.js, public/proctor-client.js) is now written but has NOT been run in any real browser, camera, phone or throttled network, so the whole feature is untested end to end. Earlier note: Validates the chosen camera against the list the client says is available, flags device names typical of virtual-camera software and records every change. Device names are reported by the browser and can be renamed or spoofed, so a name match is a reason for human review, not proof; no match is not proof of a real camera.",
+   "file": "src/services/streams/PRO-CAM-002.camera-selection.js",
+   "tests": [
+    "devices-identity.test.js"
+   ]
+  },
+  {
+   "code": "PRO-CAM-003",
+   "area": "CAM",
+   "name": "Live Webcam Stream",
+   "desc": "Display the candidate's camera feed to authorized invigilators.",
+   "status": "blackbox",
+   "note": "Signalling, authorisation, viewer limits, audit and policy gating are implemented and tested with synthetic SDP: candidate publishes through an HTTP mailbox, an authorised invigilator joins with a 2-minute scoped credential, access ends the moment an assignment ends. The WebRTC transport itself (public/media-publisher.js, public/invigilator-wall.js) has NOT been run in a real browser or across real NATs/TURN; no frame has ever been streamed by this code. A TURN server is needed for candidates behind strict firewalls.",
+   "file": "src/services/streams/PRO-CAM-003.live-webcam-stream.js",
+   "tests": [
+    "batch3-media-ai.test.js",
+    "e2e/consoles.test.js"
+   ]
+  },
+  {
+   "code": "PRO-CAM-004",
+   "area": "CAM",
+   "name": "Candidate Preview",
+   "desc": "Show the candidate what the camera captures before starting.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/streams/PRO-CAM-004.candidate-preview.js",
+   "tests": [
+    "batch3-media-ai.test.js"
+   ]
+  },
+  {
+   "code": "PRO-CAM-005",
+   "area": "CAM",
+   "name": "Face Presence Detection",
+   "desc": "Estimate whether a face is visible in the camera frame.",
+   "status": "blackbox",
+   "note": "The state machine is real and tested: a majority vote over the last three model outputs decides present/absent, transitions are recorded once, and the review summary reports ratios, never images. The detection itself comes from a client or external model (PRO-AI-001); this repository ships none, and the browser estimator (public/face-detector.js) has NOT been run on a camera. Presence is an estimate and is wrong for dark skin tones, low light, masks, glare and unusual angles unless evaluated per device and group (PRO-AI-013, PRO-QA-012).",
+   "file": "src/services/streams/PRO-CAM-005.face-presence.js",
+   "tests": [
+    "batch3-media-ai.test.js"
+   ]
+  },
+  {
+   "code": "PRO-CAM-006",
+   "area": "CAM",
+   "name": "Face Count Detection",
+   "desc": "Flag frames in which multiple faces are detected for human review.",
+   "status": "blackbox",
+   "note": "Face-count aggregation and the review-priority rules are tested with simulated indicators. The client detector that produces face counts uses the browser FaceDetector API, which is absent in the Chromium used for testing, so it was never run on real video.",
+   "file": "src/services/streams/PRO-CAM-006.face-count.js",
+   "tests": []
+  },
+  {
+   "code": "PRO-CAM-007",
+   "area": "CAM",
+   "name": "Face Visibility Events",
+   "desc": "Record prolonged camera obstruction or the apparent absence of a face.",
+   "status": "blackbox",
+   "note": "Gaze/head-pose aggregation is tested with simulated indicators. No client detector for pose runs here (FaceDetector API unavailable in the test browser); never run on real video.",
+   "file": "src/services/streams/PRO-CAM-007.face-visibility.js",
+   "tests": []
+  },
+  {
+   "code": "PRO-CAM-008",
+   "area": "CAM",
+   "name": "Camera Occlusion Detection",
+   "desc": "Detect likely obstruction, sustained darkness or major camera-view changes.",
+   "status": "blackbox",
+   "note": "BATCH 3: the browser-side code that completes this feature (public/proctor-probe.js, public/proctor-client.js) is now written but has NOT been run in any real browser, camera, phone or throttled network, so the whole feature is untested end to end. Earlier note: Detects sustained darkness / flat frames from luma statistics (mean, std-dev) that the client computes from its video frames; the server cannot independently decode live video. Major scene-change detection is not implemented. The client-side luma sampler (public/proctor-client.js) has not been run on real cameras in this batch.",
+   "file": "src/services/streams/PRO-CAM-008.occlusion.js",
+   "tests": []
+  },
+  {
+   "code": "PRO-CAM-009",
+   "area": "CAM",
+   "name": "Camera Disconnection Alerts",
+   "desc": "Record unexpected loss of the camera stream and recovery.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/streams/PRO-CAM-009.camera-disconnect.js",
+   "tests": [
+    "streams-integrity.test.js"
+   ]
+  },
+  {
+   "code": "PRO-CAM-010",
+   "area": "CAM",
+   "name": "Camera Quality Monitoring",
+   "desc": "Track resolution, frame delivery, lighting conditions and usability.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/streams/PRO-CAM-010.camera-quality.js",
+   "tests": [
+    "streams-integrity.test.js"
+   ]
+  },
+  {
+   "code": "PRO-CAM-011",
+   "area": "CAM",
+   "name": "Configurable Sampling",
+   "desc": "Configure appropriate capture or analysis intervals according to examination risk, device capacity and privacy policy.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/streams/PRO-CAM-011.sampling.js",
+   "tests": [
+    "identity-privacy.test.js"
+   ]
+  },
+  {
+   "code": "PRO-CAM-012",
+   "area": "CAM",
+   "name": "Camera Health Timeline",
+   "desc": "Show camera interruptions, warnings and recovery periods on the attempt timeline.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/streams/PRO-CAM-012.camera-health-timeline.js",
+   "tests": [
+    "governance-reports.test.js"
+   ]
+  },
+  {
+   "code": "PRO-CAM-013",
+   "area": "CAM",
+   "name": "Authorized Snapshot Capture",
+   "desc": "Capture policy-defined still images with transparent notice and controlled retention.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/evidence/PRO-CAM-013.snapshots.js",
+   "tests": [
+    "e2e/candidate-flow.test.js"
+   ]
+  },
+  {
+   "code": "PRO-CAM-014",
+   "area": "CAM",
+   "name": "Evidence Timestamping",
+   "desc": "Associate captured evidence with server-validated session times and event identifiers.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/evidence/PRO-CAM-014.timestamping.js",
+   "tests": [
+    "streams-integrity.test.js"
+   ]
+  },
+  {
+   "code": "PRO-CAM-015",
+   "area": "CAM",
+   "name": "Camera Preview Recovery",
+   "desc": "Allow candidates to restore a permitted camera selection after a technical interruption.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/streams/PRO-CAM-015.preview-recovery.js",
+   "tests": [
+    "batch3-media-ai.test.js"
+   ]
+  },
+  {
+   "code": "PRO-2CAM-001",
+   "area": "2CAM",
+   "name": "Secondary Camera Support",
+   "desc": "Support an additional camera independently of the primary webcam.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/streams/PRO-2CAM-001.secondary-camera.js",
+   "tests": [
+    "batch3-camera-recording.test.js"
+   ]
+  },
+  {
+   "code": "PRO-2CAM-002",
+   "area": "2CAM",
+   "name": "Device Capability Check",
+   "desc": "Determine whether the selected client supports two simultaneous camera inputs.",
+   "status": "blackbox",
+   "note": "BATCH 3: the browser-side code that completes this feature (public/proctor-probe.js, public/proctor-client.js) is now written but has NOT been run in any real browser, camera, phone or throttled network, so the whole feature is untested end to end. Earlier note: Evaluates a capability report sent by the paired second device (camera access, back camera, resolution, battery, orientation, browser) and gives plain advice. Self-reported by the phone; the phone page that produces the report does not exist in this batch.",
+   "file": "src/services/streams/PRO-2CAM-002.companion-capability.js",
+   "tests": [
+    "devices-identity.test.js"
+   ]
+  },
+  {
+   "code": "PRO-2CAM-003",
+   "area": "2CAM",
+   "name": "External USB Camera",
+   "desc": "Support compatible external USB cameras where the operating system and client permit access.",
+   "status": "blackbox",
+   "note": "Classification and registration logic is tested with synthetic device lists: it needs the browser to enumerate at least two distinct cameras, rejects virtual and phone-bridge software, registers the second camera as a device of this session and lets the primary browser publish it. Labels are only heuristics (browsers hide labels until permission and vendors name devices inconsistently), and NO real USB camera, hub or operating system has been tried; whether a given browser can open two cameras at once is unverified.",
+   "file": "src/services/streams/PRO-2CAM-003.usb-camera.js",
+   "tests": [
+    "batch3-camera-recording.test.js"
+   ]
+  },
+  {
+   "code": "PRO-2CAM-004",
+   "area": "2CAM",
+   "name": "Smartphone Secondary Camera",
+   "desc": "Permit a second smartphone to serve as a camera through a secure, authenticated companion session.",
+   "status": "blackbox",
+   "note": "Server workflow is tested with synthetic reports: pairing via PRO-2CAM-005, a phone-only check (mobile user agent, wake-lock, battery, orientation, rear camera), periodic phone telemetry with low-battery and unplugged warnings, and a readiness verdict. The phone web page (public/companion.js) has NOT been run on a real Android or iOS device; wake-lock support, camera permission persistence and background throttling differ by phone and browser and are unverified.",
+   "file": "src/services/streams/PRO-2CAM-004.smartphone-camera.js",
+   "tests": [
+    "batch3-camera-recording.test.js"
+   ]
+  },
+  {
+   "code": "PRO-2CAM-005",
+   "area": "2CAM",
+   "name": "QR Device Pairing",
+   "desc": "Pair a secondary device using a short-lived QR code or pairing token.",
+   "status": "blackbox",
+   "note": "Pairing token, expiry and single use are tested. The QR image is generated in the page and decoded back to the URL with OpenCV, and a second Chromium context redeems it. NOT scanned with a real phone camera app or run in a real phone browser.",
+   "file": "src/services/streams/PRO-2CAM-005.qr-pairing.js",
+   "tests": [
+    "batch4-ops.test.js",
+    "qr.test.js",
+    "e2e/consoles.test.js"
+   ]
+  },
+  {
+   "code": "PRO-2CAM-006",
+   "area": "2CAM",
+   "name": "Device Ownership Confirmation",
+   "desc": "Display the identity of the paired device and its intended camera role.",
+   "status": "blackbox",
+   "note": "Ownership statement and invigilator countersignature are tested, and the candidate page shows the confirmation button when a phone connects (tested in Chromium). Not run with a real phone. It is a declaration, not proof of ownership.",
+   "file": "src/services/streams/PRO-2CAM-006.device-ownership.js",
+   "tests": [
+    "devices-identity.test.js"
+   ]
+  },
+  {
+   "code": "PRO-2CAM-007",
+   "area": "2CAM",
+   "name": "Independent Camera Streams",
+   "desc": "Track the primary and secondary streams independently.",
+   "status": "blackbox",
+   "note": "Secondary stream registration, health and the invigilator console view are tested; the phone side ran only in a second Chromium context with a fake camera, not on a real phone.",
+   "file": "src/services/streams/PRO-2CAM-007.streams.js",
+   "tests": []
+  },
+  {
+   "code": "PRO-2CAM-008",
+   "area": "2CAM",
+   "name": "Secondary Camera Placement Guide",
+   "desc": "Display institution-configured positioning instructions for the desk, workspace or permitted surrounding area.",
+   "status": "built",
+   "note": "The Swahili text of the guide and diagram labels has not been reviewed by a Swahili-speaking examiner.",
+   "file": "src/services/streams/PRO-2CAM-008.placement-guide.js",
+   "tests": [
+    "batch4-ops.test.js"
+   ]
+  },
+  {
+   "code": "PRO-2CAM-009",
+   "area": "2CAM",
+   "name": "Placement Preview",
+   "desc": "Allow the candidate and invigilator to confirm that the intended area is visible before starting.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/streams/PRO-2CAM-009.placement-preview.js",
+   "tests": [
+    "batch3-camera-recording.test.js"
+   ]
+  },
+  {
+   "code": "PRO-2CAM-010",
+   "area": "2CAM",
+   "name": "Multi-Camera Dashboard",
+   "desc": "Display both feeds together for authorized live invigilators.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/streams/PRO-2CAM-010.multi-camera-dashboard.js",
+   "tests": [
+    "devices-identity.test.js",
+    "e2e/consoles.test.js"
+   ]
+  },
+  {
+   "code": "PRO-2CAM-011",
+   "area": "2CAM",
+   "name": "Stream Synchronization",
+   "desc": "Associate both camera streams with the same examination session and a consistent event timeline.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/streams/PRO-2CAM-011.stream-synchronization.js",
+   "tests": [
+    "batch3-camera-recording.test.js"
+   ]
+  },
+  {
+   "code": "PRO-2CAM-012",
+   "area": "2CAM",
+   "name": "Secondary Camera Loss Alerts",
+   "desc": "Record loss of the additional feed independently of primary-camera status.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/streams/PRO-2CAM-012.secondary-loss.js",
+   "tests": [
+    "streams-integrity.test.js"
+   ]
+  },
+  {
+   "code": "PRO-2CAM-013",
+   "area": "2CAM",
+   "name": "Reconnection Workflow",
+   "desc": "Allow secure re-pairing following an approved network or device interruption.",
+   "status": "blackbox",
+   "note": "Re-pairing workflow (up to 3 fresh tokens, each recorded) is tested server-side and the candidate page can request a new code. Whether a real phone reconnects after sleeping or losing network was not tested.",
+   "file": "src/services/streams/PRO-2CAM-013.reconnection.js",
+   "tests": [
+    "devices-identity.test.js"
+   ]
+  },
+  {
+   "code": "PRO-2CAM-014",
+   "area": "2CAM",
+   "name": "Camera Role Configuration",
+   "desc": "Define whether the second camera is mandatory, optional or restricted to selected examinations.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/streams/PRO-2CAM-014.camera-roles.js",
+   "tests": [
+    "batch3-camera-recording.test.js"
+   ]
+  },
+  {
+   "code": "PRO-2CAM-015",
+   "area": "2CAM",
+   "name": "Camera Evidence Linking",
+   "desc": "Link reviewable evidence from either camera to a common examination event.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/streams/PRO-2CAM-015.camera-evidence-linking.js",
+   "tests": [
+    "governance-reports.test.js"
+   ]
+  },
+  {
+   "code": "PRO-2CAM-016",
+   "area": "2CAM",
+   "name": "Camera Conflict Detection",
+   "desc": "Detect unsupported camera combinations, resource contention and incompatible device configurations.",
+   "status": "blackbox",
+   "note": "Conflict detection (camera already in use) is tested on reported device states. Real operating systems that lock a camera were not available.",
+   "file": "src/services/streams/PRO-2CAM-016.camera-conflicts.js",
+   "tests": []
+  },
+  {
+   "code": "PRO-2CAM-017",
+   "area": "2CAM",
+   "name": "Separate Device Audit",
+   "desc": "Record device pairing, disconnection, session changes and authorized replacement.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/streams/PRO-2CAM-017.device-audit.js",
+   "tests": [
+    "governance-reports.test.js"
+   ]
+  },
+  {
+   "code": "PRO-2CAM-018",
+   "area": "2CAM",
+   "name": "Privacy Boundaries",
+   "desc": "Ensure the second camera captures only the approved assessment area, avoiding unnecessary collection from private spaces.",
+   "status": "built",
+   "note": "The approved area and boundary text are enforced and shown; what the camera actually sees depends on how the person places it, which software cannot control.",
+   "file": "src/services/streams/PRO-2CAM-018.privacy-boundaries.js",
+   "tests": [
+    "batch4-ops.test.js"
+   ]
+  },
+  {
+   "code": "PRO-AUD-001",
+   "area": "AUD",
+   "name": "Microphone Preflight",
+   "desc": "Verify microphone availability and permissions.",
+   "status": "blackbox",
+   "note": "BATCH 3: the browser-side code that completes this feature (public/proctor-probe.js, public/proctor-client.js) is now written but has NOT been run in any real browser, camera, phone or throttled network, so the whole feature is untested end to end. Earlier note: Judges level samples (0..1 RMS) the browser reports: permission, a live signal, clipping and background noise. Only levels are used; no audio is sent. Self-reported and not exercised on real microphones in this batch.",
+   "file": "src/services/streams/PRO-AUD-001.microphone-preflight.js",
+   "tests": [
+    "devices-identity.test.js"
+   ]
+  },
+  {
+   "code": "PRO-AUD-002",
+   "area": "AUD",
+   "name": "Configurable Audio Monitoring",
+   "desc": "Enable audio collection only when required and disclosed by the examination policy.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/streams/PRO-AUD-002.audio-monitoring.js",
+   "tests": [
+    "batch3-camera-recording.test.js"
+   ]
+  },
+  {
+   "code": "PRO-AUD-003",
+   "area": "AUD",
+   "name": "Audio Activity Detection",
+   "desc": "Identify periods of unusually high audio activity without automatically classifying them as misconduct.",
+   "status": "blackbox",
+   "note": "BATCH 3: the browser-side code that completes this feature (public/proctor-probe.js, public/proctor-client.js) is now written but has NOT been run in any real browser, camera, phone or throttled network, so the whole feature is untested end to end. Earlier note: Aggregates client-computed RMS levels: flags sustained high activity for human review only. No speech recognition or speaker identification. Needs the client sampler, which has not been run on real devices in this batch.",
+   "file": "src/services/streams/PRO-AUD-003.audio-activity.js",
+   "tests": []
+  },
+  {
+   "code": "PRO-AUD-004",
+   "area": "AUD",
+   "name": "Speech Activity Events",
+   "desc": "Detect speech-like activity for review where permitted.",
+   "status": "blackbox",
+   "note": "BATCH 3: the browser-side code that completes this feature (public/proctor-probe.js, public/proctor-client.js) is now written but has NOT been run in any real browser, camera, phone or throttled network, so the whole feature is untested end to end. Earlier note: Stores when the client's voice-activity detector says speech-like sound began and ended (timestamps and level only; no audio, no words, no speaker identity). Detector accuracy is the client's and was not measured. Shown on the timeline as information; it never raises an alert by itself and is never a finding.",
+   "file": "src/services/streams/PRO-AUD-004.speech-activity.js",
+   "tests": [
+    "devices-identity.test.js"
+   ]
+  },
+  {
+   "code": "PRO-AUD-005",
+   "area": "AUD",
+   "name": "Multiple Speaker Indicators",
+   "desc": "Flag possible additional speakers for human review without asserting their identity.",
+   "status": "blackbox",
+   "note": "Speech-segment aggregation is tested with simulated frames. Speaker separation needs a model that is not part of this build; the energy-based segments are not evidence of a second person.",
+   "file": "src/services/streams/PRO-AUD-005.multiple-speakers.js",
+   "tests": [
+    "devices-identity.test.js"
+   ]
+  },
+  {
+   "code": "PRO-AUD-006",
+   "area": "AUD",
+   "name": "Audio Interruption Alerts",
+   "desc": "Record microphone loss, muting and recovery.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/streams/PRO-AUD-006.audio-interruption.js",
+   "tests": [
+    "streams-integrity.test.js"
+   ]
+  },
+  {
+   "code": "PRO-AUD-007",
+   "area": "AUD",
+   "name": "Audio Quality Monitoring",
+   "desc": "Identify excessive noise, clipping or an unusable audio feed.",
+   "status": "blackbox",
+   "note": "BATCH 3: the browser-side code that completes this feature (public/proctor-probe.js, public/proctor-client.js) is now written but has NOT been run in any real browser, camera, phone or throttled network, so the whole feature is untested end to end. Earlier note: Works on RMS level / peak / clipping ratio values computed in the client (Web Audio AnalyserNode); the server never receives or decodes audio here. Client sampler not run on real devices in this batch.",
+   "file": "src/services/streams/PRO-AUD-007.audio-quality.js",
+   "tests": []
+  },
+  {
+   "code": "PRO-AUD-008",
+   "area": "AUD",
+   "name": "Audio Evidence Retention",
+   "desc": "Apply exam-specific retention, access and deletion policies.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/streams/PRO-AUD-008.audio-evidence-retention.js",
+   "tests": [
+    "batch3-camera-recording.test.js"
+   ]
+  },
+  {
+   "code": "PRO-AUD-009",
+   "area": "AUD",
+   "name": "Live Audio Monitoring",
+   "desc": "Allow authorized invigilators to monitor audio during examinations that explicitly require it.",
+   "status": "blackbox",
+   "note": "Authorisation and privacy rules are implemented and tested with synthetic SDP: listening only where the exam policy sets microphone.liveMonitoring AND records a written justification, never for a candidate with an approved audio exemption (PRO-AUD-010), a 15-minute listening cap per join, every join/leave audited. The audio transport (public/media-publisher.js, getUserMedia audio over WebRTC) has NOT been run in a real browser; echo, mute and device-switch behaviour are unverified.",
+   "file": "src/services/streams/PRO-AUD-009.live-audio-monitoring.js",
+   "tests": [
+    "batch3-media-ai.test.js"
+   ]
+  },
+  {
+   "code": "PRO-AUD-010",
+   "area": "AUD",
+   "name": "Audio Accessibility Exceptions",
+   "desc": "Support candidates who require alternative arrangements because of disability, equipment limitations or approved accommodations.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/streams/PRO-AUD-010.audio-accessibility-exceptions.js",
+   "tests": [
+    "devices-identity.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SCR-001",
+   "area": "SCR",
+   "name": "Screen Capture Consent",
+   "desc": "Explain the screen-sharing requirements and obtain the required authorization before capture begins.",
+   "status": "blackbox",
+   "note": "BATCH 3: the browser-side code that completes this feature (public/proctor-probe.js, public/proctor-client.js) is now written but has NOT been run in any real browser, camera, phone or throttled network, so the whole feature is untested end to end. Earlier note: Records the candidate's separate, explicit \"I will share my screen\" step (with the surface they chose) in addition to the privacy-notice acknowledgement, and can require it before any screen metrics are accepted (policy screen.requireShareGrant). The browser's own sharing prompt is the real permission; this service only records what the client says happened. Off by default.",
+   "file": "src/services/streams/PRO-SCR-001.screen-share-consent.js",
+   "tests": [
+    "devices-identity.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SCR-002",
+   "area": "SCR",
+   "name": "Live Screen Sharing",
+   "desc": "Allow supported clients to share the designated examination display with authorized invigilators.",
+   "status": "blackbox",
+   "note": "Same signalling core as PRO-CAM-003 with screen-specific rules, tested with synthetic SDP: the screen policy must be on, the candidate must have recorded the separate screen-share grant when the policy requires one, and the shared surface must have been approved (PRO-SCR-010). The getDisplayMedia capture and WebRTC transport (public/media-publisher.js) have NOT been run in a real browser; SEB does not expose getDisplayMedia on every platform, so a screen feed from inside SEB is unverified.",
+   "file": "src/services/streams/PRO-SCR-002.live-screen-sharing.js",
+   "tests": [
+    "batch3-media-ai.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SCR-003",
+   "area": "SCR",
+   "name": "Screen Capture Recording",
+   "desc": "Record approved screen evidence for later review.",
+   "status": "blackbox",
+   "note": "Server side is tested: only when the policy sets screen.recording, segment registration against sealed encrypted screen evidence, strict sequence numbers, idempotent re-registration, gap detection with a technical event, and a coverage manifest. The browser recorder (MediaRecorder over the shared screen, chunked upload through the existing resumable evidence upload) is written in public/proctor-client.js but has NOT been run in a real browser; codecs, memory use on long exams and tab-throttling gaps are unverified. Recordings contain whatever is on the shared surface, including personal content.",
+   "file": "src/services/streams/PRO-SCR-003.screen-capture-recording.js",
+   "tests": [
+    "batch3-camera-recording.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SCR-004",
+   "area": "SCR",
+   "name": "Multi-Display Awareness",
+   "desc": "Detect additional displays only where supported by the client and operating system.",
+   "status": "blackbox",
+   "note": "BATCH 3: the browser-side code that completes this feature (public/proctor-probe.js, public/proctor-client.js) is now written but has NOT been run in any real browser, camera, phone or throttled network, so the whole feature is untested end to end. Earlier note: Compares the number of displays the client reports with the policy limit (screen.maxDisplays, default 1) and records the first report as the baseline. The browser exposes display count only on some platforms and the client can under-report, so this is an awareness signal for a human reviewer, never proof. Candidates with an approved assistive-technology accommodation may legitimately use a second display.",
+   "file": "src/services/streams/PRO-SCR-004.multi-display.js",
+   "tests": [
+    "devices-identity.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SCR-005",
+   "area": "SCR",
+   "name": "Display Configuration Changes",
+   "desc": "Record observable changes in screen-sharing or display configuration.",
+   "status": "blackbox",
+   "note": "BATCH 3: the browser-side code that completes this feature (public/proctor-probe.js, public/proctor-client.js) is now written but has NOT been run in any real browser, camera, phone or throttled network, so the whole feature is untested end to end. Earlier note: Compares each reported display layout with the previous one and records a display_change event with the difference (count and sizes only). Resizing a browser window or docking a laptop legitimately changes the layout, so a change is informational context for a human, not a violation. Depends on client reports.",
+   "file": "src/services/streams/PRO-SCR-005.display-changes.js",
+   "tests": [
+    "devices-identity.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SCR-006",
+   "area": "SCR",
+   "name": "Screen Stream Interruption",
+   "desc": "Record capture suspension, permission loss and recovery.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/streams/PRO-SCR-006.screen-interruption.js",
+   "tests": [
+    "streams-integrity.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SCR-007",
+   "area": "SCR",
+   "name": "Screen and Webcam Synchronization",
+   "desc": "Align screen events with camera and examination activity.",
+   "status": "built",
+   "note": "Pairs screen events with camera and audio events within a time window (default ±5 s) in the shared server-timestamped log. It does not align recorded video frames.",
+   "file": "src/services/streams/PRO-SCR-007.screen-webcam-sync.js",
+   "tests": [
+    "batch4-ops.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SCR-008",
+   "area": "SCR",
+   "name": "Full-Screen State Events",
+   "desc": "Record changes in the browser's full-screen state without treating them as definitive evidence of cheating.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/streams/PRO-SCR-008.fullscreen-state.js",
+   "tests": [
+    "governance-reports.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SCR-009",
+   "area": "SCR",
+   "name": "Focus Change Events",
+   "desc": "Record supported browser visibility and focus changes.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/streams/PRO-SCR-009.focus-changes.js",
+   "tests": [
+    "governance-reports.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SCR-010",
+   "area": "SCR",
+   "name": "Approved Screen Regions",
+   "desc": "Support policy-defined capture regions where technically supported.",
+   "status": "blackbox",
+   "note": "BATCH 3: the browser-side code that completes this feature (public/proctor-probe.js, public/proctor-client.js) is now written but has NOT been run in any real browser, camera, phone or throttled network, so the whole feature is untested end to end. Earlier note: Checks the kind of surface the candidate shared (whole monitor, one window or one browser tab) against the policy requirement (screen.requiredSurface, default whole monitor). It cannot see what a region contains, and the displaySurface value comes from the browser (Chromium only). Sharing less than required is flagged for human review, not blocked.",
+   "file": "src/services/streams/PRO-SCR-010.approved-surfaces.js",
+   "tests": [
+    "devices-identity.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SCR-011",
+   "area": "SCR",
+   "name": "Screen Evidence Bookmarks",
+   "desc": "Allow invigilators to bookmark relevant moments for subsequent review.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/streams/PRO-SCR-011.screen-bookmarks.js",
+   "tests": [
+    "governance-reports.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SCR-012",
+   "area": "SCR",
+   "name": "Evidence Capture Health",
+   "desc": "Show whether the screen feed is actually arriving, not merely whether sharing was requested.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/streams/PRO-SCR-012.capture-health.js",
+   "tests": [
+    "streams-integrity.test.js"
+   ]
+  },
+  {
+   "code": "PRO-INT-001",
+   "area": "INT",
+   "name": "Browser Capability Profile",
+   "desc": "Record the supported browser features required for the assessment.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/integrity/PRO-INT-001.browser-capability-profile.js",
+   "tests": [
+    "governance-reports.test.js"
+   ]
+  },
+  {
+   "code": "PRO-INT-002",
+   "area": "INT",
+   "name": "Session Integrity Token",
+   "desc": "Issue a short-lived, server-validated token for the examination session.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/integrity/PRO-INT-002.session-token.js",
+   "tests": [
+    "integrity-evidence.test.js",
+    "lifecycle.test.js"
+   ]
+  },
+  {
+   "code": "PRO-INT-003",
+   "area": "INT",
+   "name": "Session Heartbeat",
+   "desc": "Maintain a secure heartbeat to detect lost or expired sessions.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/integrity/PRO-INT-003.heartbeat.js",
+   "tests": [
+    "lifecycle.test.js",
+    "session-ops.test.js"
+   ]
+  },
+  {
+   "code": "PRO-INT-004",
+   "area": "INT",
+   "name": "Duplicate Session Detection",
+   "desc": "Flag simultaneous or conflicting sessions associated with the same attempt.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/integrity/PRO-INT-004.duplicate-sessions.js",
+   "tests": [
+    "streams-integrity.test.js"
+   ]
+  },
+  {
+   "code": "PRO-INT-005",
+   "area": "INT",
+   "name": "Device Session Binding",
+   "desc": "Associate the attempt with approved device-session information, subject to a documented replacement policy.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/integrity/PRO-INT-005.device-binding.js",
+   "tests": [
+    "streams-integrity.test.js"
+   ]
+  },
+  {
+   "code": "PRO-INT-006",
+   "area": "INT",
+   "name": "Client Version Verification",
+   "desc": "Record the client and browser versions relevant to security validation.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/integrity/PRO-INT-006.client-versions.js",
+   "tests": [
+    "streams-integrity.test.js"
+   ]
+  },
+  {
+   "code": "PRO-INT-007",
+   "area": "INT",
+   "name": "Network Change Events",
+   "desc": "Record significant connection changes and possible session disruption.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/integrity/PRO-INT-007.network-changes.js",
+   "tests": [
+    "streams-integrity.test.js"
+   ]
+  },
+  {
+   "code": "PRO-INT-008",
+   "area": "INT",
+   "name": "Suspicious Request Detection",
+   "desc": "Flag invalid assessment requests, unexpected sequence changes and unauthorized API access.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/integrity/PRO-INT-008.suspicious-requests.js",
+   "tests": [
+    "streams-integrity.test.js"
+   ]
+  },
+  {
+   "code": "PRO-INT-009",
+   "area": "INT",
+   "name": "Server-Side Timing",
+   "desc": "Enforce exam start, deadline and submission rules using server time.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/integrity/PRO-INT-009.server-timing.js",
+   "tests": [
+    "integrity-evidence.test.js"
+   ]
+  },
+  {
+   "code": "PRO-INT-010",
+   "area": "INT",
+   "name": "Request Replay Protection",
+   "desc": "Reject reused, expired or otherwise invalid session actions.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/integrity/PRO-INT-010.replay-protection.js",
+   "tests": [
+    "integrity-evidence.test.js",
+    "lifecycle.test.js"
+   ]
+  },
+  {
+   "code": "PRO-INT-011",
+   "area": "INT",
+   "name": "Exam Content Access Controls",
+   "desc": "Enforce authorization for question retrieval, answer submission and evidence access.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/integrity/PRO-INT-011.content-access.js",
+   "tests": [
+    "integrity-evidence.test.js"
+   ]
+  },
+  {
+   "code": "PRO-INT-012",
+   "area": "INT",
+   "name": "Tamper-Evident Event Logging",
+   "desc": "Store security events with integrity protections and restricted modification.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/integrity/PRO-INT-012.tamper-log.js",
+   "tests": [
+    "integrity-evidence.test.js"
+   ]
+  },
+  {
+   "code": "PRO-INT-013",
+   "area": "INT",
+   "name": "Risk-Based Integrity Checks",
+   "desc": "Apply additional checks to examinations with higher security requirements.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/integrity/PRO-INT-013.risk-based-checks.js",
+   "tests": [
+    "streams-integrity.test.js"
+   ]
+  },
+  {
+   "code": "PRO-INT-014",
+   "area": "INT",
+   "name": "Integrity Failure Workflow",
+   "desc": "Route detected failures into a configurable warning, pause or review process.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/integrity/PRO-INT-014.failure-workflow.js",
+   "tests": [
+    "streams-integrity.test.js"
+   ]
+  },
+  {
+   "code": "PRO-ID-001",
+   "area": "ID",
+   "name": "Pre-Exam Authentication",
+   "desc": "Require the institution's approved login and authentication process.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/security/PRO-ID-001.portal-auth.js",
+   "tests": [
+    "batch4-integration.test.js"
+   ]
+  },
+  {
+   "code": "PRO-ID-002",
+   "area": "ID",
+   "name": "Candidate Record Matching",
+   "desc": "Match the authenticated account against the scheduled examination roster.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/identity/PRO-ID-002.record-matching.js",
+   "tests": [
+    "identity-privacy.test.js",
+    "e2e/identity-lockdown.test.js"
+   ]
+  },
+  {
+   "code": "PRO-ID-003",
+   "area": "ID",
+   "name": "Student ID Verification",
+   "desc": "Support approved student identification procedures.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/identity/PRO-ID-003.student-id-verification.js",
+   "tests": [
+    "devices-identity.test.js",
+    "e2e/identity-lockdown.test.js"
+   ]
+  },
+  {
+   "code": "PRO-ID-004",
+   "area": "ID",
+   "name": "Photo Identity Review",
+   "desc": "Permit an authorized invigilator to compare a submitted identity image with the candidate where required.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/identity/PRO-ID-004.photo-review.js",
+   "tests": [
+    "identity-privacy.test.js"
+   ]
+  },
+  {
+   "code": "PRO-ID-005",
+   "area": "ID",
+   "name": "Live Identity Check",
+   "desc": "Support a live visual identity check before granting exam entry.",
+   "status": "blackbox",
+   "note": "Live-check request, scheduling and outcome are tested server-side and the console has a request button. The video conversation between reviewer and candidate was not exercised end to end in a browser test.",
+   "file": "src/services/identity/PRO-ID-005.live-identity-check.js",
+   "tests": [
+    "devices-identity.test.js",
+    "e2e/identity-lockdown.test.js"
+   ]
+  },
+  {
+   "code": "PRO-ID-006",
+   "area": "ID",
+   "name": "Roster Validation",
+   "desc": "Reject or flag attempts by users not authorized for the examination.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/identity/PRO-ID-006.roster-validation.js",
+   "tests": [
+    "identity-privacy.test.js"
+   ]
+  },
+  {
+   "code": "PRO-ID-007",
+   "area": "ID",
+   "name": "Identity Review Status",
+   "desc": "Track pending, passed, failed and manually reviewed identity checks.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/identity/PRO-ID-007.identity-status.js",
+   "tests": [
+    "identity-privacy.test.js"
+   ]
+  },
+  {
+   "code": "PRO-ID-008",
+   "area": "ID",
+   "name": "Duplicate Identity Review",
+   "desc": "Flag possible conflicting identity submissions for investigation.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/identity/PRO-ID-008.duplicate-identity.js",
+   "tests": [
+    "identity-privacy.test.js"
+   ]
+  },
+  {
+   "code": "PRO-ID-009",
+   "area": "ID",
+   "name": "Authentication Step-Up",
+   "desc": "Require an additional authentication step when risk or institutional policy justifies it.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/identity/PRO-ID-009.step-up.js",
+   "tests": [
+    "batch4-integration.test.js"
+   ]
+  },
+  {
+   "code": "PRO-ID-010",
+   "area": "ID",
+   "name": "Identity Appeal",
+   "desc": "Allow candidates to challenge an incorrect identity decision.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/identity/PRO-ID-010.identity-appeal.js",
+   "tests": [
+    "identity-privacy.test.js"
+   ]
+  },
+  {
+   "code": "PRO-ID-011",
+   "area": "ID",
+   "name": "Manual Verification Fallback",
+   "desc": "Provide an approved route for poor lighting, camera failure or unavailable identity documents.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/identity/PRO-ID-011.manual-fallback.js",
+   "tests": [
+    "identity-privacy.test.js"
+   ]
+  },
+  {
+   "code": "PRO-ID-012",
+   "area": "ID",
+   "name": "Biometric Processing Controls",
+   "desc": "If facial matching is introduced, require explicit legal, privacy and accuracy assessment, restricted access and a non-biometric alternative where appropriate.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/identity/PRO-ID-012.biometric-controls.js",
+   "tests": [
+    "devices-identity.test.js"
+   ]
+  },
+  {
+   "code": "PRO-AI-001",
+   "area": "AI",
+   "name": "Face Presence Model",
+   "desc": "Estimate whether a face is visible in an authorized camera feed.",
+   "status": "blackbox",
+   "note": "No face-detection model ships with this repository. The server accepts model OUTPUT (present/absent + confidence + model name/version), enforces provenance, the policy opt-in and the minimum confidence, stores each sample, updates the presence state (PRO-CAM-005) and raises an absence indicator that the aggregator (PRO-CAM-007) turns into a review alert; all of that is tested with synthetic outputs. The in-browser estimator (public/face-detector.js) wraps the platform FaceDetector API, which many browsers do not provide (it then reports \"unsupported\" and sends nothing); it has NOT been run on any camera, and no accuracy, bias or lighting evaluation exists.",
+   "file": "src/services/ai/PRO-AI-001.face-presence-model.js",
+   "tests": [
+    "batch3-media-ai.test.js"
+   ]
+  },
+  {
+   "code": "PRO-AI-002",
+   "area": "AI",
+   "name": "Multiple Face Indicator",
+   "desc": "Flag possible additional faces for review.",
+   "status": "blackbox",
+   "note": "Accepts a face COUNT from a model with provenance (no model ships here), applies the policy opt-in and confidence threshold, stores the sample and emits a per-frame indicator that PRO-CAM-006 aggregates into one review item (three within 60 s). Tested with synthetic counts only. The browser estimator (public/face-detector.js, platform FaceDetector API) has NOT been run on a camera; it cannot say who an extra face belongs to and posters or screens showing faces are known false-positive sources.",
+   "file": "src/services/ai/PRO-AI-002.multiple-face-indicator.js",
+   "tests": [
+    "batch3-media-ai.test.js"
+   ]
+  },
+  {
+   "code": "PRO-AI-003",
+   "area": "AI",
+   "name": "Camera Obstruction Model",
+   "desc": "Estimate sustained obstruction or unusable camera conditions.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/ai/PRO-AI-003.obstruction-model.js",
+   "tests": [
+    "batch3-media-ai.test.js"
+   ]
+  },
+  {
+   "code": "PRO-AI-004",
+   "area": "AI",
+   "name": "Head Pose Indicators",
+   "desc": "Detect sustained changes in estimated head orientation without interpreting gaze direction as proof of misconduct.",
+   "status": "blackbox",
+   "note": "The sustained-deviation logic is real and tested: a per-session baseline from the first 10 estimates, then 8 consecutive estimates beyond 25 degrees yaw or 20 degrees pitch spread over 6-30 s become one indicator that never interprets gaze. The estimator that produces yaw/pitch is NOT included as a trained model: public/face-detector.js derives a crude yaw/pitch proxy from FaceDetector landmarks (eye and nose positions), has not been run on a camera, and has no accuracy evaluation. Head turns are normal behaviour (thinking, reading, glare), so the indicator is review-priority only.",
+   "file": "src/services/ai/PRO-AI-004.head-pose.js",
+   "tests": [
+    "batch3-media-ai.test.js"
+   ]
+  },
+  {
+   "code": "PRO-AI-005",
+   "area": "AI",
+   "name": "Audio Activity Model",
+   "desc": "Identify audio activity that may warrant review.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/ai/PRO-AI-005.audio-activity-model.js",
+   "tests": [
+    "batch3-media-ai.test.js"
+   ]
+  },
+  {
+   "code": "PRO-AI-006",
+   "area": "AI",
+   "name": "Screen Anomaly Indicators",
+   "desc": "Flag unusual screen activity using signals genuinely available to the selected client.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/ai/PRO-AI-006.screen-anomaly.js",
+   "tests": [
+    "batch3-media-ai.test.js"
+   ]
+  },
+  {
+   "code": "PRO-AI-007",
+   "area": "AI",
+   "name": "Event Correlation",
+   "desc": "Combine relevant events across camera, audio, screen and browser telemetry.",
+   "status": "blackbox",
+   "note": "Rule-based correlation is complete and tested with simulated events; it is only as good as the indicator feeds, and the client detectors have not run on real video here.",
+   "file": "src/services/ai/PRO-AI-007.event-correlation.js",
+   "tests": []
+  },
+  {
+   "code": "PRO-AI-008",
+   "area": "AI",
+   "name": "Configurable Risk Score",
+   "desc": "Calculate a review-priority score using documented, configurable rules.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/ai/PRO-AI-008.risk-score.js",
+   "tests": [
+    "session-ops.test.js"
+   ]
+  },
+  {
+   "code": "PRO-AI-009",
+   "area": "AI",
+   "name": "Explainable Alerts",
+   "desc": "Show which observable events contributed to an alert.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/ai/PRO-AI-009.explainable-alerts.js",
+   "tests": [
+    "incidents-live.test.js",
+    "session-ops.test.js"
+   ]
+  },
+  {
+   "code": "PRO-AI-010",
+   "area": "AI",
+   "name": "Confidence Indicators",
+   "desc": "Distinguish uncertain model predictions from strong technical observations.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/ai/PRO-AI-010.confidence.js",
+   "tests": [
+    "session-ops.test.js"
+   ]
+  },
+  {
+   "code": "PRO-AI-011",
+   "area": "AI",
+   "name": "False-Positive Review",
+   "desc": "Allow authorized reviewers to mark alerts as irrelevant, inconclusive or worthy of further investigation.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/ai/PRO-AI-011.false-positive-review.js",
+   "tests": [
+    "session-ops.test.js"
+   ]
+  },
+  {
+   "code": "PRO-AI-012",
+   "area": "AI",
+   "name": "Model Version Tracking",
+   "desc": "Record the model version, settings and applicable confidence threshold for each AI-generated event.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/ai/PRO-AI-012.model-provenance.js",
+   "tests": [
+    "session-ops.test.js"
+   ]
+  },
+  {
+   "code": "PRO-AI-013",
+   "area": "AI",
+   "name": "Model Performance Evaluation",
+   "desc": "Measure false positives, false negatives and performance across supported devices and relevant demographic groups.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/ai/PRO-AI-013.model-performance.js",
+   "tests": [
+    "devices-identity.test.js",
+    "unit-network.test.js"
+   ]
+  },
+  {
+   "code": "PRO-AI-014",
+   "area": "AI",
+   "name": "Human Decision Requirement",
+   "desc": "Prohibit AI-only findings from automatically establishing academic misconduct or imposing a final academic penalty.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/rules/PRO-AI-014.human-decision.js",
+   "tests": [
+    "incidents-live.test.js"
+   ]
+  },
+  {
+   "code": "PRO-AI-015",
+   "area": "AI",
+   "name": "Processing Efficiency",
+   "desc": "Support configurable frame sampling, bounded inference queues and graceful degradation when server resources are limited.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/ai/PRO-AI-015.processing-budget.js",
+   "tests": [
+    "devices-identity.test.js"
+   ]
+  },
+  {
+   "code": "PRO-AI-016",
+   "area": "AI",
+   "name": "On-Device Processing Option",
+   "desc": "Evaluate local inference for supported clients to reduce transmission of raw camera data.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/ai/PRO-AI-016.on-device-processing.js",
+   "tests": [
+    "batch3-media-ai.test.js"
+   ]
+  },
+  {
+   "code": "PRO-AI-017",
+   "area": "AI",
+   "name": "AI Service Isolation",
+   "desc": "Run optional computer-vision processing separately from the main LMS request-handling path.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/ai/PRO-AI-017.service-isolation.js",
+   "tests": [
+    "batch3-media-ai.test.js"
+   ]
+  },
+  {
+   "code": "PRO-AI-018",
+   "area": "AI",
+   "name": "Model Failure Handling",
+   "desc": "Report unavailable or unhealthy AI services without inventing detection results.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/ai/PRO-AI-018.model-failure.js",
+   "tests": [
+    "session-ops.test.js"
+   ]
+  },
+  {
+   "code": "PRO-AI-019",
+   "area": "AI",
+   "name": "Reviewer Feedback Loop",
+   "desc": "Use properly governed, reviewed outcomes to improve detection quality without treating unverified allegations as ground truth.",
+   "status": "built",
+   "note": "Produces calibration PROPOSALS from human-closed outcomes (second administrator must approve; nothing is applied automatically). It does not train or tune a model, because there is no model in this build.",
+   "file": "src/services/ai/PRO-AI-019.reviewer-feedback.js",
+   "tests": [
+    "batch4-ops.test.js"
+   ]
+  },
+  {
+   "code": "PRO-AI-020",
+   "area": "AI",
+   "name": "AI Audit Trail",
+   "desc": "Record generated alerts, model provenance, reviewer actions and changes to scoring rules.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/ai/PRO-AI-020.ai-audit-trail.js",
+   "tests": [
+    "governance-reports.test.js"
+   ]
+  },
+  {
+   "code": "PRO-LIVE-001",
+   "area": "LIVE",
+   "name": "Live Examination Dashboard",
+   "desc": "Display active candidates, remaining time, verification status and monitoring health.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/live/PRO-LIVE-001.dashboard.js",
+   "tests": [
+    "e2e/consoles.test.js"
+   ]
+  },
+  {
+   "code": "PRO-LIVE-002",
+   "area": "LIVE",
+   "name": "Candidate Status Board",
+   "desc": "Show whether a candidate is waiting, admitted, active, disconnected, paused or submitted.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/live/PRO-LIVE-002.status-board.js",
+   "tests": [
+    "session-ops.test.js"
+   ]
+  },
+  {
+   "code": "PRO-LIVE-003",
+   "area": "LIVE",
+   "name": "Risk-Prioritized Queue",
+   "desc": "Sort candidates by review priority while keeping low-confidence alerts distinguishable.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/live/PRO-LIVE-003.risk-queue.js",
+   "tests": [
+    "session-ops.test.js"
+   ]
+  },
+  {
+   "code": "PRO-LIVE-004",
+   "area": "LIVE",
+   "name": "Live Camera Wall",
+   "desc": "Display authorized primary webcam feeds in a configurable grid.",
+   "status": "blackbox",
+   "note": "The server half is tested: it chooses which candidates appear on a wall (assigned only for invigilators, risk-ordered, capped at 12 tiles, only feeds the policy allows to be viewed live) and reports each tile's join path. Rendering the grid and subscribing to feeds is public/invigilator-wall.js, which has NOT been run in a browser. Joining is explicit per tile, so opening the wall never silently starts viewing.",
+   "file": "src/services/live/PRO-LIVE-004.live-camera-wall.js",
+   "tests": [
+    "batch3-media-ai.test.js",
+    "e2e/consoles.test.js"
+   ]
+  },
+  {
+   "code": "PRO-LIVE-005",
+   "area": "LIVE",
+   "name": "Secondary Camera View",
+   "desc": "Display the additional camera when enabled and available.",
+   "status": "blackbox",
+   "note": "Server logic tested with synthetic SDP: the view opens only when the policy enables a secondary camera, a paired device is active, and (where the policy demands it) the candidate confirmed ownership of that device (PRO-2CAM-006). Display and WebRTC subscription (public/invigilator-wall.js) have NOT been run on a real phone or browser.",
+   "file": "src/services/live/PRO-LIVE-005.secondary-camera-view.js",
+   "tests": [
+    "batch3-media-ai.test.js"
+   ]
+  },
+  {
+   "code": "PRO-LIVE-006",
+   "area": "LIVE",
+   "name": "Live Screen View",
+   "desc": "Display a supported shared screen alongside camera feeds.",
+   "status": "blackbox",
+   "note": "Server logic tested with synthetic SDP: opens the screen feed and, when permitted, the primary camera alongside it as one audited bundle (\"alongside camera feeds\"). Layout and WebRTC subscription (public/invigilator-wall.js) have NOT been run in a browser.",
+   "file": "src/services/live/PRO-LIVE-006.live-screen-view.js",
+   "tests": [
+    "batch3-media-ai.test.js"
+   ]
+  },
+  {
+   "code": "PRO-LIVE-007",
+   "area": "LIVE",
+   "name": "Individual Candidate View",
+   "desc": "Open an expanded view of one examination session.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/live/PRO-LIVE-007.candidate-view.js",
+   "tests": [
+    "session-ops.test.js",
+    "e2e/consoles.test.js"
+   ]
+  },
+  {
+   "code": "PRO-LIVE-008",
+   "area": "LIVE",
+   "name": "Alert Timeline",
+   "desc": "Display warnings, interruptions and review events chronologically.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/live/PRO-LIVE-008.alert-timeline.js",
+   "tests": [
+    "governance-reports.test.js"
+   ]
+  },
+  {
+   "code": "PRO-LIVE-009",
+   "area": "LIVE",
+   "name": "Invigilator Assignment",
+   "desc": "Assign candidates or examination groups to authorized invigilators.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/live/PRO-LIVE-009.assignment.js",
+   "tests": [
+    "incidents-live.test.js"
+   ]
+  },
+  {
+   "code": "PRO-LIVE-010",
+   "area": "LIVE",
+   "name": "Workload Balancing",
+   "desc": "Distribute review queues across available invigilators.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/live/PRO-LIVE-010.workload-balancing.js",
+   "tests": [
+    "incidents-live.test.js"
+   ]
+  },
+  {
+   "code": "PRO-LIVE-011",
+   "area": "LIVE",
+   "name": "Private Invigilator Notes",
+   "desc": "Record internal observations with appropriate access controls.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/live/PRO-LIVE-011.private-notes.js",
+   "tests": [
+    "incidents-live.test.js"
+   ]
+  },
+  {
+   "code": "PRO-LIVE-012",
+   "area": "LIVE",
+   "name": "Candidate Messaging",
+   "desc": "Send standardized warnings, instructions and requests for clarification.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/live/PRO-LIVE-012.candidate-messaging.js",
+   "tests": [
+    "incidents-live.test.js"
+   ]
+  },
+  {
+   "code": "PRO-LIVE-013",
+   "area": "LIVE",
+   "name": "Technical Assistance",
+   "desc": "Open a support interaction without unnecessarily exposing unrelated student information.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/live/PRO-LIVE-013.technical-assistance.js",
+   "tests": [
+    "governance-reports.test.js",
+    "incidents-live.test.js"
+   ]
+  },
+  {
+   "code": "PRO-LIVE-014",
+   "area": "LIVE",
+   "name": "Pause Request Handling",
+   "desc": "Receive, evaluate and record requests to pause an examination.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/live/PRO-LIVE-014.pause-requests.js",
+   "tests": [
+    "incidents-live.test.js"
+   ]
+  },
+  {
+   "code": "PRO-LIVE-015",
+   "area": "LIVE",
+   "name": "Authorized Session Lock",
+   "desc": "Temporarily lock an examination session when supported and justified by policy.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/live/PRO-LIVE-015.session-lock.js",
+   "tests": [
+    "incidents-live.test.js"
+   ]
+  },
+  {
+   "code": "PRO-LIVE-016",
+   "area": "LIVE",
+   "name": "Controlled Session Resume",
+   "desc": "Resume a paused attempt through a logged, authorized workflow.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/live/PRO-LIVE-016.controlled-resume.js",
+   "tests": [
+    "incidents-live.test.js"
+   ]
+  },
+  {
+   "code": "PRO-LIVE-017",
+   "area": "LIVE",
+   "name": "Escalation Routing",
+   "desc": "Escalate suspected misconduct to the designated assessment authority.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/live/PRO-LIVE-017.escalation-routing.js",
+   "tests": [
+    "session-ops.test.js"
+   ]
+  },
+  {
+   "code": "PRO-LIVE-018",
+   "area": "LIVE",
+   "name": "Invigilator Handover",
+   "desc": "Transfer responsibility while preserving notes and session history.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/live/PRO-LIVE-018.handover.js",
+   "tests": [
+    "session-ops.test.js"
+   ]
+  },
+  {
+   "code": "PRO-LIVE-019",
+   "area": "LIVE",
+   "name": "Supervisory Oversight",
+   "desc": "Allow authorized supervisors to review invigilator actions.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/live/PRO-LIVE-019.oversight.js",
+   "tests": [
+    "session-ops.test.js"
+   ]
+  },
+  {
+   "code": "PRO-LIVE-020",
+   "area": "LIVE",
+   "name": "Live Service Health",
+   "desc": "Display monitoring delays, missing streams and service interruptions.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/live/PRO-LIVE-020.live-service-health.js",
+   "tests": [
+    "governance-reports.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SES-001",
+   "area": "SES",
+   "name": "Scheduled Exam Eligibility",
+   "desc": "Validate candidate eligibility before opening the examination.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/session/PRO-SES-001.eligibility.js",
+   "tests": [
+    "lifecycle.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SES-002",
+   "area": "SES",
+   "name": "Secure Waiting Room",
+   "desc": "Hold candidates until admission requirements are met.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/session/PRO-SES-002.waiting-room.js",
+   "tests": [
+    "lifecycle.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SES-003",
+   "area": "SES",
+   "name": "Pre-Flight Validation",
+   "desc": "Check identity, device capabilities, connectivity and required permissions.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/session/PRO-SES-003.preflight.js",
+   "tests": [
+    "lifecycle.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SES-004",
+   "area": "SES",
+   "name": "Explicit Session Start",
+   "desc": "Start the examination only after required checks and policy acknowledgements.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/session/PRO-SES-004.session-start.js",
+   "tests": [
+    "lifecycle.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SES-005",
+   "area": "SES",
+   "name": "Authoritative Timer",
+   "desc": "Enforce the deadline using server-side time.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/session/PRO-SES-005.timer.js",
+   "tests": [
+    "integrity-evidence.test.js",
+    "lifecycle.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SES-006",
+   "area": "SES",
+   "name": "Autosave Integration",
+   "desc": "Save answers reliably throughout the examination.",
+   "status": "blackbox",
+   "note": "Autosave is complete and tested (idempotent, ordered, deadline-safe). The hand-off to an exam engine is now a real contract: submission.accepted webhook plus GET /v1/sessions/:id/submission and GET /v1/exams/:examId/submissions (hash re-verifiable by the engine), exercised by the bundled reference portal. NOT run against the actual MEASUR LMS exam engine, which was not available.",
+   "file": "src/services/session/PRO-SES-006.autosave.js",
+   "tests": [
+    "batch4-integration.test.js",
+    "session-ops.test.js",
+    "e2e/candidate-flow.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SES-007",
+   "area": "SES",
+   "name": "Connection Recovery",
+   "desc": "Re-establish an authorized session after a network interruption.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/session/PRO-SES-007.connection-recovery.js",
+   "tests": [
+    "session-ops.test.js",
+    "unit-network.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SES-008",
+   "area": "SES",
+   "name": "Recovery Reconciliation",
+   "desc": "Reconcile saved answers and events without silently duplicating submissions.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/session/PRO-SES-008.recovery-reconciliation.js",
+   "tests": [
+    "session-ops.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SES-009",
+   "area": "SES",
+   "name": "Camera Recovery",
+   "desc": "Restore permitted camera streams after a documented interruption.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/session/PRO-SES-009.camera-recovery.js",
+   "tests": [
+    "streams-integrity.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SES-010",
+   "area": "SES",
+   "name": "Approved Pause Rules",
+   "desc": "Apply configurable rules for technical or accessibility-related pauses.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/session/PRO-SES-010.pause-rules.js",
+   "tests": [
+    "incidents-live.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SES-011",
+   "area": "SES",
+   "name": "Incident Documentation",
+   "desc": "Record interruptions and the action taken by the candidate or invigilator.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/session/PRO-SES-011.interruptions.js",
+   "tests": [
+    "streams-integrity.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SES-012",
+   "area": "SES",
+   "name": "Final Submission Confirmation",
+   "desc": "Confirm the server has accepted the submitted answers.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/session/PRO-SES-012.submission.js",
+   "tests": [
+    "lifecycle.test.js",
+    "session-ops.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SES-013",
+   "area": "SES",
+   "name": "Submission Integrity",
+   "desc": "Prevent unauthorized changes to finalized answers and submission records.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/session/PRO-SES-013.submission-integrity.js",
+   "tests": [
+    "session-ops.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SES-014",
+   "area": "SES",
+   "name": "Session Closure",
+   "desc": "End monitoring and release temporary resources according to policy.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/session/PRO-SES-014.closure.js",
+   "tests": [
+    "integrity-evidence.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SES-015",
+   "area": "SES",
+   "name": "Abandoned Attempt Handling",
+   "desc": "Apply defined rules to incomplete or abandoned sessions.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/session/PRO-SES-015.abandoned.js",
+   "tests": [
+    "session-ops.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SES-016",
+   "area": "SES",
+   "name": "Attempt Reconciliation",
+   "desc": "Resolve inconsistent states across the LMS, exam engine and proctoring service.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/session/PRO-SES-016.attempt-reconciliation.js",
+   "tests": [
+    "session-ops.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SES-017",
+   "area": "SES",
+   "name": "Exam Extension Integration",
+   "desc": "Apply approved extensions from the authoritative assessment system.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/session/PRO-SES-017.extension.js",
+   "tests": [
+    "session-ops.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SES-018",
+   "area": "SES",
+   "name": "Emergency Interruption",
+   "desc": "Support authorized handling of outages and institution-wide examination incidents.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/session/PRO-SES-018.emergency.js",
+   "tests": [
+    "batch5-governance.test.js",
+    "session-ops.test.js"
+   ]
+  },
+  {
+   "code": "PRO-EVD-001",
+   "area": "EVD",
+   "name": "Evidence Registry",
+   "desc": "Maintain a central registry of authorized screenshots, recordings, event logs and reviewer notes.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/evidence/PRO-EVD-001.registry.js",
+   "tests": [
+    "integrity-evidence.test.js"
+   ]
+  },
+  {
+   "code": "PRO-EVD-002",
+   "area": "EVD",
+   "name": "Evidence Metadata",
+   "desc": "Record evidence type, session identifier, capture time, source and relevant policy version.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/evidence/PRO-EVD-002.metadata.js",
+   "tests": [
+    "integrity-evidence.test.js"
+   ]
+  },
+  {
+   "code": "PRO-EVD-003",
+   "area": "EVD",
+   "name": "Encrypted Evidence Storage",
+   "desc": "Encrypt evidence in transit and at rest.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/evidence/PRO-EVD-003.crypto-store.js",
+   "tests": [
+    "batch4-ops.test.js",
+    "integrity-evidence.test.js"
+   ]
+  },
+  {
+   "code": "PRO-EVD-004",
+   "area": "EVD",
+   "name": "Restricted Evidence Access",
+   "desc": "Apply role-based access controls to sensitive recordings and identity information.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/evidence/PRO-EVD-004.access-control.js",
+   "tests": [
+    "integrity-evidence.test.js"
+   ]
+  },
+  {
+   "code": "PRO-EVD-005",
+   "area": "EVD",
+   "name": "Evidence Integrity Verification",
+   "desc": "Use cryptographic hashes and integrity checks for stored evidence.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/evidence/PRO-EVD-005.integrity-verification.js",
+   "tests": [
+    "integrity-evidence.test.js"
+   ]
+  },
+  {
+   "code": "PRO-EVD-006",
+   "area": "EVD",
+   "name": "Evidence Upload Recovery",
+   "desc": "Resume supported uploads following connection failures.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/evidence/PRO-EVD-006.resumable-upload.js",
+   "tests": [
+    "integrity-evidence.test.js"
+   ]
+  },
+  {
+   "code": "PRO-EVD-007",
+   "area": "EVD",
+   "name": "Evidence Retention Policies",
+   "desc": "Define retention periods by evidence category and examination type.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/evidence/PRO-EVD-007.retention-policy.js",
+   "tests": [
+    "integrity-evidence.test.js"
+   ]
+  },
+  {
+   "code": "PRO-EVD-008",
+   "area": "EVD",
+   "name": "Legal Hold",
+   "desc": "Suspend routine deletion where a formally authorized investigation or legal obligation requires preservation.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/evidence/PRO-EVD-008.legal-hold.js",
+   "tests": [
+    "integrity-evidence.test.js"
+   ]
+  },
+  {
+   "code": "PRO-EVD-009",
+   "area": "EVD",
+   "name": "Controlled Export",
+   "desc": "Permit authorized evidence exports with access logging and integrity metadata.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/evidence/PRO-EVD-009.controlled-export.js",
+   "tests": [
+    "session-ops.test.js"
+   ]
+  },
+  {
+   "code": "PRO-EVD-010",
+   "area": "EVD",
+   "name": "Evidence Access Audit",
+   "desc": "Record who viewed, downloaded, exported or otherwise accessed evidence.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/evidence/PRO-EVD-010.access-audit.js",
+   "tests": [
+    "integrity-evidence.test.js"
+   ]
+  },
+  {
+   "code": "PRO-EVD-011",
+   "area": "EVD",
+   "name": "Event Bookmarks",
+   "desc": "Let invigilators mark significant moments for efficient review.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/evidence/PRO-EVD-011.bookmarks.js",
+   "tests": [
+    "session-ops.test.js"
+   ]
+  },
+  {
+   "code": "PRO-EVD-012",
+   "area": "EVD",
+   "name": "Evidence Timeline",
+   "desc": "Combine permitted evidence types into one chronological view.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/evidence/PRO-EVD-012.timeline.js",
+   "tests": [
+    "session-ops.test.js"
+   ]
+  },
+  {
+   "code": "PRO-EVD-013",
+   "area": "EVD",
+   "name": "Redaction Support",
+   "desc": "Redact irrelevant personal information before authorized sharing where technically appropriate.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/evidence/PRO-EVD-013.redaction.js",
+   "tests": [
+    "batch3-governance-qa.test.js"
+   ]
+  },
+  {
+   "code": "PRO-EVD-014",
+   "area": "EVD",
+   "name": "Deletion Verification",
+   "desc": "Record successful deletion or report failed deletion operations.",
+   "status": "built",
+   "note": "Files are overwritten, removed and re-checked; the data key is destroyed and a signed certificate is issued. Backups taken BEFORE deletion still hold the wrapped key and (with the master key) remain readable until they expire: follow the backup retention rule in docs/OPERATIONS.md. Physical media erasure is an infrastructure matter.",
+   "file": "src/services/evidence/PRO-EVD-014.deletion-verification.js",
+   "tests": [
+    "batch4-ops.test.js",
+    "integrity-evidence.test.js"
+   ]
+  },
+  {
+   "code": "PRO-EVD-015",
+   "area": "EVD",
+   "name": "Investigation Case Linkage",
+   "desc": "Link relevant evidence to a formal examination incident or misconduct case.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/evidence/PRO-EVD-015.case-linkage.js",
+   "tests": [
+    "session-ops.test.js"
+   ]
+  },
+  {
+   "code": "PRO-RUL-001",
+   "area": "RUL",
+   "name": "Configurable Event Rules",
+   "desc": "Define which observable events generate notifications, warnings or review tasks.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/rules/PRO-RUL-001.event-rules.js",
+   "tests": [
+    "integrity-evidence.test.js",
+    "session-ops.test.js"
+   ]
+  },
+  {
+   "code": "PRO-RUL-002",
+   "area": "RUL",
+   "name": "Severity Levels",
+   "desc": "Classify events by configurable operational severity.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/rules/PRO-RUL-002.severity.js",
+   "tests": [
+    "session-ops.test.js"
+   ]
+  },
+  {
+   "code": "PRO-RUL-003",
+   "area": "RUL",
+   "name": "Warning Thresholds",
+   "desc": "Apply configurable thresholds for repeated technical interruptions.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/rules/PRO-RUL-003.warning-thresholds.js",
+   "tests": [
+    "session-ops.test.js"
+   ]
+  },
+  {
+   "code": "PRO-RUL-004",
+   "area": "RUL",
+   "name": "Candidate Warning History",
+   "desc": "Record warnings delivered and the candidate's acknowledgement where available.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/rules/PRO-RUL-004.warning-history.js",
+   "tests": [
+    "session-ops.test.js"
+   ]
+  },
+  {
+   "code": "PRO-RUL-005",
+   "area": "RUL",
+   "name": "Technical Incident Classification",
+   "desc": "Separate equipment and connectivity problems from potential integrity concerns.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/rules/PRO-RUL-005.incident-classification.js",
+   "tests": [
+    "incidents-live.test.js"
+   ]
+  },
+  {
+   "code": "PRO-RUL-006",
+   "area": "RUL",
+   "name": "Incident Case Creation",
+   "desc": "Create a review case from selected events and evidence.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/incidents/PRO-RUL-006.case-creation.js",
+   "tests": [
+    "incidents-live.test.js"
+   ]
+  },
+  {
+   "code": "PRO-RUL-007",
+   "area": "RUL",
+   "name": "Incident Assignment",
+   "desc": "Assign cases to authorized examination officers.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/incidents/PRO-RUL-007.case-assignment.js",
+   "tests": [
+    "incidents-live.test.js"
+   ]
+  },
+  {
+   "code": "PRO-RUL-008",
+   "area": "RUL",
+   "name": "Reviewer Findings",
+   "desc": "Record substantiated, unsubstantiated, inconclusive or technically invalid findings.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/incidents/PRO-RUL-008.reviewer-findings.js",
+   "tests": [
+    "incidents-live.test.js"
+   ]
+  },
+  {
+   "code": "PRO-RUL-009",
+   "area": "RUL",
+   "name": "Candidate Explanation",
+   "desc": "Allow candidates to submit an explanation and relevant supporting information.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/incidents/PRO-RUL-009.candidate-explanation.js",
+   "tests": [
+    "incidents-live.test.js"
+   ]
+  },
+  {
+   "code": "PRO-RUL-010",
+   "area": "RUL",
+   "name": "Escalation Workflow",
+   "desc": "Route serious concerns through the institution's approved assessment and disciplinary process.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/incidents/PRO-RUL-010.escalation.js",
+   "tests": [
+    "incidents-live.test.js"
+   ]
+  },
+  {
+   "code": "PRO-RUL-011",
+   "area": "RUL",
+   "name": "Decision Separation",
+   "desc": "Keep the proctor's observations separate from the final academic or disciplinary decision.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/incidents/PRO-RUL-011.decision-separation.js",
+   "tests": [
+    "incidents-live.test.js"
+   ]
+  },
+  {
+   "code": "PRO-RUL-012",
+   "area": "RUL",
+   "name": "Appeal Management",
+   "desc": "Support appeals, review deadlines and documented outcomes.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/incidents/PRO-RUL-012.appeals.js",
+   "tests": [
+    "incidents-live.test.js"
+   ]
+  },
+  {
+   "code": "PRO-RUL-013",
+   "area": "RUL",
+   "name": "Case Audit History",
+   "desc": "Record changes in case status, assignments, findings and decisions.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/incidents/PRO-RUL-013.case-audit.js",
+   "tests": [
+    "incidents-live.test.js"
+   ]
+  },
+  {
+   "code": "PRO-RUL-014",
+   "area": "RUL",
+   "name": "Policy-Based Consequences",
+   "desc": "Apply only consequences explicitly authorized by the examination policy.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/incidents/PRO-RUL-014.policy-consequences.js",
+   "tests": [
+    "incidents-live.test.js"
+   ]
+  },
+  {
+   "code": "PRO-RUL-015",
+   "area": "RUL",
+   "name": "Non-Punitive Technical Recovery",
+   "desc": "Ensure a camera or connectivity failure does not automatically constitute a misconduct finding.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/incidents/PRO-RUL-015.non-punitive.js",
+   "tests": [
+    "incidents-live.test.js"
+   ]
+  },
+  {
+   "code": "PRO-ACC-001",
+   "area": "ACC",
+   "name": "Accessibility Accommodations",
+   "desc": "Apply approved examination accommodations without compromising the intended assessment outcomes.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/accessibility/PRO-ACC-001.accommodations.js",
+   "tests": [
+    "session-ops.test.js"
+   ]
+  },
+  {
+   "code": "PRO-ACC-002",
+   "area": "ACC",
+   "name": "Screen Reader Compatibility",
+   "desc": "Test the candidate and invigilator interfaces with supported screen readers.",
+   "status": "blackbox",
+   "note": "Tested: the server-side accessibility contract that any interface must follow (roles, labels, live-region politeness, timer announcement schedule at 30/10/5/1 minutes and 30 seconds, status-board row sentences) and a recorder with a coverage matrix for manual runs with NVDA, JAWS, VoiceOver, TalkBack and Narrator. There is no candidate or invigilator interface in this repository and NO screen reader has been run by this code, so no product has been verified as compatible.",
+   "file": "src/services/accessibility/PRO-ACC-002.screen-reader-compatibility.js",
+   "tests": [
+    "batch3-governance-qa.test.js"
+   ]
+  },
+  {
+   "code": "PRO-ACC-003",
+   "area": "ACC",
+   "name": "Keyboard Navigation",
+   "desc": "Support complete keyboard operation of essential controls.",
+   "status": "blackbox",
+   "note": "Tested: the keyboard contract (every essential control has a shortcut; no shortcut is a bare letter that would collide with screen-reader or typing keys, nor a browser/OS reserved key; no two controls share a key), focus-order linting (no positive tabindex, no keyboard trap) and a recorder with a coverage matrix for manual runs. There is no interface in this repository and NO keyboard-only session has been run, so full keyboard operation of the real screens is unverified.",
+   "file": "src/services/accessibility/PRO-ACC-003.keyboard-navigation.js",
+   "tests": [
+    "batch3-governance-qa.test.js",
+    "e2e/consoles.test.js"
+   ]
+  },
+  {
+   "code": "PRO-ACC-004",
+   "area": "ACC",
+   "name": "Accessible Alerts",
+   "desc": "Provide clear textual alerts rather than relying solely on colour or sound.",
+   "status": "blackbox",
+   "note": "Alerts and time warnings use ARIA live regions with text, symbol and colour, tested in Chromium (roles, labels, focus). Never tested with a real screen reader (NVDA, JAWS, VoiceOver, TalkBack).",
+   "file": "src/services/accessibility/PRO-ACC-004.accessible-alerts.js",
+   "tests": [
+    "e2e/candidate-flow.test.js",
+    "e2e/identity-lockdown.test.js"
+   ]
+  },
+  {
+   "code": "PRO-ACC-005",
+   "area": "ACC",
+   "name": "Alternative Identity Verification",
+   "desc": "Offer approved alternatives when standard camera-based verification is inaccessible.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/accessibility/PRO-ACC-005.alternative-identity.js",
+   "tests": [
+    "devices-identity.test.js"
+   ]
+  },
+  {
+   "code": "PRO-ACC-006",
+   "area": "ACC",
+   "name": "Approved Assistive Technology",
+   "desc": "Define compatibility exceptions for assistive software and devices.",
+   "status": "built",
+   "note": "Assistive-technology use is a candidate declaration reviewed by a person; software cannot verify it.",
+   "file": "src/services/accessibility/PRO-ACC-006.assistive-technology.js",
+   "tests": [
+    "devices-identity.test.js"
+   ]
+  },
+  {
+   "code": "PRO-ACC-007",
+   "area": "ACC",
+   "name": "Low-Bandwidth Mode",
+   "desc": "Reduce stream quality and optional processing costs while preserving required evidence collection.",
+   "status": "blackbox",
+   "note": "BATCH 3: the browser-side code that completes this feature (public/proctor-probe.js, public/proctor-client.js) is now written but has NOT been run in any real browser, camera, phone or throttled network, so the whole feature is untested end to end. Earlier note: The server decides when low-bandwidth mode applies and tells the client how to behave (longer snapshot interval, no optional streams, fewer metrics). It records the switch as an event, but honouring the instruction (actually lowering bitrate/resolution) happens in the browser client, which is not part of this batch.",
+   "file": "src/services/accessibility/PRO-ACC-007.low-bandwidth.js",
+   "tests": []
+  },
+  {
+   "code": "PRO-ACC-008",
+   "area": "ACC",
+   "name": "Adaptive Video Quality",
+   "desc": "Adjust video bitrate and resolution within permitted policy limits.",
+   "status": "blackbox",
+   "note": "BATCH 3: the browser-side code that completes this feature (public/proctor-probe.js, public/proctor-client.js) is now written but has NOT been run in any real browser, camera, phone or throttled network, so the whole feature is untested end to end. Earlier note: Chooses the capture profile the client should use from its measured uplink, with hysteresis (down at once, up only after two consecutive good reports) and policy floors. It returns settings only: there is no video pipeline or media gateway in this batch to apply or verify them. When even the lowest rung does not fit, the answer is snapshots-only if the policy allows low bandwidth, otherwise \"cannot sustain\" so a human can decide, never a silent drop.",
+   "file": "src/services/accessibility/PRO-ACC-008.adaptive-quality.js",
+   "tests": [
+    "devices-identity.test.js",
+    "unit-network.test.js"
+   ]
+  },
+  {
+   "code": "PRO-ACC-009",
+   "area": "ACC",
+   "name": "Audio and Video Prioritization",
+   "desc": "Prioritize essential streams and suspend nonessential processing when resources are constrained.",
+   "status": "blackbox",
+   "note": "BATCH 3: the browser-side code that completes this feature (public/proctor-probe.js, public/proctor-client.js) is now written but has NOT been run in any real browser, camera, phone or throttled network, so the whole feature is untested end to end. Earlier note: Computes which monitored channels to keep and which to suspend for a given resource budget, from the frozen policy (required channels are never suspended). Applying the plan (stopping a track, lowering a bitrate) is done by the client.",
+   "file": "src/services/accessibility/PRO-ACC-009.stream-prioritization.js",
+   "tests": []
+  },
+  {
+   "code": "PRO-ACC-010",
+   "area": "ACC",
+   "name": "Offline Event Buffer",
+   "desc": "Queue supported non-sensitive events locally for secure upload when connectivity returns.",
+   "status": "blackbox",
+   "note": "BATCH 3: the browser-side code that completes this feature (public/proctor-probe.js, public/proctor-client.js) is now written but has NOT been run in any real browser, camera, phone or throttled network, so the whole feature is untested end to end. Earlier note: Server side is complete and tested: batched, idempotent (clientKey) ingestion of events that were queued while offline, with client timestamps kept separately from server receive time and a bound on how late an event may arrive. The client-side queue that stores events locally and replays them (public/proctor-client.js) is not built/tested on real devices in this batch.",
+   "file": "src/services/accessibility/PRO-ACC-010.offline-buffer.js",
+   "tests": [
+    "integrity-evidence.test.js",
+    "unit-network.test.js",
+    "e2e/candidate-flow.test.js"
+   ]
+  },
+  {
+   "code": "PRO-ACC-011",
+   "area": "ACC",
+   "name": "Data Usage Indicator",
+   "desc": "Show estimated or actual monitoring data consumption where measurable.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/accessibility/PRO-ACC-011.data-usage.js",
+   "tests": [
+    "governance-reports.test.js"
+   ]
+  },
+  {
+   "code": "PRO-ACC-012",
+   "area": "ACC",
+   "name": "Alternative Examination Route",
+   "desc": "Provide an institution-approved supervised alternative when the candidate's device cannot meet technical requirements.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/accessibility/PRO-ACC-012.alternative-route.js",
+   "tests": [
+    "devices-identity.test.js"
+   ]
+  },
+  {
+   "code": "PRO-ACC-013",
+   "area": "ACC",
+   "name": "Fairness Review",
+   "desc": "Allow review of decisions potentially affected by lighting, disability, cultural differences or environmental circumstances.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/accessibility/PRO-ACC-013.fairness-review.js",
+   "tests": [
+    "governance-reports.test.js"
+   ]
+  },
+  {
+   "code": "PRO-ACC-014",
+   "area": "ACC",
+   "name": "Language Support",
+   "desc": "Provide accessible candidate instructions in institution-approved languages.",
+   "status": "blackbox",
+   "note": "Swahili candidate-facing text exists for notices, warnings and instructions, with an English fallback. The translations have NOT been reviewed by a Swahili-speaking examiner and must be before high-stakes use.",
+   "file": "src/services/accessibility/PRO-ACC-014.language-support.js",
+   "tests": []
+  },
+  {
+   "code": "PRO-SEC-001",
+   "area": "SEC",
+   "name": "Role-Based Permissions",
+   "desc": "Define least-privilege access for administrators, examination officers, invigilators, reviewers and support staff.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/security/PRO-SEC-001.rbac.js",
+   "tests": [
+    "incidents-live.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SEC-002",
+   "area": "SEC",
+   "name": "Multi-Factor Authentication",
+   "desc": "Require additional authentication for privileged roles according to institutional policy.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/security/PRO-SEC-002.mfa.js",
+   "tests": [
+    "batch4-integration.test.js",
+    "seb-policy.test.js",
+    "e2e/consoles.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SEC-003",
+   "area": "SEC",
+   "name": "Short-Lived Media Credentials",
+   "desc": "Use scoped, expiring credentials for authorized media access.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/security/PRO-SEC-003.media-credentials.js",
+   "tests": [
+    "session-ops.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SEC-004",
+   "area": "SEC",
+   "name": "Secure Media Transport",
+   "desc": "Protect live media and evidence transfers using appropriate encrypted transport.",
+   "status": "built",
+   "note": "TLS can terminate in this server (key and certificate files, TLS 1.2+) or at a proxy; HSTS and upgrade refusal are tested. Certificate issuance and renewal are yours. WebRTC media is encrypted by the browser (DTLS-SRTP); the real browser tests confirm media flows, not the cipher suite.",
+   "file": "src/services/security/PRO-SEC-004.transport.js",
+   "tests": [
+    "batch4-integration.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SEC-005",
+   "area": "SEC",
+   "name": "Secure Upload Validation",
+   "desc": "Validate evidence size, content type, ownership and upload authorization.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/evidence/PRO-SEC-005.upload-validation.js",
+   "tests": [
+    "integrity-evidence.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SEC-006",
+   "area": "SEC",
+   "name": "API Authorization",
+   "desc": "Enforce server-side authorization on every protected endpoint.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/security/PRO-SEC-006.api-authorization.js",
+   "tests": [
+    "session-ops.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SEC-007",
+   "area": "SEC",
+   "name": "Rate Limiting",
+   "desc": "Protect login, session, media-signalling and evidence endpoints against abuse.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/security/PRO-SEC-007.rate-limit.js",
+   "tests": [
+    "batch3-governance-qa.test.js",
+    "security-qa.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SEC-008",
+   "area": "SEC",
+   "name": "Audit Log Protection",
+   "desc": "Restrict modification and deletion of security-relevant logs.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/security/PRO-SEC-008.audit-log.js",
+   "tests": [
+    "integrity-evidence.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SEC-009",
+   "area": "SEC",
+   "name": "Secrets Management",
+   "desc": "Keep signing keys, API credentials and storage secrets outside source code.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/security/PRO-SEC-009.secrets.js",
+   "tests": [
+    "batch4-ops.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SEC-010",
+   "area": "SEC",
+   "name": "Secure Configuration Management",
+   "desc": "Protect examination security configurations from unauthorized changes.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/core/PRO-SEC-010.config-management.js",
+   "tests": [
+    "seb-policy.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SEC-011",
+   "area": "SEC",
+   "name": "Privacy Notice",
+   "desc": "Explain the data collected, purpose, access, retention and relevant processing arrangements before monitoring begins.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/privacy/PRO-SEC-011.privacy-notice.js",
+   "tests": [
+    "identity-privacy.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SEC-012",
+   "area": "SEC",
+   "name": "Data Minimization",
+   "desc": "Collect only the media, telemetry and identity information justified by the examination policy.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/privacy/PRO-SEC-012.data-minimization.js",
+   "tests": [
+    "governance-reports.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SEC-013",
+   "area": "SEC",
+   "name": "Purpose Limitation",
+   "desc": "Prevent proctoring evidence from being repurposed for unrelated monitoring.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/privacy/PRO-SEC-013.purpose-limitation.js",
+   "tests": [
+    "governance-reports.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SEC-014",
+   "area": "SEC",
+   "name": "Retention Enforcement",
+   "desc": "Apply documented retention schedules and deletion workflows.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/evidence/PRO-SEC-014.retention-enforcement.js",
+   "tests": [
+    "integrity-evidence.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SEC-015",
+   "area": "SEC",
+   "name": "Access and Correction Requests",
+   "desc": "Provide a process for handling applicable personal-data requests.",
+   "status": "built",
+   "note": "Software controls that implement the policy (minimisation, purpose limits, retention, access audit, legal hold) are tested. The policy decisions themselves belong to your institution (docs/PRIVACY.md).",
+   "file": "src/services/privacy/PRO-SEC-015.privacy-requests.js",
+   "tests": [
+    "identity-privacy.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SEC-016",
+   "area": "SEC",
+   "name": "Privacy Impact Assessment",
+   "desc": "Assess risks associated with webcam recordings, secondary cameras, audio and automated analysis before deployment.",
+   "status": "built",
+   "note": "The privacy-impact gate blocks collection settings without a current approved assessment, and docs/PRIVACY.md has the template. Writing and approving the assessment is your Data Protection Officer's job.",
+   "file": "src/services/privacy/PRO-SEC-016.privacy-impact-assessment.js",
+   "tests": [
+    "governance-reports.test.js",
+    "unit-network.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SEC-017",
+   "area": "SEC",
+   "name": "Kenya Data Protection Alignment",
+   "desc": "Review the design against applicable Kenyan data-protection requirements and guidance from the Office of the Data Protection Commissioner.",
+   "status": "built",
+   "note": "Maps Kenya Data Protection Act duties to the controls that exist and whether they are switched on (self-assessment, GET /v1/privacy/kenya-dpa). It is not legal advice or proof of compliance: have your DPO and counsel review it.",
+   "file": "src/services/privacy/PRO-SEC-017.kenya-dpa-alignment.js",
+   "tests": [
+    "admin-batch2.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SEC-018",
+   "area": "SEC",
+   "name": "Vendor Governance",
+   "desc": "Document third-party processors, hosting locations, subprocessors and cross-border data transfers where relevant.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/privacy/PRO-SEC-018.vendor-governance.js",
+   "tests": [
+    "batch3-governance-qa.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SEC-019",
+   "area": "SEC",
+   "name": "Breach Response",
+   "desc": "Integrate security incident detection, containment, investigation and applicable notification procedures.",
+   "status": "built",
+   "note": "Breach register, deadlines and notification drafts are tested (docs/PRIVACY.md has the playbook). Deciding whether a breach must be reported, and to whom, is a legal decision for your DPO.",
+   "file": "src/services/privacy/PRO-SEC-019.breach-response.js",
+   "tests": [
+    "governance-reports.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SEC-020",
+   "area": "SEC",
+   "name": "Penetration Testing",
+   "desc": "Test authentication, authorization, evidence isolation, session integrity and media access controls.",
+   "status": "blackbox",
+   "note": "This is an automated self-test harness, not a penetration test. Tested: a static audit of the route table against the role matrix (dead or over-broad permissions, mutating public routes, self routes without a candidate guard) and an HTTP probe of every protected route with no token, a candidate token, a forged alg=none token and an oversized body. Findings are stored and tracked. NO independent human penetration test, fuzzing of media signalling, evidence-isolation attack, TURN/WebRTC testing, or infrastructure scan has been done; commission one before high-stakes use.",
+   "file": "src/services/security/PRO-SEC-020.penetration-testing.js",
+   "tests": [
+    "batch3-governance-qa.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SEC-021",
+   "area": "SEC",
+   "name": "Data Encryption Keys",
+   "desc": "Apply appropriate key rotation and access restrictions.",
+   "status": "blackbox",
+   "note": "Key custody supports env, a 0600 file (refused if group/world readable) or HashiCorp Vault KV, plus rotation with re-wrapping. Tested against a local stand-in for Vault only; NOT run against a real Vault, cloud KMS or HSM.",
+   "file": "src/services/security/PRO-SEC-021.key-rotation.js",
+   "tests": [
+    "batch4-integration.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SEC-022",
+   "area": "SEC",
+   "name": "Backup and Recovery",
+   "desc": "Protect essential records and test recovery procedures.",
+   "status": "blackbox",
+   "note": "Reconciliation of database rows against encrypted evidence files, plus evidence backup/restore with a verified manifest, are tested including a full-loss restore drill. The PostgreSQL side (scripts/backup.sh uses pg_dump) and offsite copies were NOT run: no PostgreSQL in this build environment. Rehearse it once on your server.",
+   "file": "src/services/evidence/PRO-SEC-022.storage-reconciliation.js",
+   "tests": [
+    "batch4-ops.test.js",
+    "governance-reports.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SEC-023",
+   "area": "SEC",
+   "name": "Administrative Change History",
+   "desc": "Record changes to proctoring policies, retention rules and privileged access.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/privacy/PRO-SEC-023.change-history.js",
+   "tests": [
+    "governance-reports.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SEC-024",
+   "area": "SEC",
+   "name": "Consent and Lawful Basis Records",
+   "desc": "Document the applicable lawful basis and required notices or permissions; do not treat a consent checkbox as automatically resolving every legal obligation.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/privacy/PRO-SEC-024.consent-records.js",
+   "tests": [
+    "identity-privacy.test.js"
+   ]
+  },
+  {
+   "code": "PRO-SEC-025",
+   "area": "SEC",
+   "name": "Privacy-Safe Defaults",
+   "desc": "Disable optional recording and secondary-camera collection unless the examination policy explicitly enables them.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/privacy/PRO-SEC-025.privacy-defaults.js",
+   "tests": [
+    "governance-reports.test.js"
+   ]
+  },
+  {
+   "code": "PRO-INTG-001",
+   "area": "INTG",
+   "name": "LMS Integration",
+   "desc": "Integrate with the existing LMS assessment engine and its authentication model.",
+   "status": "blackbox",
+   "note": "Generates OpenAPI 3.0 from the live route table with request and response schemas for the ~20 portal-facing and candidate-core routes (api/schemas.js; the same schemas validate requests at runtime). Routes outside that set are described by method, path, auth and permission only. NOT run against the real MEASUR portal: it was exercised only by the bundled reference portal (portal-reference/) and unit tests.",
+   "file": "src/services/integration/PRO-INTG-001.lms-contract.js",
+   "tests": [
+    "admin-batch2.test.js",
+    "batch4-integration.test.js"
+   ]
+  },
+  {
+   "code": "PRO-INTG-002",
+   "area": "INTG",
+   "name": "Examination Scheduling",
+   "desc": "Obtain examination times, durations and permitted attempt windows from the authoritative assessment system.",
+   "status": "blackbox",
+   "note": "Exam sync works by push (POST /v1/sync/exams) and by pull (PRO-INTG-016), both through the same validated path; tested against the bundled reference portal only, not the real MEASUR portal.",
+   "file": "src/services/integration/PRO-INTG-002.exam-schedule.js",
+   "tests": [
+    "batch4-integration.test.js"
+   ]
+  },
+  {
+   "code": "PRO-INTG-003",
+   "area": "INTG",
+   "name": "Student Registry Integration",
+   "desc": "Validate enrolment and examination eligibility against authorized institutional records.",
+   "status": "blackbox",
+   "note": "Roster sync (opaque student references only) works by push and by pull; tested against the bundled reference portal only, not the real MEASUR portal.",
+   "file": "src/services/integration/PRO-INTG-003.student-registry.js",
+   "tests": [
+    "batch4-integration.test.js"
+   ]
+  },
+  {
+   "code": "PRO-INTG-004",
+   "area": "INTG",
+   "name": "Registrar Integration",
+   "desc": "Provide the relevant review outcomes and audit references to authorized registrar workflows.",
+   "status": "blackbox",
+   "note": "Signed, retried, idempotent outbound events (session started/submitted, submission.accepted, case outcomes) are tested end to end with the reference portal verifying signatures and re-hashing answers. Not run against the real portal.",
+   "file": "src/services/integration/PRO-INTG-004.registrar-outcomes.js",
+   "tests": [
+    "batch4-integration.test.js"
+   ]
+  },
+  {
+   "code": "PRO-INTG-005",
+   "area": "INTG",
+   "name": "Assessment Office Integration",
+   "desc": "Route incident cases to authorized examination and assessment officers.",
+   "status": "blackbox",
+   "note": "Results hand-off: the portal fetches final answers with GET /v1/sessions/:id/submission and verifies the hash. Tested with the reference portal only; the real exam engine was not available.",
+   "file": "src/services/integration/PRO-INTG-005.assessment-office.js",
+   "tests": [
+    "batch4-integration.test.js"
+   ]
+  },
+  {
+   "code": "PRO-INTG-006",
+   "area": "INTG",
+   "name": "Support Ticket Integration",
+   "desc": "Create technical-support tickets for persistent camera, browser, network or session failures.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/integration/PRO-INTG-006.support-tickets.js",
+   "tests": [
+    "batch4-integration.test.js"
+   ]
+  },
+  {
+   "code": "PRO-INTG-007",
+   "area": "INTG",
+   "name": "Notification Integration",
+   "desc": "Send approved email, portal and other configured notifications without exposing sensitive evidence.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/integration/PRO-INTG-007.notifications.js",
+   "tests": [
+    "batch4-integration.test.js"
+   ]
+  },
+  {
+   "code": "PRO-INTG-008",
+   "area": "INTG",
+   "name": "Official Results Protection",
+   "desc": "Ensure proctoring alerts cannot directly alter official grades or independently invalidate a result.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/integration/PRO-INTG-008.results-protection.js",
+   "tests": [
+    "session-ops.test.js"
+   ]
+  },
+  {
+   "code": "PRO-INTG-009",
+   "area": "INTG",
+   "name": "Practical Assessment Integration",
+   "desc": "Support evidence-based practical examinations, demonstrations and competency assessment workflows.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/integration/PRO-INTG-009.practical-assessment.js",
+   "tests": [
+    "batch3-governance-qa.test.js"
+   ]
+  },
+  {
+   "code": "PRO-INTG-010",
+   "area": "INTG",
+   "name": "API and Webhook Contracts",
+   "desc": "Define authenticated, versioned interfaces and signed or otherwise verifiable event delivery.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/integration/PRO-INTG-010.webhooks.js",
+   "tests": [
+    "batch5-notifications.test.js",
+    "session-ops.test.js"
+   ]
+  },
+  {
+   "code": "PRO-INTG-011",
+   "area": "INTG",
+   "name": "PostgreSQL Integration",
+   "desc": "Reuse existing authoritative student and assessment records where appropriate; avoid unnecessary duplicate databases.",
+   "status": "blackbox",
+   "note": "SQL and migrations (up and down) were run against a real PostgreSQL 16 server through psql in batch 3 and the suite passed that way. The production driver path (the \"pg\" package with pooling) could not be installed in the build environment, so it has NOT been run.",
+   "file": "src/services/integration/PRO-INTG-011.postgres-status.js",
+   "tests": [
+    "admin-batch2.test.js"
+   ]
+  },
+  {
+   "code": "PRO-INTG-012",
+   "area": "INTG",
+   "name": "Event Reconciliation",
+   "desc": "Reconcile failed, delayed or duplicated integration events.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/integration/PRO-INTG-012.event-reconciliation.js",
+   "tests": [
+    "governance-reports.test.js"
+   ]
+  },
+  {
+   "code": "PRO-INTG-013",
+   "area": "INTG",
+   "name": "External Video Infrastructure",
+   "desc": "Support a separately deployed, secure real-time media service when required for multi-camera or live monitoring.",
+   "status": "blackbox",
+   "note": "Server side is unit-tested with synthetic inputs: HS256 join tokens in the LiveKit-style claim layout (video.room/roomJoin/canPublish/canSubscribe), opaque room names, HMAC-verified provider webhooks and a health probe with an injected fetcher. NOT run against a real media server (LiveKit, mediasoup or similar): token claim names, the webhook signature scheme and the room API were written from the public conventions and must be checked against the product you deploy. No media server ships with this repository.",
+   "file": "src/services/integration/PRO-INTG-013.external-video.js",
+   "tests": [
+    "batch3-media-ai.test.js"
+   ]
+  },
+  {
+   "code": "PRO-INTG-014",
+   "area": "INTG",
+   "name": "Integration Health Dashboard",
+   "desc": "Monitor dependencies and surface failures without exposing secrets or private recordings.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/integration/PRO-INTG-014.integration-health.js",
+   "tests": [
+    "governance-reports.test.js"
+   ]
+  },
+  {
+   "code": "PRO-ADM-001",
+   "area": "ADM",
+   "name": "Proctoring Policy Editor",
+   "desc": "Provide an authorized interface for configuring examination security policies.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/admin/PRO-ADM-001.policy-preview.js",
+   "tests": [
+    "admin-batch2.test.js",
+    "e2e/consoles.test.js"
+   ]
+  },
+  {
+   "code": "PRO-ADM-002",
+   "area": "ADM",
+   "name": "Examination Templates",
+   "desc": "Save reusable security profiles for common assessment types.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/admin/PRO-ADM-002.exam-templates.js",
+   "tests": [
+    "admin-batch2.test.js",
+    "e2e/consoles.test.js"
+   ]
+  },
+  {
+   "code": "PRO-ADM-003",
+   "area": "ADM",
+   "name": "Device Compatibility Reports",
+   "desc": "Report supported and unsupported device configurations.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/admin/PRO-ADM-003.device-compatibility.js",
+   "tests": [
+    "admin-batch2.test.js"
+   ]
+  },
+  {
+   "code": "PRO-ADM-004",
+   "area": "ADM",
+   "name": "Session Analytics",
+   "desc": "Report session starts, completions, interruptions and technical failures.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/admin/PRO-ADM-004.session-analytics.js",
+   "tests": [
+    "governance-reports.test.js"
+   ]
+  },
+  {
+   "code": "PRO-ADM-005",
+   "area": "ADM",
+   "name": "Alert Analytics",
+   "desc": "Track alert volumes, review outcomes and false-positive rates.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/admin/PRO-ADM-005.alert-analytics.js",
+   "tests": [
+    "governance-reports.test.js"
+   ]
+  },
+  {
+   "code": "PRO-ADM-006",
+   "area": "ADM",
+   "name": "Invigilator Workload Reports",
+   "desc": "Measure assignments, response times and unresolved cases.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/admin/PRO-ADM-006.workload-reports.js",
+   "tests": [
+    "governance-reports.test.js"
+   ]
+  },
+  {
+   "code": "PRO-ADM-007",
+   "area": "ADM",
+   "name": "Evidence Storage Analytics",
+   "desc": "Monitor media volume, storage utilization and retention operations.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/admin/PRO-ADM-007.evidence-storage-analytics.js",
+   "tests": [
+    "governance-reports.test.js"
+   ]
+  },
+  {
+   "code": "PRO-ADM-008",
+   "area": "ADM",
+   "name": "Connectivity Analytics",
+   "desc": "Identify recurring network and device problems.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/admin/PRO-ADM-008.connectivity-analytics.js",
+   "tests": [
+    "governance-reports.test.js"
+   ]
+  },
+  {
+   "code": "PRO-ADM-009",
+   "area": "ADM",
+   "name": "Audit Reports",
+   "desc": "Generate access-controlled records for institutional reviews.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/admin/PRO-ADM-009.audit-reports.js",
+   "tests": [
+    "governance-reports.test.js"
+   ]
+  },
+  {
+   "code": "PRO-ADM-010",
+   "area": "ADM",
+   "name": "Exportable Reports",
+   "desc": "Support authorized CSV and PDF exports with appropriate privacy protections.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/admin/PRO-ADM-010.report-export.js",
+   "tests": [
+    "batch3-governance-qa.test.js",
+    "governance-reports.test.js"
+   ]
+  },
+  {
+   "code": "PRO-ADM-011",
+   "area": "ADM",
+   "name": "Service Cost Monitoring",
+   "desc": "Track media bandwidth, storage, inference usage and per-exam operating costs.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/admin/PRO-ADM-011.cost-monitoring.js",
+   "tests": [
+    "governance-reports.test.js",
+    "e2e/consoles.test.js"
+   ]
+  },
+  {
+   "code": "PRO-ADM-012",
+   "area": "ADM",
+   "name": "Configuration Comparison",
+   "desc": "Compare security profiles and identify unintended policy differences.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/admin/PRO-ADM-012.config-comparison.js",
+   "tests": [
+    "governance-reports.test.js"
+   ]
+  },
+  {
+   "code": "PRO-ADM-013",
+   "area": "ADM",
+   "name": "Feature Rollout Controls",
+   "desc": "Enable features for selected examination groups before institution-wide deployment.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/admin/PRO-ADM-013.rollout.js",
+   "tests": [
+    "governance-reports.test.js"
+   ]
+  },
+  {
+   "code": "PRO-ADM-014",
+   "area": "ADM",
+   "name": "Operational Alerts",
+   "desc": "Notify administrators about failing services, storage pressure and persistent media interruptions.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/admin/PRO-ADM-014.ops-alerts.js",
+   "tests": [
+    "batch4-integration.test.js",
+    "e2e/consoles.test.js"
+   ]
+  },
+  {
+   "code": "PRO-ADM-015",
+   "area": "ADM",
+   "name": "Service-Level Monitoring",
+   "desc": "Track availability, latency and incident resolution times.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/admin/PRO-ADM-015.service-level-monitoring.js",
+   "tests": [
+    "governance-reports.test.js"
+   ]
+  },
+  {
+   "code": "PRO-QA-001",
+   "area": "QA",
+   "name": "Unit Tests",
+   "desc": "Test policy evaluation, event classification, authorization and session-state transitions.",
+   "status": "built",
+   "note": "Automated test suite: unit-network.test.js",
+   "file": "unit-network.test.js",
+   "tests": [
+    "unit-network.test.js"
+   ]
+  },
+  {
+   "code": "PRO-QA-002",
+   "area": "QA",
+   "name": "Integration Tests",
+   "desc": "Test the complete LMS, proctoring and assessment workflow.",
+   "status": "built",
+   "note": "Automated test suite: lifecycle.test.js",
+   "file": "lifecycle.test.js",
+   "tests": [
+    "lifecycle.test.js"
+   ]
+  },
+  {
+   "code": "PRO-QA-003",
+   "area": "QA",
+   "name": "SEB Compatibility Tests",
+   "desc": "Validate supported operating systems, configurations and exam-key verification.",
+   "status": "blackbox",
+   "note": "Known-answer tests of the server half run automatically: exam-key and config-key header verification (right key, wrong key, wrong URL, fragment handling, revoked and obsolete keys) and version/OS policy decisions across a version x OS grid. The keys in these vectors are generated here, NOT taken from a real SEB installation, so they prove the verifier is self-consistent, not that a real SEB produces the same hashes; that needs the SEB Config Tool and real clients (see PRO-SEB-019).",
+   "file": "src/services/qa/PRO-QA-003.seb-compatibility-tests.js",
+   "tests": [
+    "batch3-governance-qa.test.js"
+   ]
+  },
+  {
+   "code": "PRO-QA-004",
+   "area": "QA",
+   "name": "Camera Compatibility Tests",
+   "desc": "Test integrated webcams, supported USB cameras and secondary-device configurations.",
+   "status": "blackbox",
+   "note": "Two parts. (1) Tested: field analytics from real candidate sessions, i.e. webcam pre-flight outcomes grouped by browser and operating system, showing where cameras fail. (2) Tested as a recorder only: a manual matrix of integrated cameras, USB cameras and phone second cameras per OS and browser. No camera of any kind has been tested by this code; the matrix starts empty.",
+   "file": "src/services/qa/PRO-QA-004.camera-compatibility-tests.js",
+   "tests": [
+    "batch3-governance-qa.test.js"
+   ]
+  },
+  {
+   "code": "PRO-QA-005",
+   "area": "QA",
+   "name": "Browser Permission Tests",
+   "desc": "Test permission denial, revocation and restoration.",
+   "status": "blackbox",
+   "note": "Runs the permission denial / revocation / restoration scenarios through the real server services (pre-flight, camera selection, preview recovery, stream loss and recovery) on a throw-away test session whose exam id starts with \"QA-\". The browser side is simulated by reports: NO real browser prompt, \"Block\" click, revoked site setting or operating-system camera privacy switch has been exercised, and browsers differ in what they report after revocation.",
+   "file": "src/services/qa/PRO-QA-005.browser-permission-tests.js",
+   "tests": [
+    "batch3-governance-qa.test.js"
+   ]
+  },
+  {
+   "code": "PRO-QA-006",
+   "area": "QA",
+   "name": "Network Interruption Tests",
+   "desc": "Simulate connection loss, reconnection and incomplete media uploads.",
+   "status": "built",
+   "note": "Automated test suite: unit-network.test.js, e2e/candidate-flow.test.js",
+   "file": "unit-network.test.js",
+   "tests": [
+    "unit-network.test.js",
+    "e2e/candidate-flow.test.js"
+   ]
+  },
+  {
+   "code": "PRO-QA-007",
+   "area": "QA",
+   "name": "Load Tests",
+   "desc": "Test concurrent examination sessions, video streams and event processing under realistic workloads.",
+   "status": "blackbox",
+   "note": "The harness is real and tested at tiny scale (a handful of sessions): it provisions N candidates through the real services, then drives heartbeats and tamper-evident event appends concurrently, measuring latency percentiles, throughput and errors against configurable limits, and records the run. It runs in-process against whatever database the service uses, with no network, no TLS, no video and no real browsers, so its numbers are NOT a capacity statement for production. A realistic test needs the deployed topology, PostgreSQL, and many real clients (for example k6 against /v1/live/*).",
+   "file": "src/services/qa/PRO-QA-007.load-tests.js",
+   "tests": [
+    "batch3-governance-qa.test.js"
+   ]
+  },
+  {
+   "code": "PRO-QA-008",
+   "area": "QA",
+   "name": "Soak Tests",
+   "desc": "Test stability during prolonged examinations.",
+   "status": "blackbox",
+   "note": "A simulated-time soak is real and tested: it advances a controllable clock through a long exam (default 3 hours) with regular heartbeats and sweeps, and checks invariants (no false disconnects, the authoritative timer only counts down, event chain intact, bounded heap growth, bounded rows per simulated hour). It needs a simulated clock; with the wall clock it refuses. Hours of REAL elapsed time, real browsers, memory leaks in the client, sleep/wake of laptops and long-lived media sessions have not been exercised.",
+   "file": "src/services/qa/PRO-QA-008.soak-tests.js",
+   "tests": [
+    "batch3-governance-qa.test.js"
+   ]
+  },
+  {
+   "code": "PRO-QA-009",
+   "area": "QA",
+   "name": "Security Tests",
+   "desc": "Test unauthorized access, session replay, expired tokens and evidence isolation.",
+   "status": "partial",
+   "note": "Automated authorisation, token-forgery, replay, injection and oversize tests over every route; no external penetration test has been done (commission one before high-stakes use).",
+   "file": "security-qa.test.js",
+   "tests": [
+    "security-qa.test.js"
+   ]
+  },
+  {
+   "code": "PRO-QA-010",
+   "area": "QA",
+   "name": "Recovery Tests",
+   "desc": "Test application crashes, service restarts and database recovery.",
+   "status": "partial",
+   "note": "Restart on the same database, loss of the whole evidence volume with a verified restore, and crash-safe uploads are tested. A PostgreSQL restore drill was NOT run (no PostgreSQL in the build environment); rehearse scripts/backup.sh and a restore once on your server before this is closed.",
+   "file": "batch4-ops.test.js",
+   "tests": [
+    "batch4-ops.test.js",
+    "recovery-retention-migration.test.js"
+   ]
+  },
+  {
+   "code": "PRO-QA-011",
+   "area": "QA",
+   "name": "Accessibility Tests",
+   "desc": "Validate essential candidate workflows using supported assistive technologies.",
+   "status": "blackbox",
+   "note": "Tested: an automated lint of server-produced text (every candidate message template and alert rendering must have non-empty text, a spoken severity word, no colour-only wording and no sound dependence) and a recorder for manual walk-throughs of 12 essential flows with named assistive technologies and a coverage matrix. NO assistive technology (NVDA, JAWS, VoiceOver, TalkBack, switch or voice control) has been run by this code; there is no user interface in this repository to test, so the manual matrix starts at \"not_run\".",
+   "file": "src/services/qa/PRO-QA-011.accessibility-tests.js",
+   "tests": [
+    "batch3-governance-qa.test.js"
+   ]
+  },
+  {
+   "code": "PRO-QA-012",
+   "area": "QA",
+   "name": "False-Positive Evaluation",
+   "desc": "Measure the quality of AI alerts using appropriately governed test datasets.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/qa/PRO-QA-012.false-positive-evaluation.js",
+   "tests": [
+    "batch3-governance-qa.test.js"
+   ]
+  },
+  {
+   "code": "PRO-QA-013",
+   "area": "QA",
+   "name": "Retention Tests",
+   "desc": "Verify that evidence is retained and deleted according to policy.",
+   "status": "built",
+   "note": "Automated test suite: recovery-retention-migration.test.js",
+   "file": "recovery-retention-migration.test.js",
+   "tests": [
+    "recovery-retention-migration.test.js"
+   ]
+  },
+  {
+   "code": "PRO-QA-014",
+   "area": "QA",
+   "name": "Migration Safety",
+   "desc": "Make database changes backward-compatible where feasible and provide tested rollback procedures.",
+   "status": "built",
+   "note": "Automated test suite: recovery-retention-migration.test.js",
+   "file": "recovery-retention-migration.test.js",
+   "tests": [
+    "recovery-retention-migration.test.js"
+   ]
+  },
+  {
+   "code": "PRO-QA-015",
+   "area": "QA",
+   "name": "Production Readiness Gate",
+   "desc": "Require passing automated tests, security review, operational monitoring and documented recovery procedures before release.",
+   "status": "built",
+   "note": "",
+   "file": "src/services/core/PRO-QA-015.production-readiness-gate.js",
+   "tests": [
+    "admin-batch2.test.js"
+   ]
+  }
+ ]
+}

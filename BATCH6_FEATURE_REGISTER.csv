@@ -1,0 +1,590 @@
+feature_code,feature_name,batch5_status,batch6_status,colour,built_in_batch6,service_code,service_key,service_file,routes_or_hooks,tests,limitations
+PRO-B5-SVC-001,Service inventory registry,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-SVC-002,Service readiness endpoint,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-SVC-003,Service liveness endpoint,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-SVC-004,Dependency health aggregation,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-SVC-005,Startup configuration validation,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-SVC-006,Graceful service shutdown,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-SVC-007,Dependency timeout enforcement,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-SVC-008,Service version compatibility,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-SVC-009,Optional dependency degradation,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-SVC-010,Service resource limits,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-SVC-011,Service configuration validation,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-SVC-012,Service dependency graph,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-SVC-013,Service startup ordering,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-SVC-014,Service shutdown cleanup,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-SVC-015,Service capability declarations,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-SVC-016,Service ownership metadata,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-SVC-017,Service failure isolation,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-SVC-018,Service inventory consistency,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-API-001,Central route inventory,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-API-002,Request schema validation,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-API-003,Response contract validation,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-API-004,Standard error envelopes,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-API-005,Request correlation identifiers,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-API-006,Distributed trace propagation,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-API-007,API version compatibility,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-API-008,Request body limits,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,"Per-route bodyLimit (1 MiB JSON, 9 MiB chunks) enforced before parsing; oversize probe in the Batch 4 pentest self-test."
+PRO-B5-API-009,Upload request limits,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-API-010,Route-level rate limiting,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-API-011,Identity-aware rate limiting,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-API-012,Request timeout enforcement,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-API-013,Idempotency key handling,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-API-014,Pagination enforcement,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-API-015,Secure CORS configuration,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-API-016,Security response headers,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,"nosniff, CSP default-src none + frame-ancestors none, no-referrer, permissions policy, HSTS when secure. No COOP/CORP headers (not needed: no cross-origin documents are served)."
+PRO-B5-API-017,API permission registry,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-API-018,API contract documentation,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-API-019,API deprecation telemetry,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-API-020,API abuse detection,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-API-021,Downstream timeout budgets,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-API-022,Request size and complexity controls,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-DB-001,Versioned database migrations,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,"Migrations 001-006 are ordered, tracked in schema_migrations and each has a .down.sql; DB-002 adds preflight checks."
+PRO-B5-DB-002,Migration preflight checks,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-DB-003,Migration recovery procedures,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,Down scripts exist and BATCH5_DEPLOYMENT_RUNBOOK.md documents recovery; a failed-migration recovery drill on PostgreSQL has not been run.
+PRO-B5-DB-004,Connection-pool monitoring,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,db.poolStats() (pg + sqlite) feeds SVC-004 dependency health and DB-023 capacity samples; no leak detection or exhaustion alert yet.
+PRO-B5-DB-005,Transaction boundary enforcement,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,"Submission finalisation, evidence seal + event, case creation and model approvals are transactional; a full audit of every multi-write path was not done."
+PRO-B5-DB-006,Referential integrity validation,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,Foreign keys exist; DB-017/DB-019 detect orphans and contradictions after the fact. No validation sweep of every FK in PostgreSQL.
+PRO-B5-DB-007,Duplicate-record prevention,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,"Unique keys on submissions, idempotency keys, jobs, notifications dedupe and event partitions; other candidates (e.g. one open session per student) rely on application checks."
+PRO-B5-DB-008,Optimistic concurrency controls,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-DB-008,b6Occ,src/services/b6/PRO-B6-DB-008.optimistic-concurrency.js,PUT /v1/admin/services/:id/ownership; GET /v1/admin/b6/versions/:entity/:id; PUT /v1/admin/b6/flags/:name; PATCH /v1/admin/b6/risks/:id,tests/batch6-db-auth.test.js,
+PRO-B5-DB-009,Query timeout enforcement,MISSING,BUILT_UNTESTED_IN_REAL_ENVIRONMENT,BLACK,true,PRO-B6-DB-009,b6QueryTimeout,src/services/b6/PRO-B6-DB-009.query-timeout.js,GET /v1/admin/b6/query-timeouts,tests/batch6-db-auth.test.js,The caller-side deadline (work is abandoned and recorded) is tested on SQLite. The PostgreSQL path that also sets SET LOCAL statement_timeout so the server cancels the statement was NOT run against a PostgreSQL server.
+PRO-B5-DB-010,Slow-query diagnostics,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-DB-011,Index adequacy analysis,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-DB-012,Schema drift detection,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-DB-013,Data reconciliation service,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,"Portal event reconciliation (INTG-012), session reconciliation (B5-SES-021) and event reconciliation (B5-EVT-015) cover separate pairs; there is no single reconciliation service."
+PRO-B5-DB-014,Backup verification,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,verifyBackup re-hashes every file; JOB-019 runs it on a schedule and checks freshness.
+PRO-B5-DB-015,Restore verification,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,Restore of the evidence volume is verified in tests; a PostgreSQL restore into an isolated instance has not been exercised (no PostgreSQL in this environment).
+PRO-B5-DB-016,Retention enforcement,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,Retention sweep honours legal holds; now runs as the replay-controlled job retention.sweep (B5-JOB-015).
+PRO-B5-DB-017,Orphaned-record detection,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-DB-018,Sensitive-field encryption,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,Evidence files use envelope encryption with managed keys; database columns are not field-encrypted.
+PRO-B5-DB-019,Data consistency monitoring,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-DB-020,Database failure recovery,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,Restart and idempotent re-submission are tested; automatic pool reconnection after a PostgreSQL outage is delegated to pg and was not drilled.
+PRO-B5-DB-021,Read/write access separation,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-DB-021,b6ReadWriteSeparation,src/services/b6/PRO-B6-DB-021.read-write-separation.js,POST /v1/admin/b6/readonly-query,tests/batch6-db-auth.test.js,
+PRO-B5-DB-022,Database migration compatibility,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,Policy: additive migrations only; DB-002 warns about NOT NULL without DEFAULT. No overlapping-version deployment test.
+PRO-B5-DB-023,Database capacity monitoring,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-DB-024,Data deletion verification,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,Deletion proofs recorded and checked (EVD-014); B5-DB-019 flags deleted evidence without a proof.
+PRO-B5-JOB-001,Durable job queue,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-JOB-002,Scheduled job registry,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-JOB-003,Job idempotency,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-JOB-004,Bounded exponential retries,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-JOB-005,Dead-letter queue,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-JOB-006,Job lease management,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-JOB-007,Job cancellation,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-JOB-008,Job timeout enforcement,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-JOB-009,Job concurrency limits,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-JOB-010,Job priority management,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-JOB-011,Job progress reporting,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-JOB-012,Job replay authorization,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-JOB-013,Stuck-job detection,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-JOB-014,Job execution audit,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-JOB-015,Scheduled retention jobs,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-JOB-016,Evidence reconciliation jobs,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-JOB-017,Notification retry jobs,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-JOB-018,Expired-session cleanup,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-JOB-019,Backup verification jobs,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-JOB-020,Worker shutdown recovery,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-JOB-021,Queue capacity controls,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-JOB-022,Job dependency management,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-EVT-001,Versioned event envelope,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-EVT-002,Transactional outbox,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-EVT-003,Consumer inbox deduplication,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-EVT-004,Durable event delivery,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-EVT-005,Event schema validation,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-EVT-006,Event producer authentication,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-EVT-007,Consumer acknowledgment,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-EVT-008,Event retry policies,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-EVT-009,Poison-event isolation,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-EVT-010,Event replay controls,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-EVT-011,Event ordering controls,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-EVT-012,Consumer lag monitoring,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-EVT-013,Event retention policies,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-EVT-014,Event provenance,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-EVT-015,Event reconciliation,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-EVT-016,Event schema evolution,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-EVT-017,Event processing metrics,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-EVT-018,Event authorization boundaries,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-SES-001,Formal session state machine,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-SES-002,Idempotent session creation,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,Duplicate-session detection plus Idempotency-Key on the enter route.
+PRO-B5-SES-003,Eligibility revalidation,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-SES-004,Concurrent session conflict control,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-SES-005,Session heartbeat leases,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-SES-006,Server-authoritative timing,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-SES-007,Clock-skew handling,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,Server time is authoritative; explicit skew tolerance reporting is limited.
+PRO-B5-SES-008,Authorized pause workflow,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-SES-009,Authorized extension workflow,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-SES-010,Network interruption recovery,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-SES-011,Safe session resumption,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-SES-012,Session abandonment handling,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-SES-013,Submission idempotency,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-SES-014,Atomic submission finalization,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-SES-015,Submission receipt generation,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-SES-016,Submission integrity verification,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-SES-017,Finalization recovery,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,Finalisation is one transaction so it cannot be half-done; B5-JOB-018 completes overdue sessions and B5-SES-021 reports contradictions. No crash-injection test of the transaction.
+PRO-B5-SES-018,Session audit history,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-SES-019,Policy snapshot preservation,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-SES-020,Session termination cleanup,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,Closure releases session state; teardown of live media streams was not verified.
+PRO-B5-SES-021,Session-state reconciliation,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-SES-022,Session recovery authorization,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-SES-023,Session expiry reconciliation,DUPLICATE_OR_OVERLAPPING,DUPLICATE_OR_OVERLAPPING,BLANK,false,,,,,,Satisfied by Batch 4 attempt reconciliation and B5-JOB-018 (which never overwrites a final state).
+PRO-B5-SES-024,Administrative intervention history,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-AUT-001,OIDC metadata validation,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,JWKS-based verification exists; OIDC discovery-document validation was not implemented and needs a real identity provider to verify.
+PRO-B5-AUT-002,Signing-key rotation,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,JWKS keys are refreshed; rotation drill needs a real IdP.
+PRO-B5-AUT-003,Token claim validation,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,"Forged alg=none, wrong-audience and expired tokens are rejected in the pentest self-test."
+PRO-B5-AUT-004,Token revocation strategy,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,Candidate session tokens are short-lived and device-bound; portal JWT revocation needs the identity provider.
+PRO-B5-AUT-005,MFA enrollment controls,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-AUT-006,Privileged MFA enforcement,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-AUT-007,Login throttling,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-AUT-008,Account enumeration protection,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-AUT-008,b6EnumProtection,src/services/b6/PRO-B6-AUT-008.enumeration-protection.js,GET /v1/admin/b6/enumeration-signals,tests/batch6-db-auth.test.js,
+PRO-B5-AUT-009,Object-level authorization,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,Sessions/incidents are loaded with institution scoping; every object path was not individually audited.
+PRO-B5-AUT-010,Institution isolation,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,Institution scoping in loaders; no dedicated cross-institution test matrix.
+PRO-B5-AUT-011,Examination-scope isolation,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-AUT-012,Invigilator assignment enforcement,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-AUT-013,Reviewer separation of duties,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-AUT-014,Service-to-service authentication,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,Portal service calls are signed; internal calls are in-process.
+PRO-B5-AUT-015,Short-lived service credentials,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-AUT-015,b6ServiceCredentials,src/services/b6/PRO-B6-AUT-015.service-credentials.js,POST /v1/admin/b6/service-credentials; GET /v1/admin/b6/service-credentials; POST /v1/admin/b6/service-credentials/:jti/revoke,tests/batch6-db-auth.test.js,
+PRO-B5-AUT-016,Secret rotation support,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-AUT-016,b6SecretRotation,src/services/b6/PRO-B6-AUT-016.secret-rotation.js,GET /v1/admin/b6/secret-rotations; POST /v1/admin/b6/secret-rotations/:name/stage; POST /v1/admin/b6/secret-rotations/:name/activate; POST /v1/admin/b6/secret-rotations/:name/retire,tests/batch6-db-auth.test.js,
+PRO-B5-AUT-017,Privileged action audit,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-AUT-018,Safe logout and invalidation,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-AUT-018,b6TokenRevocation,src/services/b6/PRO-B6-AUT-018.safe-logout.js,POST /v1/auth/logout; POST /v1/admin/b6/force-logout,tests/batch6-db-auth.test.js,
+PRO-B5-AUT-019,CSRF protection,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,"Not applicable by design: authentication is by bearer header, never by cookie. Assessment only; no automated test asserts the absence of Set-Cookie."
+PRO-B5-AUT-020,Secure cookie configuration,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,No cookies are issued (see AUT-019).
+PRO-B5-AUT-021,Permission matrix enforcement,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,API-017 fails when a route names a permission no role holds.
+PRO-B5-AUT-022,Authorization regression tests,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,Batch 4 pentest self-test plus tests/batch5-governance.test.js (every new admin route refused without credentials and for a candidate token).
+PRO-B5-AUT-023,Emergency access governance,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-AUT-023,b6BreakGlass,src/services/b6/PRO-B6-AUT-023.emergency-access.js,POST /v1/admin/b6/break-glass; POST /v1/admin/b6/break-glass/:id/decision; POST /v1/admin/b6/break-glass/:id/end; GET /v1/admin/b6/break-glass,tests/batch6-db-auth.test.js,
+PRO-B5-AUT-024,Authentication anomaly monitoring,PARTIALLY_IMPLEMENTED,VERIFIED_COMPLETE,GREEN,true,PRO-B6-AUT-024,b6AuthAnomalies,src/services/b6/PRO-B6-AUT-024.auth-anomaly-monitoring.js,GET /v1/admin/b6/auth-anomalies,tests/batch6-db-auth.test.js,
+PRO-B5-EVD-001,Resumable upload sessions,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-EVD-002,Upload authorization,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-EVD-003,Chunk integrity verification,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-EVD-004,Chunk ordering validation,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-EVD-005,Multipart upload recovery,DUPLICATE_OR_OVERLAPPING,DUPLICATE_OR_OVERLAPPING,BLANK,false,,,,,,Same mechanism as EVD-001 (resumable chunked upload).
+PRO-B5-EVD-006,File-signature validation,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-EVD-007,Upload malware scanning,BLOCKED_EXTERNAL_DEPENDENCY,BLOCKED_EXTERNAL_DEPENDENCY,BLANK,false,,,,,,Needs a malware scanner (e.g. ClamAV daemon) that is not part of this environment.
+PRO-B5-EVD-008,Quarantine workflow,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-EVD-008,b6Quarantine,src/services/b6/PRO-B6-EVD-008.quarantine-workflow.js,GET /v1/admin/b6/quarantine; POST /v1/admin/b6/quarantine/:evidenceId/decision,tests/batch6-evidence-media.test.js,
+PRO-B5-EVD-009,Evidence manifest generation,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-EVD-010,Evidence-session linkage,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-EVD-011,Evidence-incident linkage,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-EVD-012,Cryptographic integrity verification,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-EVD-013,Encryption at rest,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-EVD-014,Evidence key rotation,PARTIALLY_IMPLEMENTED,VERIFIED_COMPLETE,GREEN,true,PRO-B6-EVD-014,b6EvidenceKeyRotation,src/services/b6/PRO-B6-EVD-014.evidence-key-rotation.js,POST /v1/admin/b6/evidence-keys/rotate; GET /v1/admin/b6/evidence-keys/rotations,tests/batch6-evidence-media.test.js,
+PRO-B5-EVD-015,Storage-provider abstraction,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,"Storage is behind one internal module, but only a filesystem provider exists."
+PRO-B5-EVD-016,Controlled evidence export,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-EVD-017,Temporary download authorization,PARTIALLY_IMPLEMENTED,VERIFIED_COMPLETE,GREEN,true,PRO-B6-EVD-017,b6DownloadTickets,src/services/b6/PRO-B6-EVD-017.download-tickets.js,POST /v1/evidence/:id/download-ticket; POST /v1/evidence-downloads/redeem,tests/batch6-evidence-media.test.js,
+PRO-B5-EVD-018,Evidence access auditing,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-EVD-019,Evidence redaction,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-EVD-020,Retention enforcement,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-EVD-021,Legal-hold controls,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-EVD-022,Orphaned-object reconciliation,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,storageReconciliation finds missing files and orphan objects; JOB-016 runs it on a schedule.
+PRO-B5-EVD-023,Failed-upload recovery,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,JOB-016 lists uploads unsealed after one hour.
+PRO-B5-EVD-024,Evidence backup restoration,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,Whole-volume restore verified; selective restore with metadata not implemented.
+PRO-B5-EVD-025,Deletion propagation,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,Files are removed and proven deleted; derivatives/caches beyond the evidence volume are not tracked.
+PRO-B5-EVD-026,Storage capacity monitoring,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,DB-023 samples evidence bytes and projects days until the volume is full.
+PRO-B5-EVD-027,Evidence lifecycle state machine,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,States uploading/sealed/deleted exist; review and processing states are not modelled.
+PRO-B5-EVD-028,Evidence provenance history,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-MED-001,Secure signaling authorization,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-MED-002,STUN/TURN configuration management,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,ICE servers are configurable; no validation or reachability probe of STUN/TURN.
+PRO-B5-MED-003,TURN credential lifecycle,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-MED-004,ICE failure recovery,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,Reconnection logic exists; ICE-specific recovery needs real browsers.
+PRO-B5-MED-005,Media connection health,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-MED-005,b6MediaHealth,src/services/b6/PRO-B6-MED-005.connection-health.js,POST /v1/live/media-stats; GET /v1/sessions/:id/media-health,tests/batch6-evidence-media.test.js,
+PRO-B5-MED-006,Stream teardown,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-MED-006,b6StreamTeardown,src/services/b6/PRO-B6-MED-006.stream-teardown.js,(session closure),tests/batch6-evidence-media.test.js,
+PRO-B5-MED-007,Reconnection backoff,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-MED-007,b6ReconnectBackoff,src/services/b6/PRO-B6-MED-007.reconnection-backoff.js,POST /v1/live/media/:kind/open; POST /v1/live/media/:kind/connected; GET /v1/sessions/:id/media-health,tests/batch6-evidence-media.test.js,
+PRO-B5-MED-008,Stream quality telemetry,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-MED-009,Adaptive media quality,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-MED-010,Packet-loss monitoring,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-MED-010,b6PacketLoss,src/services/b6/PRO-B6-MED-010.packet-loss.js,,tests/batch6-evidence-media.test.js,
+PRO-B5-MED-011,Jitter monitoring,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-MED-011,b6Jitter,src/services/b6/PRO-B6-MED-011.jitter.js,,tests/batch6-evidence-media.test.js,
+PRO-B5-MED-012,Timestamp synchronization,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-MED-013,Multi-camera synchronization,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-MED-014,Stream ownership validation,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-MED-015,Device conflict detection,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-MED-016,Camera permission recovery,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-MED-017,Microphone permission recovery,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-MED-017,b6MicRecovery,src/services/b6/PRO-B6-MED-017.microphone-recovery.js,POST /v1/live/microphone/recovery; POST /v1/live/microphone/recovery/:id/confirm,tests/batch6-evidence-media.test.js,
+PRO-B5-MED-018,Screen-share failure recovery,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-MED-019,Network handover recovery,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-MED-020,Low-bandwidth degradation,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-MED-021,Live-view authorization,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-MED-022,Secondary-camera pairing security,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-MED-023,Secondary-camera pairing expiry,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-MED-024,Media capacity monitoring,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-MED-024,b6MediaCapacity,src/services/b6/PRO-B6-MED-024.media-capacity.js,POST /v1/live/media/:kind/open; GET /v1/admin/b6/media/capacity,tests/batch6-evidence-media.test.js,
+PRO-B5-MED-025,Media-provider outage handling,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-MED-026,Stream access audit,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,media.view is written to the audit log.
+PRO-B5-MED-027,Abandoned stream cleanup,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-MED-027,b6AbandonedStreams,src/services/b6/PRO-B6-MED-027.abandoned-stream-cleanup.js,POST /v1/admin/b6/media/cleanup,tests/batch6-evidence-media.test.js,
+PRO-B5-MED-028,Browser capability diagnostics,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-AIM-001,Model registry,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-AIM-002,Model version pinning,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,"Pins are stored and resolvable, and set by deploy/rollback. Batch 4 detectors run on the candidate device, so no server-side inference call exists yet that stamps the pinned version onto its output; that stamping is an open item (see BATCH5_GAP_AUDIT.md)."
+PRO-B5-AIM-003,Model provenance verification,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,Artifact SHA-256 and provenance are recorded and required at registration; the artifact bytes themselves are not re-hashed (the artifact is not stored by this service).
+PRO-B5-AIM-004,Model deployment approval,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-AIM-005,Model rollback,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-AIM-006,Inference request validation,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-AIM-007,Inference timeout enforcement,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-AIM-008,Inference concurrency controls,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-AIM-009,Inference queue backpressure,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-AIM-010,Model-serving health checks,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-AIM-011,CPU/GPU resource monitoring,MISSING,BUILT_UNTESTED_IN_REAL_ENVIRONMENT,BLACK,true,PRO-B6-AIM-011,b6ResourceMonitor,src/services/b6/PRO-B6-AIM-011.resource-monitoring.js,GET /v1/admin/b6/resources,tests/batch6-models-cases-notices.test.js,"CPU, memory and event-loop sampling is tested. GPU figures come from the nvidia-smi command and were NOT run on a machine with a GPU; without one the service reports gpu: null rather than a value."
+PRO-B5-AIM-012,Inference latency metrics,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-AIM-012,b6InferenceMetrics,src/services/b6/PRO-B6-AIM-012.inference-latency.js,GET /v1/admin/b6/ai/inference,tests/batch6-models-cases-notices.test.js,
+PRO-B5-AIM-013,Confidence calibration evaluation,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-AIM-014,Threshold versioning,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-AIM-015,Model drift monitoring,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-AIM-015,b6ModelDrift,src/services/b6/PRO-B6-AIM-015.model-drift.js,POST /v1/admin/b6/ai/drift/baseline; POST /v1/admin/b6/ai/drift/check; GET /v1/admin/b6/ai/drift/:model,tests/batch6-models-cases-notices.test.js,
+PRO-B5-AIM-016,False-positive review analytics,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-AIM-017,Human-review escalation,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-AIM-018,Model decision provenance,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-AIM-019,Dataset access governance,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-AIM-019,b6DatasetGovernance,src/services/b6/PRO-B6-AIM-019.dataset-governance.js,POST /v1/admin/b6/datasets; GET /v1/admin/b6/datasets; POST /v1/admin/b6/datasets/:id/grants; POST /v1/admin/b6/dataset-grants/:id/revoke; POST /v1/admin/b6/datasets/:id/access; GET /v1/admin/b6/datasets/:id/access-log,tests/batch6-models-cases-notices.test.js,
+PRO-B5-AIM-020,Sensitive inference data minimization,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-AIM-021,Inference-provider fallback,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-AIM-022,Provider outage handling,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-AIM-023,Real-time inference prioritization,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-AIM-024,Batch inference processing,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,Queued jobs are processed asynchronously.
+PRO-B5-AIM-025,AI cost attribution,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-AIM-026,Model fairness evaluation,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-AIM-027,Model error monitoring,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-AIM-028,AI feature kill switch,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-INC-001,Incident deduplication,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-INC-002,Event-to-incident correlation,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-INC-003,Incident state machine,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-INC-004,Incident severity policy,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-INC-005,Evidence completeness validation,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-INC-005,b6EvidenceCompleteness,src/services/b6/PRO-B6-INC-005.evidence-completeness.js,GET /v1/incidents/:id/evidence-completeness,tests/batch6-models-cases-notices.test.js,
+PRO-B5-INC-006,Reviewer assignment constraints,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-INC-007,Reviewer workload balancing,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-INC-008,Conflict-of-interest declaration,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-INC-009,Separation of decision duties,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-INC-010,Reviewer rationale records,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-INC-011,Candidate explanation workflow,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-INC-012,Appeal submission,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-INC-013,Appeal acknowledgment,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-INC-014,Appeal assignment,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-INC-015,Appeal outcome recording,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-INC-016,Decision reversal history,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-INC-017,Decision versioning,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-INC-018,Case reopening,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-INC-019,Duplicate appeal detection,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-INC-019,b6AppealDuplicates,src/services/b6/PRO-B6-INC-019.duplicate-appeals.js,GET /v1/incidents/:id/appeal-history,tests/batch6-models-cases-notices.test.js,
+PRO-B5-INC-020,Evidence preservation during appeal,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,Legal hold can be applied; automatic preservation on appeal is not wired.
+PRO-B5-INC-021,Review deadline escalation,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-INC-022,Case closure validation,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-INC-023,Reviewer disagreement analytics,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-INC-023,b6ReviewerDisagreement,src/services/b6/PRO-B6-INC-023.reviewer-disagreement.js,GET /v1/admin/b6/reviewer-disagreement,tests/batch6-models-cases-notices.test.js,
+PRO-B5-INC-024,Procedural fairness checklist,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-INC-025,Evidence access history,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-INC-026,Controlled case export,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-NOT-001,Notification template registry,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-NOT-002,Template versioning,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-NOT-003,Channel selection,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-NOT-004,Transactional notification outbox,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-NOT-005,Delivery receipt processing,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-NOT-006,Provider error normalization,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-NOT-007,Notification retry policies,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-NOT-008,Duplicate notification suppression,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-NOT-009,Notification status history,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-NOT-010,Scheduled notifications,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-NOT-011,Critical operational alerts,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-NOT-012,Technical interruption notices,PARTIALLY_IMPLEMENTED,VERIFIED_COMPLETE,GREEN,true,PRO-B6-NOT-012,b6InterruptionNotices,src/services/b6/PRO-B6-NOT-012.interruption-notices.js,(interruption opened),tests/batch6-models-cases-notices.test.js,
+PRO-B5-NOT-013,Invigilator assignment notices,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-NOT-013,b6AssignmentNotices,src/services/b6/PRO-B6-NOT-013.assignment-notices.js,(invigilator assignment),tests/batch6-models-cases-notices.test.js,
+PRO-B5-NOT-014,Appeal status notices,PARTIALLY_IMPLEMENTED,VERIFIED_COMPLETE,GREEN,true,PRO-B6-NOT-014,b6AppealNotices,src/services/b6/PRO-B6-NOT-014.appeal-notices.js,(appeal submission and decision),tests/batch6-models-cases-notices.test.js,
+PRO-B5-NOT-015,Security alert routing,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-NOT-016,Localization support,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-NOT-017,Safe notification redaction,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-NOT-018,Provider health monitoring,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-NOT-019,Notification cost monitoring,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-NOT-019,b6NotificationCosts,src/services/b6/PRO-B6-NOT-019.notification-costs.js,GET /v1/admin/b6/notification-costs; PUT /v1/admin/b6/notification-budgets/:channel,tests/batch6-models-cases-notices.test.js,
+PRO-B5-NOT-020,Fallback-channel policy,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-UI-CAN-001,Candidate session dashboard,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-CAN-002,Session instructions,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-CAN-003,Policy disclosure,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-CAN-004,Accommodation confirmation,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-CAN-005,Identity verification,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-CAN-006,Identity failure recovery,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-CAN-007,Equipment compatibility checker,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-CAN-008,Camera troubleshooting,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-CAN-009,Microphone troubleshooting,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-CAN-010,Screen-sharing permissions,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-CAN-011,Network diagnostic page,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-CAN-012,Secondary-camera pairing,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-CAN-013,Secondary-camera preview,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-CAN-014,SEB verification page,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-CAN-015,Preflight checklist,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-CAN-016,Session waiting room,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-CAN-017,Session readiness confirmation,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-CAN-018,Active session status,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-CAN-019,Warning history,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-CAN-020,Pause or extension request,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-CAN-021,Technical support request,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-CAN-022,Emergency interruption workflow,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-CAN-023,Reconnection recovery page,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-CAN-024,Session resumption confirmation,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-CAN-025,Submission progress page,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-CAN-026,Submission receipt page,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-CAN-027,Session completion page,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-CAN-028,Candidate explanation form,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-CAN-029,Appeal submission page,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-CAN-030,Appeal status page,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-CAN-031,Privacy information page,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-CAN-032,Accessibility support page,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-CAN-033,Browser compatibility help,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-CAN-034,Evidence-processing status,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-INV-001,Invigilator dashboard,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-INV-002,Assigned session list,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-INV-003,Live session status board,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-INV-004,Candidate roster,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-INV-005,Waiting-room controls,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-INV-006,Live camera wall,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-INV-007,Secondary-camera monitor,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-INV-008,Screen-view panel,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-INV-009,Candidate session timeline,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-INV-010,Real-time alert queue,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-INV-011,Explainable risk panel,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-INV-012,Evidence viewer,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-INV-013,Evidence integrity indicator,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-INV-014,Technical interruption queue,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-INV-015,Candidate messaging,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-INV-016,Pause and resume controls,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-INV-017,Escalation and handover,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-INV-018,Reviewer notes,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-INV-019,Incident creation and triage,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-INV-020,Case assignment,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-INV-021,Evidence bookmarking,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-INV-022,Review checklist,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-INV-023,Candidate explanation viewer,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-INV-024,Incident finding form,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-INV-025,Connection-health dashboard,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-INV-026,Invigilator workload dashboard,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-INV-027,Supervisor oversight dashboard,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-INV-028,Intervention audit history,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-ADM-001,Proctoring service overview,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-ADM-002,Dependency health dashboard,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-ADM-003,Feature implementation register,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-ADM-004,Proctoring policy editor,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-ADM-005,Policy version comparison,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-ADM-006,Policy preview and validation,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-ADM-007,Policy activation and rollback,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-ADM-008,Proctoring template management,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-ADM-009,Device compatibility configuration,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-ADM-010,SEB configuration management,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-ADM-011,Trusted-origin management,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-ADM-012,Camera policy management,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-ADM-013,Secondary-camera policy management,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-ADM-014,Accommodation administration,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-ADM-015,Identity review queue,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-ADM-016,Identity appeal management,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-ADM-017,Incident governance settings,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-ADM-018,Evidence retention configuration,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-ADM-019,Privacy request management,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-ADM-020,Deletion verification dashboard,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-ADM-021,Key and certificate status,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-ADM-022,Integration configuration,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-ADM-023,Integration failure queue,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-ADM-024,Webhook delivery history,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-ADM-025,Notification provider configuration,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-ADM-026,Background job dashboard,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-ADM-027,Dead-letter queue console,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-ADM-028,AI model registry interface,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-ADM-029,AI threshold management,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-ADM-030,AI performance dashboard,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-ADM-031,Evidence storage dashboard,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-ADM-032,Backup and restore dashboard,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-ADM-033,Audit report generator,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-ADM-034,Security events dashboard,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-ADM-035,Operational alert console,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-ADM-036,Performance dashboard,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-ADM-037,Cost and resource dashboard,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-ADM-038,Release and feature-flag controls,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-ADM-039,Maintenance mode controls,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-ADM-040,Configuration drift dashboard,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-ADM-041,Disaster recovery dashboard,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-ADM-042,Administrative access history,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-REV-001,Reviewer work queue,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-REV-002,Evidence completeness workspace,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-REV-003,Incident review workspace,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-REV-004,Conflict-of-interest declaration,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-REV-005,Independent appeal workspace,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-REV-006,Decision history viewer,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-REV-007,Case comparison interface,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-REV-008,Procedural fairness checklist,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-REV-009,Evidence access audit viewer,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-REV-010,Compliance report viewer,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-REV-011,Controlled report export,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-REV-012,Case closure workspace,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-SUP-001,Proctoring support queue,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-SUP-002,Session diagnostic lookup,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-SUP-003,Connectivity troubleshooting,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-SUP-004,Device-check troubleshooting,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-SUP-005,Upload failure diagnostics,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-SUP-006,Integration error inspection,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-SUP-007,Job failure inspection,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-SUP-008,Notification delivery inspection,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-SUP-009,Recovery request workflow,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-SUP-010,Engineering escalation,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-SUP-011,Resolution notes,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-SUP-012,Service outage notices,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UI-SUP-013,Support action audit,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-INT-001,OIDC integration adapter,BLOCKED_EXTERNAL_DEPENDENCY,BLOCKED_EXTERNAL_DEPENDENCY,BLANK,false,,,,,,"Needs the institution identity provider (issuer, client registration) to verify end to end."
+PRO-B5-INT-002,Candidate identity synchronization,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-INT-003,Examination schedule ingestion,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-INT-004,Eligibility verification adapter,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-INT-005,Policy retrieval adapter,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-INT-006,Session launch handoff,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-INT-007,Session outcome delivery,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-INT-008,Submission receipt integration,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-INT-009,Incident outcome integration,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-INT-010,Support-ticket adapter,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-INT-011,Notification adapter,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-INT-012,Media provider adapter,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-INT-013,Webhook signature validation,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-INT-014,Webhook replay protection,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,Timestamp tolerance of five minutes; no nonce store for inbound webhooks.
+PRO-B5-INT-015,Webhook retry and recovery,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-INT-016,Integration reconciliation,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-INT-017,Integration schema versioning,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,Internal event schemas evolve safely; external portal contracts are versioned only by the API version header.
+PRO-B5-INT-018,Integration health monitoring,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-INT-019,Environment separation,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-INT-019,b6EnvSeparation,src/services/b6/PRO-B6-INT-019.environment-separation.js,POST /v1/admin/b6/environments/declare; GET /v1/admin/b6/environments/check,tests/batch6-models-cases-notices.test.js,
+PRO-B5-INT-020,Integration credential rotation,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-INT-020,b6IntegrationRotation,src/services/b6/PRO-B6-INT-020.integration-credential-rotation.js,POST /v1/admin/b6/integration-rotation/self-test,tests/batch6-db-auth.test.js,
+PRO-B5-INT-021,Integration contract testing,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,portal-reference exercises the contract; no external partner contract tests.
+PRO-B5-INT-022,Integration failure reporting,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-SEC-001,Broken-access-control audit,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-SEC-002,Injection protection,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,All SQL is parameterised; the pentest self-test includes an injection probe.
+PRO-B5-SEC-003,Cross-site scripting protection,PARTIALLY_IMPLEMENTED,VERIFIED_COMPLETE,GREEN,true,PRO-B6-SEC-003,b6XssScan,src/services/b6/PRO-B6-SEC-003.xss-scan.js,POST /v1/admin/b6/scans/xss,tests/batch6-security-obs.test.js,
+PRO-B5-SEC-004,CSRF assessment,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,"Assessment: bearer-header authentication, no cookies, so CSRF does not apply; recorded in BATCH5_SECURITY_AUDIT.md."
+PRO-B5-SEC-005,SSRF protection,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-SEC-005,b6Ssrf,src/services/b6/PRO-B6-SEC-005.ssrf-protection.js,,tests/batch6-security-obs.test.js,
+PRO-B5-SEC-006,Safe redirect validation,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-SEC-006,b6SafeRedirect,src/services/b6/PRO-B6-SEC-006.redirect-validation.js,,tests/batch6-security-obs.test.js,
+PRO-B5-SEC-007,Path traversal protection,PARTIALLY_IMPLEMENTED,VERIFIED_COMPLETE,GREEN,true,PRO-B6-SEC-007,b6PathGuard,src/services/b6/PRO-B6-SEC-007.path-traversal.js,,tests/batch6-security-obs.test.js,
+PRO-B5-SEC-008,Unsafe deserialization protection,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-SEC-008,b6SafeParse,src/services/b6/PRO-B6-SEC-008.deserialization-protection.js,POST /v1/admin/b6/qa/unsafe-input-check,tests/batch6-security-obs.test.js,
+PRO-B5-SEC-009,Secret leakage detection,PARTIALLY_IMPLEMENTED,VERIFIED_COMPLETE,GREEN,true,PRO-B6-SEC-009,b6SecretScan,src/services/b6/PRO-B6-SEC-009.secret-leakage-detection.js,POST /v1/admin/b6/scans/secrets,tests/batch6-security-obs.test.js,
+PRO-B5-SEC-010,Sensitive response minimization,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-SEC-011,Rate-limit bypass testing,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-SEC-012,Replay-attack protection,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-SEC-013,Race-condition testing,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,Concurrent idempotent requests and concurrent schedule ticks are tested; no systematic race test of authorisation state.
+PRO-B5-SEC-014,Privilege-escalation testing,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-SEC-015,Session fixation protection,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-SEC-016,Upload vulnerability testing,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-SEC-017,Dependency vulnerability scanning,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-SEC-017,b6DependencyScan,src/services/b6/PRO-B6-SEC-017.dependency-scanning.js,POST /v1/admin/b6/advisories; POST /v1/admin/b6/dependency-scan,tests/batch6-security-obs.test.js,
+PRO-B5-SEC-018,Secure error reporting,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,"tests/batch5-api.test.js proves a 500 carries no message, SQL or secret."
+PRO-B5-SEC-019,Key management controls,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-SEC-020,Backup access controls,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-SEC-020,b6BackupAccess,src/services/b6/PRO-B6-SEC-020.backup-access-controls.js,POST /v1/admin/b6/backup-grants; POST /v1/admin/b6/backup-access/authorize; GET /v1/admin/b6/backup-access/log,tests/batch6-security-obs.test.js,
+PRO-B5-SEC-021,Evidence access abuse detection,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-SEC-021,b6EvidenceAbuse,src/services/b6/PRO-B6-SEC-021.evidence-access-abuse.js,GET /v1/admin/b6/evidence-abuse; POST /v1/admin/b6/evidence-abuse/scan; POST /v1/admin/b6/evidence-abuse/:id/review,tests/batch6-security-obs.test.js,
+PRO-B5-SEC-022,Security incident workflow,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-SEC-023,Privacy impact documentation,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-SEC-024,Data minimization controls,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-SEC-025,Retention policy enforcement,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-SEC-026,Environment isolation,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-SEC-026,b6TestDataIsolation,src/services/b6/PRO-B6-SEC-026.test-data-isolation.js,POST /v1/admin/b6/scans/test-data,tests/batch6-security-obs.test.js,
+PRO-B5-SEC-027,Administrative step-up authentication,PARTIALLY_IMPLEMENTED,VERIFIED_COMPLETE,GREEN,true,PRO-B6-SEC-027,b6StepUp,src/services/b6/PRO-B6-SEC-027.admin-step-up.js,POST /v1/admin/b6/step-up,tests/batch6-db-auth.test.js,
+PRO-B5-SEC-028,Audit log integrity verification,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-SEC-029,Breach response readiness,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-SEC-030,Vendor integration risk review,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-OBS-001,Structured application logging,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-OBS-002,Correlation-aware logs,PARTIALLY_IMPLEMENTED,VERIFIED_COMPLETE,GREEN,true,PRO-B6-OBS-002,b6Logs,src/services/b6/PRO-B6-OBS-002.correlated-logging.js,GET /v1/admin/b6/logs,tests/batch6-security-obs.test.js,
+PRO-B5-OBS-003,Distributed tracing,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,W3C trace context is propagated; there is no span exporter or collector.
+PRO-B5-OBS-004,Service metrics collection,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-OBS-005,API latency monitoring,PARTIALLY_IMPLEMENTED,VERIFIED_COMPLETE,GREEN,true,PRO-B6-OBS-005,b6ApiLatency,src/services/b6/PRO-B6-OBS-005.api-latency.js,GET /v1/admin/b6/latency,tests/batch6-security-obs.test.js,
+PRO-B5-OBS-006,Database pool monitoring,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-OBS-007,Queue depth monitoring,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,Queue depth and oldest-queued lag are in dependency health; job capacity and event consumer lag have their own endpoints.
+PRO-B5-OBS-008,Worker health monitoring,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-OBS-009,Media health monitoring,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-OBS-009,b6MediaMonitoring,src/services/b6/PRO-B6-OBS-009.media-health-monitoring.js,GET /v1/admin/b6/media/health,tests/batch6-security-obs.test.js,
+PRO-B5-OBS-010,AI inference monitoring,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-OBS-010,b6AiMonitoring,src/services/b6/PRO-B6-OBS-010.ai-inference-monitoring.js,GET /v1/admin/b6/ai/monitoring,tests/batch6-security-obs.test.js,
+PRO-B5-OBS-011,Upload failure monitoring,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-OBS-012,Storage growth monitoring,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-OBS-013,Backup freshness monitoring,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-OBS-014,Notification failure monitoring,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-OBS-015,Integration failure monitoring,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-OBS-016,Security event monitoring,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-OBS-017,Service-level indicators,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-OBS-018,Service-level objectives,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-OBS-019,Alert deduplication,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-OBS-020,Alert escalation,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-OBS-021,Operational runbooks,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,BATCH5_OPERATIONS_RUNBOOK.md (documentation only; not drilled).
+PRO-B5-OBS-022,Safe diagnostic export,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-OBS-022,b6DiagnosticExport,src/services/b6/PRO-B6-OBS-022.safe-diagnostic-export.js,GET /v1/admin/b6/diagnostics,tests/batch6-security-obs.test.js,
+PRO-B5-OBS-023,Maintenance status monitoring,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-OBS-023,b6MaintenanceStatus,src/services/b6/PRO-B6-OBS-023.maintenance-status.js,GET /v1/status,tests/batch6-security-obs.test.js,
+PRO-B5-OBS-024,Production readiness checks,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-PERF-001,Baseline performance benchmarks,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-PERF-002,Database connection sizing,MISSING,BUILT_UNTESTED_IN_REAL_ENVIRONMENT,BLACK,true,PRO-B6-PERF-002,b6ConnectionSizing,src/services/b6/PRO-B6-PERF-002.connection-sizing.js,,tests/batch6-perf-qa.test.js,"The arithmetic and the representative-query timing are tested on an in-memory SQLite database. The query times that drive the recommendation were NOT measured against PostgreSQL, so the pool size printed for a real deployment is a method, not a measurement, until run with DATABASE_URL."
+PRO-B5-PERF-003,Queue backpressure testing,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,"Backpressure behaviour is tested functionally, not under sustained load."
+PRO-B5-PERF-004,API concurrency testing,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-PERF-005,CPU and memory profiling,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-PERF-005,b6Profiler,src/services/b6/PRO-B6-PERF-005.cpu-memory-profiling.js,,tests/batch6-perf-qa.test.js,
+PRO-B5-PERF-006,Evidence upload throughput testing,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-PERF-006,b6UploadThroughput,src/services/b6/PRO-B6-PERF-006.upload-throughput.js,,tests/batch6-perf-qa.test.js,
+PRO-B5-PERF-007,Media relay load testing,MISSING,BUILT_UNTESTED_IN_REAL_ENVIRONMENT,BLACK,true,PRO-B6-PERF-007,b6MediaLoad,src/services/b6/PRO-B6-PERF-007.media-relay-load.js,,tests/batch6-perf-qa.test.js,"This drives the signalling plane (rooms, viewers, offer/answer/ICE messages, capacity admission) at N rooms. It does NOT move media: concurrent video/audio streams through a real TURN/SFU relay were never generated, so no relay capacity figure exists and none is claimed."
+PRO-B5-PERF-008,AI inference capacity testing,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-PERF-008,b6AiIntakeCapacity,src/services/b6/PRO-B6-PERF-008.ai-intake-capacity.js,,tests/batch6-perf-qa.test.js,
+PRO-B5-PERF-009,Invigilator dashboard load testing,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-PERF-009,b6DashboardLoad,src/services/b6/PRO-B6-PERF-009.dashboard-load.js,,tests/batch6-perf-qa.test.js,
+PRO-B5-PERF-010,Database index performance testing,MISSING,BUILT_UNTESTED_IN_REAL_ENVIRONMENT,BLACK,true,PRO-B6-PERF-010,b6IndexPerformance,src/services/b6/PRO-B6-PERF-010.index-performance.js,,tests/batch6-perf-qa.test.js,Measured on SQLite with representative row counts: it proves an index is used and how much it saves there. PostgreSQL planner behaviour and absolute timings on production hardware were NOT measured.
+PRO-B5-PERF-011,Bounded memory verification,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-PERF-011,b6BoundedMemory,src/services/b6/PRO-B6-PERF-011.bounded-memory.js,,tests/batch6-perf-qa.test.js,
+PRO-B5-PERF-012,Connection leak testing,MISSING,BUILT_UNTESTED_IN_REAL_ENVIRONMENT,BLACK,true,PRO-B6-PERF-012,b6ConnectionLeak,src/services/b6/PRO-B6-PERF-012.connection-leak.js,,tests/batch6-perf-qa.test.js,"Leak behaviour of the transaction wrapper, media rooms and viewers is tested on SQLite. The PostgreSQL pool (idle/total/waiting counts after failing transactions) was NOT observed against a real server, where an unreleased client would show."
+PRO-B5-PERF-013,Stateless service scaling,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-PERF-013,b6StatelessScaling,src/services/b6/PRO-B6-PERF-013.stateless-scaling.js,,tests/batch6-perf-qa.test.js,
+PRO-B5-PERF-014,Shared-state consistency testing,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-PERF-014,b6SharedState,src/services/b6/PRO-B6-PERF-014.shared-state-consistency.js,,tests/batch6-perf-qa.test.js,
+PRO-B5-PERF-015,Cache correctness testing,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-PERF-015,b6CacheCorrectness,src/services/b6/PRO-B6-PERF-015.cache-correctness.js,,tests/batch6-perf-qa.test.js,
+PRO-B5-PERF-016,Load shedding,PARTIALLY_IMPLEMENTED,VERIFIED_COMPLETE,GREEN,true,PRO-B6-PERF-016,b6LoadShedding,src/services/b6/PRO-B6-PERF-016.load-shedding.js,GET /v1/admin/b6/load-shedding,tests/batch6-security-obs.test.js,
+PRO-B5-PERF-017,Resource quota enforcement,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-PERF-018,Soak testing,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-PERF-019,Failure-under-load testing,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-PERF-019,b6FailureUnderLoad,src/services/b6/PRO-B6-PERF-019.failure-under-load.js,,tests/batch6-perf-qa.test.js,
+PRO-B5-PERF-020,Capacity report generation,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-PERF-020,b6CapacityReport,src/services/b6/PRO-B6-PERF-020.capacity-report.js,GET /v1/admin/b6/perf/report,tests/batch6-perf-qa.test.js,
+PRO-B5-DEP-001,Reproducible build pipeline,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-DEP-001,b6ReproducibleBuild,src/services/b6/PRO-B6-DEP-001.reproducible-build.js,POST /v1/admin/b6/build-manifests; GET /v1/admin/b6/build-manifests/:id/verify,tests/batch6-release-recovery.test.js,
+PRO-B5-DEP-002,Lockfile verification,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-DEP-002,b6Lockfile,src/services/b6/PRO-B6-DEP-002.lockfile-verification.js,,tests/batch6-release-recovery.test.js,
+PRO-B5-DEP-003,Environment configuration validation,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-DEP-004,Container security hardening,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-DEP-004,b6ContainerHardening,src/services/b6/PRO-B6-DEP-004.container-hardening.js,,tests/batch6-release-recovery.test.js,
+PRO-B5-DEP-005,CI quality gates,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-DEP-005,b6CiGates,src/services/b6/PRO-B6-DEP-005.ci-quality-gates.js,POST /v1/admin/b6/ci/run; POST /v1/admin/b6/ci/report; GET /v1/admin/b6/ci/can-release,tests/batch6-release-recovery.test.js,
+PRO-B5-DEP-006,Deployment smoke tests,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-DEP-006,b6SmokeTests,src/services/b6/PRO-B6-DEP-006.deployment-smoke-tests.js,POST /v1/admin/b6/smoke-test,tests/batch6-release-recovery.test.js,
+PRO-B5-DEP-007,Database migration orchestration,MISSING,BUILT_UNTESTED_IN_REAL_ENVIRONMENT,BLACK,true,PRO-B6-DEP-007,b6MigrationRelease,src/services/b6/PRO-B6-DEP-007.migration-orchestration.js,GET /v1/admin/b6/migrations/plan; POST /v1/admin/b6/migrations/apply; POST /v1/admin/b6/migrations/rollback; GET /v1/admin/b6/migrations/history,tests/batch6-release-recovery.test.js,"Plan, preflight gating, ordering, recording and rollback are tested on SQLite. The PostgreSQL advisory lock that stops two operators migrating at once was NOT run against a PostgreSQL server."
+PRO-B5-DEP-008,Release version tracking,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,Release version is read from package.json and shown in the inventory and OpenAPI document.
+PRO-B5-DEP-009,Rollback procedures,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,Down migrations and BATCH5_DEPLOYMENT_RUNBOOK.md; rollback not drilled.
+PRO-B5-DEP-010,Feature-flag rollout,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-DEP-010,b6Flags,src/services/b6/PRO-B6-DEP-010.feature-flag-rollout.js,GET /v1/admin/b6/flags; PUT /v1/admin/b6/flags/:name; POST /v1/admin/b6/flags/:name/kill,tests/batch6-release-recovery.test.js,
+PRO-B5-DEP-011,Secret injection,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-DEP-011,b6SecretInjection,src/services/b6/PRO-B6-DEP-011.secret-injection.js,GET /v1/admin/b6/secrets/report,tests/batch6-release-recovery.test.js,
+PRO-B5-DEP-012,TLS certificate monitoring,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-DEP-012,b6TlsMonitor,src/services/b6/PRO-B6-DEP-012.tls-certificate-monitoring.js,POST /v1/admin/b6/tls/check; GET /v1/admin/b6/tls/history,tests/batch6-release-recovery.test.js,
+PRO-B5-DEP-013,Encrypted backup scheduling,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,scripts/backup.js creates backups; scheduling must be done by the operator (cron/systemd); JOB-019 only verifies.
+PRO-B5-DEP-014,Recovery-point objective definition,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-DEP-014,b6Rpo,src/services/b6/PRO-B6-DEP-014.recovery-point-objective.js,GET /v1/admin/b6/objectives; PUT /v1/admin/b6/objectives/rpo,tests/batch6-release-recovery.test.js,
+PRO-B5-DEP-015,Recovery-time objective definition,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-DEP-015,b6Rto,src/services/b6/PRO-B6-DEP-015.recovery-time-objective.js,GET /v1/admin/b6/objectives; PUT /v1/admin/b6/objectives/rto,tests/batch6-release-recovery.test.js,
+PRO-B5-DEP-016,Disaster recovery runbook,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,docs/DEPLOYMENT.md and BATCH5_DEPLOYMENT_RUNBOOK.md; not drilled.
+PRO-B5-DEP-017,Storage-provider recovery,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-DEP-017,b6StorageRecovery,src/services/b6/PRO-B6-DEP-017.storage-provider-recovery.js,,tests/batch6-release-recovery.test.js,
+PRO-B5-DEP-018,Database outage recovery,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-DEP-018,b6DbOutageRecovery,src/services/b6/PRO-B6-DEP-018.database-outage-recovery.js,(database wrapper at start-up),tests/batch6-release-recovery.test.js,
+PRO-B5-DEP-019,Post-recovery reconciliation,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-DEP-019,b6PostRecovery,src/services/b6/PRO-B6-DEP-019.post-recovery-reconciliation.js,POST /v1/admin/b6/recovery/post-recovery,tests/batch6-release-recovery.test.js,
+PRO-B5-DEP-020,Disaster recovery drills,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-DEP-020,b6RecoveryDrills,src/services/b6/PRO-B6-DEP-020.disaster-recovery-drills.js,POST /v1/admin/b6/recovery/drills/run,tests/batch6-release-recovery.test.js,
+PRO-B5-QA-001,Existing test baseline,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,Baseline recorded in BATCH5_TEST_REPORT.md: 125 of 125 Batch 4 tests passed on Node v22.22.2 before any change.
+PRO-B5-QA-002,Feature-code traceability tests,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,"tests/batch5-register.test.js fails if a Batch 5 service is not in the catalogue, has no named test, or a catalogue code lacks a register row."
+PRO-B5-QA-003,Unit-test expansion,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-QA-004,API integration tests,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,tests/batch5-*.test.js drive real routes over the handler and assert persisted state.
+PRO-B5-QA-005,Authorization regression tests,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-QA-006,Session lifecycle tests,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,Legal and illegal transitions are tested; terminal-state behaviour across every flow is not exhaustively tested.
+PRO-B5-QA-007,Duplicate submission tests,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-QA-007,b6QaDuplicateSubmission,src/services/b6/PRO-B6-QA-007.duplicate-submission-tests.js,GET /v1/admin/b6/qa/verify/submissions,tests/batch6-perf-qa.test.js,
+PRO-B5-QA-008,Evidence integrity tests,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-QA-008,b6QaEvidenceIntegrity,src/services/b6/PRO-B6-QA-008.evidence-integrity-tests.js,,tests/batch6-perf-qa.test.js,
+PRO-B5-QA-009,Retention and deletion tests,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-QA-009,b6QaRetention,src/services/b6/PRO-B6-QA-009.retention-deletion-tests.js,GET /v1/admin/b6/qa/verify/retention,tests/batch6-perf-qa.test.js,
+PRO-B5-QA-010,Incident workflow tests,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-QA-010,b6QaIncidentWorkflow,src/services/b6/PRO-B6-QA-010.incident-workflow-tests.js,GET /v1/admin/b6/qa/verify/incidents,tests/batch6-perf-qa.test.js,
+PRO-B5-QA-011,Appeal workflow tests,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-QA-011,b6QaAppealWorkflow,src/services/b6/PRO-B6-QA-011.appeal-workflow-tests.js,GET /v1/admin/b6/qa/verify/appeals,tests/batch6-perf-qa.test.js,
+PRO-B5-QA-012,Notification retry tests,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,"tests/batch5-notifications.test.js: retries, fallback, duplicate suppression."
+PRO-B5-QA-013,Event replay tests,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,"tests/batch5-events.test.js: replay, duplicate delivery, poison events."
+PRO-B5-QA-014,Worker crash-recovery tests,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,"tests/batch5-jobs.test.js: lease expiry, shutdown release, crash-after-effect retry."
+PRO-B5-QA-015,Media interruption tests,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-QA-015,b6QaMediaInterruption,src/services/b6/PRO-B6-QA-015.media-interruption-tests.js,,tests/batch6-perf-qa.test.js,
+PRO-B5-QA-016,AI outage tests,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-QA-016,b6QaAiOutage,src/services/b6/PRO-B6-QA-016.ai-outage-tests.js,,tests/batch6-perf-qa.test.js,
+PRO-B5-QA-017,Integration outage tests,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-QA-017,b6QaIntegrationOutage,src/services/b6/PRO-B6-QA-017.integration-outage-tests.js,,tests/batch6-perf-qa.test.js,
+PRO-B5-QA-018,Database recovery tests,MISSING,BUILT_UNTESTED_IN_REAL_ENVIRONMENT,BLACK,true,PRO-B6-QA-018,b6QaDatabaseRecovery,src/services/b6/PRO-B6-QA-018.database-recovery-tests.js,,tests/batch6-perf-qa.test.js,"The outage-handling behaviour and the post-recovery checklist are exercised on SQLite. A real PostgreSQL failover/restore (pg_dump, point-in-time recovery, connection pool replacement) was NOT performed; that needs a PostgreSQL deployment and is run by people and recorded in the drill history."
+PRO-B5-QA-019,Browser workflow tests,MISSING,BUILT_UNTESTED_IN_REAL_ENVIRONMENT,BLACK,true,PRO-B6-QA-019,b6QaBrowserWorkflow,src/services/b6/PRO-B6-QA-019.browser-workflow-tests.js,,tests/batch6-perf-qa.test.js,"The runner (discovery of tests/e2e specs, Playwright availability check, execution, parsing, recording) is tested. The specs themselves, and therefore the candidate and invigilator workflows in a real browser, were NOT executed: this environment has no browser and Playwright is not installed."
+PRO-B5-QA-020,Accessibility tests,MISSING,BUILT_UNTESTED_IN_REAL_ENVIRONMENT,BLACK,true,PRO-B6-QA-020,b6QaAccessibility,src/services/b6/PRO-B6-QA-020.accessibility-tests.js,POST /v1/admin/b6/qa/accessibility,tests/batch6-perf-qa.test.js,"Structural checks on the HTML source (language, labels, names, alt text, landmarks, live regions, heading order, focus styles). NOT run: assistive technology (screen reader, switch, magnifier), keyboard traversal in a real browser, rendered colour contrast."
+PRO-B5-QA-021,Browser compatibility tests,MISSING,BUILT_UNTESTED_IN_REAL_ENVIRONMENT,BLACK,true,PRO-B6-QA-021,b6QaBrowserMatrix,src/services/b6/PRO-B6-QA-021.browser-compatibility-tests.js,,tests/batch6-perf-qa.test.js,"The server-side capability rules are tested against the capability reports each browser family is DOCUMENTED to produce. No real Chrome, Firefox, Safari, Android or iOS device was driven; reports from real devices (run public/proctor-probe.js there) must be added to the matrix before a browser is declared supported."
+PRO-B5-QA-022,Concurrency tests,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,Concurrent enqueue/idempotency/tick races are tested; no stress concurrency suite.
+PRO-B5-QA-023,Load and soak tests,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-QA-023,b6QaLoadSoak,src/services/b6/PRO-B6-QA-023.load-soak-testing.js,,tests/batch6-perf-qa.test.js,
+PRO-B5-QA-024,Backup restoration tests,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-QA-024,b6BackupRestoreTest,src/services/b6/PRO-B6-QA-024.backup-restoration-test.js,,tests/batch6-release-recovery.test.js,
+PRO-B5-QA-025,Migration tests,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,
+PRO-B5-QA-026,Security regression tests,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-QA-026,b6QaSecurityRegression,src/services/b6/PRO-B6-QA-026.security-regression-tests.js,,tests/batch6-perf-qa.test.js,
+PRO-B5-QA-027,Dependency scanning,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-QA-027,b6QaDependencyWorkflow,src/services/b6/PRO-B6-QA-027.dependency-scan-workflow.js,GET /v1/admin/b6/dependency-findings; POST /v1/admin/b6/dependency-findings/:id/triage,tests/batch6-security-obs.test.js,
+PRO-B5-QA-028,Test environment data isolation,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-QA-028,b6QaTestData,src/services/b6/PRO-B6-QA-028.test-data-isolation.js,POST /v1/admin/b6/qa/fixture-sample,tests/batch6-security-obs.test.js,
+PRO-B5-QA-029,Test result provenance,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,"BATCH5_TEST_REPORT.md records commands, runtime and results; not machine-generated per run."
+PRO-B5-QA-030,Regression comparison,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,Baseline 125/125 versus 165/165 recorded in BATCH5_TEST_REPORT.md; a Batch 4 test was adjusted (documented there).
+PRO-B5-QA-031,Acceptance-criteria verification,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,The register records test evidence for each implemented code.
+PRO-B5-QA-032,Test failure classification,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-QA-032,b6QaFailureClassification,src/services/b6/PRO-B6-QA-032.failure-classification.js,POST /v1/admin/b6/qa/classify-failures,tests/batch6-perf-qa.test.js,
+PRO-B5-UX-001,Responsive layout verification,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UX-002,Accessible form labels,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UX-003,Keyboard navigation,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UX-004,Visible focus indicators,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UX-005,Accessible status announcements,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UX-006,Consistent loading states,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UX-007,Empty-state handling,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UX-008,Recoverable error states,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UX-009,Form validation,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UX-010,Duplicate-submit prevention,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UX-011,Destructive-action confirmation,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UX-012,Expired-authentication recovery,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UX-013,Permission-denied handling,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UX-014,Stale-data indication,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UX-015,Pagination and filtering,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UX-016,Safe form-state preservation,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UX-017,Consistent status labels,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-UX-018,Client-secret prevention,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-UX-018,b6ClientSecrets,src/services/b6/PRO-B6-UX-018.client-secret-prevention.js,POST /v1/admin/b6/scans/client-secrets,tests/batch6-security-obs.test.js,
+PRO-B5-UX-019,Route-permission consistency,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-UX-019,b6RouteConsistency,src/services/b6/PRO-B6-UX-019.route-permission-consistency.js,POST /v1/admin/b6/scans/route-permissions,tests/batch6-security-obs.test.js,
+PRO-B5-UX-020,Frontend error telemetry,MISSING,MISSING,BLANK,false,,,,,,"No Batch 5 page was built. The Batch 4 consoles in public/app (candidate, invigilator, admin, pair) were not audited line by line against this code, so no mapping is claimed."
+PRO-B5-OPS-001,Operational runbook registry,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,BATCH5_OPERATIONS_RUNBOOK.md (documentation only).
+PRO-B5-OPS-002,Incident response ownership,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,Ownership and escalation contacts are stored per service unit; they are UNASSIGNED until an administrator sets them.
+PRO-B5-OPS-003,Service outage communication,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-OPS-003,b6Notices,src/services/b6/PRO-B6-OPS-003.outage-communication.js,POST /v1/admin/b6/notices; POST /v1/admin/b6/notices/:id/publish; POST /v1/admin/b6/notices/:id/withdraw; GET /v1/admin/b6/notices,tests/batch6-release-recovery.test.js,
+PRO-B5-OPS-004,Configuration change auditing,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-OPS-005,Feature-flag audit,VERIFIED_COMPLETE,VERIFIED_COMPLETE,GREEN,false,,,,,,
+PRO-B5-OPS-006,External dependency register,PARTIALLY_IMPLEMENTED,PARTIALLY_IMPLEMENTED,YELLOW,false,,,,,,Optional providers and whether they are configured are listed; no limitations/ownership register per provider.
+PRO-B5-OPS-007,Operational maintenance records,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-OPS-007,b6Maintenance,src/services/b6/PRO-B6-OPS-007.maintenance-records.js,POST /v1/admin/b6/maintenance; GET /v1/admin/b6/maintenance; POST /v1/admin/b6/maintenance/:id/complete; POST /v1/admin/b6/maintenance/:id/cancel,tests/batch6-security-obs.test.js,
+PRO-B5-OPS-008,Recovery drill history,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-OPS-008,b6DrillHistory,src/services/b6/PRO-B6-OPS-008.recovery-drill-history.js,POST /v1/admin/b6/recovery/drills; POST /v1/admin/b6/recovery/drills/:id/steps; POST /v1/admin/b6/recovery/drills/:id/finish; GET /v1/admin/b6/recovery/drills,tests/batch6-release-recovery.test.js,
+PRO-B5-OPS-009,Capacity planning records,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-OPS-009,b6CapacityRecords,src/services/b6/PRO-B6-OPS-009.capacity-planning-records.js,POST /v1/admin/b6/capacity-records; GET /v1/admin/b6/capacity-records,tests/batch6-release-recovery.test.js,
+PRO-B5-OPS-010,Residual risk register,MISSING,VERIFIED_COMPLETE,GREEN,true,PRO-B6-OPS-010,b6RiskRegister,src/services/b6/PRO-B6-OPS-010.residual-risk-register.js,POST /v1/admin/b6/risks; PATCH /v1/admin/b6/risks/:id; GET /v1/admin/b6/risks; GET /v1/admin/b6/risks/:id/history,tests/batch6-release-recovery.test.js,

@@ -1,0 +1,3896 @@
+{
+ "version": 1,
+ "totals": {
+  "linesPct": 98.61,
+  "branchesPct": 84.8,
+  "functionsPct": 87.81,
+  "files": 820
+ },
+ "files": {
+  "src/api/routes-b5.js": {
+   "l": 100,
+   "b": 96.7,
+   "f": 81.11
+  },
+  "src/api/routes-b6.js": {
+   "l": 100,
+   "b": 91.67,
+   "f": 32.03
+  },
+  "src/api/routes-b7.js": {
+   "l": 100,
+   "b": 94.67,
+   "f": 35.08
+  },
+  "src/api/routes-b8.js": {
+   "l": 100,
+   "b": 96.22,
+   "f": 100
+  },
+  "src/api/routes-b9.js": {
+   "l": 100,
+   "b": 98.08,
+   "f": 97.92
+  },
+  "src/api/routes.js": {
+   "l": 99.26,
+   "b": 87.4,
+   "f": 71.69
+  },
+  "src/api/schemas.js": {
+   "l": 100,
+   "b": 85.42,
+   "f": 100
+  },
+  "src/api/server.js": {
+   "l": 99.4,
+   "b": 94.41,
+   "f": 76
+  },
+  "src/kernel/attest.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/kernel/context.js": {
+   "l": 100,
+   "b": 80.65,
+   "f": 80
+  },
+  "src/kernel/db.js": {
+   "l": 98.46,
+   "b": 86.54,
+   "f": 86.21
+  },
+  "src/kernel/errors.js": {
+   "l": 89.47,
+   "b": 100,
+   "f": 88.89
+  },
+  "src/kernel/events.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/kernel/loaders.js": {
+   "l": 100,
+   "b": 88.89,
+   "f": 100
+  },
+  "src/kernel/util.js": {
+   "l": 100,
+   "b": 94.12,
+   "f": 96
+  },
+  "src/lib/backup.js": {
+   "l": 100,
+   "b": 78.26,
+   "f": 100
+  },
+  "src/lib/channels.js": {
+   "l": 100,
+   "b": 75,
+   "f": 100
+  },
+  "src/lib/coverage.js": {
+   "l": 100,
+   "b": 98.81,
+   "f": 100
+  },
+  "src/lib/kms.js": {
+   "l": 100,
+   "b": 61.9,
+   "f": 100
+  },
+  "src/lib/media-redact.js": {
+   "l": 99.21,
+   "b": 89.31,
+   "f": 100
+  },
+  "src/lib/oidc.js": {
+   "l": 100,
+   "b": 50,
+   "f": 83.33
+  },
+  "src/lib/resilient-db.js": {
+   "l": 100,
+   "b": 93.07,
+   "f": 92.31
+  },
+  "src/lib/service-manifest.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/lib/smtp.js": {
+   "l": 84.75,
+   "b": 67.39,
+   "f": 73.68
+  },
+  "src/services/accessibility/PRO-ACC-001.accommodations.js": {
+   "l": 90.91,
+   "b": 58.62,
+   "f": 64.71
+  },
+  "src/services/accessibility/PRO-ACC-002.screen-reader-compatibility.js": {
+   "l": 100,
+   "b": 82.35,
+   "f": 90.91
+  },
+  "src/services/accessibility/PRO-ACC-003.keyboard-navigation.js": {
+   "l": 100,
+   "b": 89.29,
+   "f": 100
+  },
+  "src/services/accessibility/PRO-ACC-004.accessible-alerts.js": {
+   "l": 100,
+   "b": 55.56,
+   "f": 100
+  },
+  "src/services/accessibility/PRO-ACC-005.alternative-identity.js": {
+   "l": 80.77,
+   "b": 75,
+   "f": 66.67
+  },
+  "src/services/accessibility/PRO-ACC-006.assistive-technology.js": {
+   "l": 100,
+   "b": 77.78,
+   "f": 85.71
+  },
+  "src/services/accessibility/PRO-ACC-007.low-bandwidth.js": {
+   "l": 100,
+   "b": 95.24,
+   "f": 100
+  },
+  "src/services/accessibility/PRO-ACC-008.adaptive-quality.js": {
+   "l": 100,
+   "b": 81.82,
+   "f": 100
+  },
+  "src/services/accessibility/PRO-ACC-009.stream-prioritization.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/accessibility/PRO-ACC-010.offline-buffer.js": {
+   "l": 100,
+   "b": 79.31,
+   "f": 100
+  },
+  "src/services/accessibility/PRO-ACC-011.data-usage.js": {
+   "l": 94.74,
+   "b": 62.5,
+   "f": 100
+  },
+  "src/services/accessibility/PRO-ACC-012.alternative-route.js": {
+   "l": 100,
+   "b": 87.5,
+   "f": 100
+  },
+  "src/services/accessibility/PRO-ACC-013.fairness-review.js": {
+   "l": 70,
+   "b": 33.33,
+   "f": 25
+  },
+  "src/services/accessibility/PRO-ACC-014.language-support.js": {
+   "l": 100,
+   "b": 80,
+   "f": 100
+  },
+  "src/services/admin/_pdf.js": {
+   "l": 100,
+   "b": 94.12,
+   "f": 100
+  },
+  "src/services/admin/PRO-ADM-001.policy-preview.js": {
+   "l": 100,
+   "b": 75,
+   "f": 100
+  },
+  "src/services/admin/PRO-ADM-002.exam-templates.js": {
+   "l": 100,
+   "b": 63.16,
+   "f": 100
+  },
+  "src/services/admin/PRO-ADM-003.device-compatibility.js": {
+   "l": 100,
+   "b": 97.3,
+   "f": 100
+  },
+  "src/services/admin/PRO-ADM-004.session-analytics.js": {
+   "l": 100,
+   "b": 75,
+   "f": 61.54
+  },
+  "src/services/admin/PRO-ADM-005.alert-analytics.js": {
+   "l": 82.61,
+   "b": 60,
+   "f": 50
+  },
+  "src/services/admin/PRO-ADM-006.workload-reports.js": {
+   "l": 100,
+   "b": 42.86,
+   "f": 40
+  },
+  "src/services/admin/PRO-ADM-007.evidence-storage-analytics.js": {
+   "l": 100,
+   "b": 75,
+   "f": 22.22
+  },
+  "src/services/admin/PRO-ADM-008.connectivity-analytics.js": {
+   "l": 100,
+   "b": 42.86,
+   "f": 75
+  },
+  "src/services/admin/PRO-ADM-009.audit-reports.js": {
+   "l": 60,
+   "b": 100,
+   "f": 50
+  },
+  "src/services/admin/PRO-ADM-010.report-export.js": {
+   "l": 94.87,
+   "b": 65.52,
+   "f": 78.57
+  },
+  "src/services/admin/PRO-ADM-011.cost-monitoring.js": {
+   "l": 81.82,
+   "b": 100,
+   "f": 66.67
+  },
+  "src/services/admin/PRO-ADM-012.config-comparison.js": {
+   "l": 93.1,
+   "b": 81.25,
+   "f": 90.91
+  },
+  "src/services/admin/PRO-ADM-013.rollout.js": {
+   "l": 93.88,
+   "b": 57.89,
+   "f": 83.33
+  },
+  "src/services/admin/PRO-ADM-014.ops-alerts.js": {
+   "l": 100,
+   "b": 100,
+   "f": 80
+  },
+  "src/services/admin/PRO-ADM-015.service-level-monitoring.js": {
+   "l": 100,
+   "b": 60,
+   "f": 33.33
+  },
+  "src/services/ai/_detector.js": {
+   "l": 100,
+   "b": 76.92,
+   "f": 100
+  },
+  "src/services/ai/PRO-AI-001.face-presence-model.js": {
+   "l": 100,
+   "b": 90,
+   "f": 100
+  },
+  "src/services/ai/PRO-AI-002.multiple-face-indicator.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/ai/PRO-AI-003.obstruction-model.js": {
+   "l": 100,
+   "b": 90.91,
+   "f": 100
+  },
+  "src/services/ai/PRO-AI-004.head-pose.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/ai/PRO-AI-005.audio-activity-model.js": {
+   "l": 100,
+   "b": 96.43,
+   "f": 100
+  },
+  "src/services/ai/PRO-AI-006.screen-anomaly.js": {
+   "l": 100,
+   "b": 94.44,
+   "f": 100
+  },
+  "src/services/ai/PRO-AI-007.event-correlation.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/ai/PRO-AI-008.risk-score.js": {
+   "l": 93.75,
+   "b": 85.71,
+   "f": 83.33
+  },
+  "src/services/ai/PRO-AI-009.explainable-alerts.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/ai/PRO-AI-010.confidence.js": {
+   "l": 100,
+   "b": 81.82,
+   "f": 100
+  },
+  "src/services/ai/PRO-AI-011.false-positive-review.js": {
+   "l": 100,
+   "b": 72.73,
+   "f": 100
+  },
+  "src/services/ai/PRO-AI-012.model-provenance.js": {
+   "l": 100,
+   "b": 94.44,
+   "f": 100
+  },
+  "src/services/ai/PRO-AI-013.model-performance.js": {
+   "l": 93.94,
+   "b": 75,
+   "f": 50
+  },
+  "src/services/ai/PRO-AI-015.processing-budget.js": {
+   "l": 100,
+   "b": 90.91,
+   "f": 100
+  },
+  "src/services/ai/PRO-AI-016.on-device-processing.js": {
+   "l": 100,
+   "b": 75,
+   "f": 100
+  },
+  "src/services/ai/PRO-AI-017.service-isolation.js": {
+   "l": 100,
+   "b": 88.89,
+   "f": 75
+  },
+  "src/services/ai/PRO-AI-018.model-failure.js": {
+   "l": 100,
+   "b": 85.71,
+   "f": 100
+  },
+  "src/services/ai/PRO-AI-019.reviewer-feedback.js": {
+   "l": 93.1,
+   "b": 74.36,
+   "f": 87.5
+  },
+  "src/services/ai/PRO-AI-020.ai-audit-trail.js": {
+   "l": 87.5,
+   "b": 100,
+   "f": 50
+  },
+  "src/services/b5/_util.js": {
+   "l": 100,
+   "b": 89.29,
+   "f": 93.75
+  },
+  "src/services/b5/PRO-B5-AIM-001.model-registry.js": {
+   "l": 100,
+   "b": 81.25,
+   "f": 80
+  },
+  "src/services/b5/PRO-B5-AIM-002.model-pinning.js": {
+   "l": 100,
+   "b": 84.62,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-AIM-004.deployment-approval.js": {
+   "l": 100,
+   "b": 87.5,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-AIM-005.rollback.js": {
+   "l": 100,
+   "b": 70,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-AIM-014.threshold-versioning.js": {
+   "l": 100,
+   "b": 88.46,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-AIM-028.kill-switch.js": {
+   "l": 100,
+   "b": 82.35,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-API-001.route-inventory.js": {
+   "l": 100,
+   "b": 92.31,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-API-002.request-validation.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-API-003.response-contract.js": {
+   "l": 100,
+   "b": 100,
+   "f": 75
+  },
+  "src/services/b5/PRO-B5-API-004.error-envelope.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-API-005.correlation.js": {
+   "l": 100,
+   "b": 87.5,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-API-006.trace-propagation.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-API-007.version-compatibility.js": {
+   "l": 100,
+   "b": 88.89,
+   "f": 83.33
+  },
+  "src/services/b5/PRO-B5-API-009.upload-limits.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-API-010.route-rate-limit.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-API-011.identity-rate-limit.js": {
+   "l": 100,
+   "b": 93.33,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-API-012.request-timeout.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-API-013.idempotency.js": {
+   "l": 100,
+   "b": 80.95,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-API-014.pagination.js": {
+   "l": 100,
+   "b": 91.67,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-API-015.cors.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-API-017.permission-registry.js": {
+   "l": 100,
+   "b": 96.3,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-API-018.api-docs.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-API-019.deprecation-telemetry.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-API-020.abuse-detection.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-API-021.deadline-budget.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-API-022.request-complexity.js": {
+   "l": 100,
+   "b": 90.91,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-DB-002.migration-preflight.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-DB-010.slow-query-diagnostics.js": {
+   "l": 100,
+   "b": 85.71,
+   "f": 88.89
+  },
+  "src/services/b5/PRO-B5-DB-011.index-adequacy.js": {
+   "l": 91.67,
+   "b": 92.31,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-DB-012.schema-drift.js": {
+   "l": 100,
+   "b": 90.48,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-DB-017.orphaned-records.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-DB-019.consistency-monitoring.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-DB-023.capacity-monitoring.js": {
+   "l": 100,
+   "b": 63.16,
+   "f": 83.33
+  },
+  "src/services/b5/PRO-B5-EVT-001.event-envelope.js": {
+   "l": 100,
+   "b": 70,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-EVT-002.transactional-outbox.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-EVT-004.durable-delivery.js": {
+   "l": 100,
+   "b": 88.89,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-EVT-005.schema-validation.js": {
+   "l": 100,
+   "b": 89.29,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-EVT-006.producer-auth.js": {
+   "l": 100,
+   "b": 90.91,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-EVT-007.consumer-ack.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-EVT-009.poison-isolation.js": {
+   "l": 100,
+   "b": 100,
+   "f": 75
+  },
+  "src/services/b5/PRO-B5-EVT-010.replay-controls.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-EVT-012.consumer-lag.js": {
+   "l": 100,
+   "b": 100,
+   "f": 75
+  },
+  "src/services/b5/PRO-B5-EVT-013.retention.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-EVT-014.provenance.js": {
+   "l": 100,
+   "b": 90.91,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-EVT-015.reconciliation.js": {
+   "l": 100,
+   "b": 85.71,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-EVT-016.schema-evolution.js": {
+   "l": 100,
+   "b": 82.61,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-EVT-018.authorization-boundaries.js": {
+   "l": 100,
+   "b": 64.29,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-INC-008.coi-declaration.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-INC-016.decision-reversal-history.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-INC-017.decision-versioning.js": {
+   "l": 100,
+   "b": 84.21,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-INC-018.case-reopening.js": {
+   "l": 100,
+   "b": 88.89,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-INC-021.deadline-escalation.js": {
+   "l": 100,
+   "b": 91.67,
+   "f": 66.67
+  },
+  "src/services/b5/PRO-B5-INC-022.closure-validation.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-INC-024.fairness-checklist.js": {
+   "l": 100,
+   "b": 85.19,
+   "f": 88.89
+  },
+  "src/services/b5/PRO-B5-JOB-001.durable-queue.js": {
+   "l": 100,
+   "b": 90.16,
+   "f": 88.24
+  },
+  "src/services/b5/PRO-B5-JOB-002.schedule-registry.js": {
+   "l": 100,
+   "b": 88.89,
+   "f": 83.33
+  },
+  "src/services/b5/PRO-B5-JOB-003.idempotency.js": {
+   "l": 100,
+   "b": 92.31,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-JOB-004.retry-policy.js": {
+   "l": 100,
+   "b": 83.33,
+   "f": 75
+  },
+  "src/services/b5/PRO-B5-JOB-005.dead-letter.js": {
+   "l": 100,
+   "b": 100,
+   "f": 60
+  },
+  "src/services/b5/PRO-B5-JOB-006.leases.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-JOB-007.cancellation.js": {
+   "l": 100,
+   "b": 83.33,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-JOB-008.timeout.js": {
+   "l": 100,
+   "b": 90,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-JOB-010.priority.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-JOB-012.replay-authorization.js": {
+   "l": 100,
+   "b": 85.71,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-JOB-013.stuck-detection.js": {
+   "l": 100,
+   "b": 80,
+   "f": 66.67
+  },
+  "src/services/b5/PRO-B5-JOB-014.execution-audit.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-JOB-016.evidence-reconciliation-job.js": {
+   "l": 100,
+   "b": 80,
+   "f": 75
+  },
+  "src/services/b5/PRO-B5-JOB-018.session-cleanup-job.js": {
+   "l": 100,
+   "b": 62.5,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-JOB-019.backup-verification-job.js": {
+   "l": 100,
+   "b": 88.89,
+   "f": 66.67
+  },
+  "src/services/b5/PRO-B5-JOB-020.shutdown-recovery.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-JOB-021.queue-capacity.js": {
+   "l": 100,
+   "b": 84.62,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-JOB-022.dependencies.js": {
+   "l": 100,
+   "b": 93.33,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-NOT-001.template-registry.js": {
+   "l": 100,
+   "b": 90.48,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-NOT-002.template-versioning.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-NOT-003.channel-selection.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-NOT-004.transactional-outbox.js": {
+   "l": 94.44,
+   "b": 78.69,
+   "f": 77.78
+  },
+  "src/services/b5/PRO-B5-NOT-005.delivery-receipts.js": {
+   "l": 100,
+   "b": 85.71,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-NOT-006.provider-errors.js": {
+   "l": 100,
+   "b": 94.44,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-NOT-007.retry-policy.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-NOT-009.status-history.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-NOT-010.scheduled.js": {
+   "l": 100,
+   "b": 91.67,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-NOT-016.localization.js": {
+   "l": 100,
+   "b": 95.24,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-NOT-017.redaction.js": {
+   "l": 100,
+   "b": 87.5,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-SES-018.audit-history.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-SES-021.reconciliation.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-SES-024.intervention-history.js": {
+   "l": 100,
+   "b": 60,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-SVC-001.service-inventory.js": {
+   "l": 100,
+   "b": 90.91,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-SVC-002.readiness.js": {
+   "l": 100,
+   "b": 71.43,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-SVC-003.liveness.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-SVC-004.dependency-health.js": {
+   "l": 97.67,
+   "b": 50,
+   "f": 81.25
+  },
+  "src/services/b5/PRO-B5-SVC-005.startup-validation.js": {
+   "l": 100,
+   "b": 83.33,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-SVC-006.graceful-shutdown.js": {
+   "l": 100,
+   "b": 94.12,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-SVC-007.dependency-timeout.js": {
+   "l": 100,
+   "b": 90.91,
+   "f": 80
+  },
+  "src/services/b5/PRO-B5-SVC-008.version-compatibility.js": {
+   "l": 100,
+   "b": 83.33,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-SVC-009.optional-degradation.js": {
+   "l": 100,
+   "b": 96.55,
+   "f": 77.78
+  },
+  "src/services/b5/PRO-B5-SVC-010.resource-limits.js": {
+   "l": 100,
+   "b": 94.12,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-SVC-011.config-validation.js": {
+   "l": 100,
+   "b": 64.71,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-SVC-012.dependency-graph.js": {
+   "l": 100,
+   "b": 93.1,
+   "f": 94.44
+  },
+  "src/services/b5/PRO-B5-SVC-013.startup-ordering.js": {
+   "l": 100,
+   "b": 85.71,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-SVC-014.shutdown-cleanup.js": {
+   "l": 100,
+   "b": 92.86,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-SVC-015.capabilities.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-SVC-016.ownership.js": {
+   "l": 100,
+   "b": 90,
+   "f": 100
+  },
+  "src/services/b5/PRO-B5-SVC-017.failure-isolation.js": {
+   "l": 100,
+   "b": 100,
+   "f": 66.67
+  },
+  "src/services/b5/PRO-B5-SVC-018.inventory-consistency.js": {
+   "l": 100,
+   "b": 92.59,
+   "f": 100
+  },
+  "src/services/b6/_scenario.js": {
+   "l": 100,
+   "b": 80.65,
+   "f": 75
+  },
+  "src/services/b6/_util.js": {
+   "l": 97.5,
+   "b": 85.45,
+   "f": 88
+  },
+  "src/services/b6/PRO-B6-AIM-011.resource-monitoring.js": {
+   "l": 100,
+   "b": 58.82,
+   "f": 60
+  },
+  "src/services/b6/PRO-B6-AIM-012.inference-latency.js": {
+   "l": 100,
+   "b": 100,
+   "f": 77.78
+  },
+  "src/services/b6/PRO-B6-AIM-015.model-drift.js": {
+   "l": 100,
+   "b": 79.41,
+   "f": 92.86
+  },
+  "src/services/b6/PRO-B6-AIM-019.dataset-governance.js": {
+   "l": 100,
+   "b": 77.78,
+   "f": 87.5
+  },
+  "src/services/b6/PRO-B6-AUT-008.enumeration-protection.js": {
+   "l": 100,
+   "b": 88.24,
+   "f": 100
+  },
+  "src/services/b6/PRO-B6-AUT-015.service-credentials.js": {
+   "l": 100,
+   "b": 78.57,
+   "f": 100
+  },
+  "src/services/b6/PRO-B6-AUT-016.secret-rotation.js": {
+   "l": 100,
+   "b": 69.23,
+   "f": 100
+  },
+  "src/services/b6/PRO-B6-AUT-018.safe-logout.js": {
+   "l": 100,
+   "b": 90,
+   "f": 100
+  },
+  "src/services/b6/PRO-B6-AUT-023.emergency-access.js": {
+   "l": 96.23,
+   "b": 76.92,
+   "f": 66.67
+  },
+  "src/services/b6/PRO-B6-AUT-024.auth-anomaly-monitoring.js": {
+   "l": 100,
+   "b": 79.55,
+   "f": 87.5
+  },
+  "src/services/b6/PRO-B6-DB-008.optimistic-concurrency.js": {
+   "l": 91.67,
+   "b": 84,
+   "f": 100
+  },
+  "src/services/b6/PRO-B6-DB-009.query-timeout.js": {
+   "l": 96.43,
+   "b": 69.23,
+   "f": 66.67
+  },
+  "src/services/b6/PRO-B6-DB-021.read-write-separation.js": {
+   "l": 100,
+   "b": 78.95,
+   "f": 83.33
+  },
+  "src/services/b6/PRO-B6-DEP-001.reproducible-build.js": {
+   "l": 100,
+   "b": 96.15,
+   "f": 92.86
+  },
+  "src/services/b6/PRO-B6-DEP-002.lockfile-verification.js": {
+   "l": 100,
+   "b": 80.77,
+   "f": 100
+  },
+  "src/services/b6/PRO-B6-DEP-004.container-hardening.js": {
+   "l": 100,
+   "b": 100,
+   "f": 93.55
+  },
+  "src/services/b6/PRO-B6-DEP-005.ci-quality-gates.js": {
+   "l": 86.49,
+   "b": 85.29,
+   "f": 84.21
+  },
+  "src/services/b6/PRO-B6-DEP-006.deployment-smoke-tests.js": {
+   "l": 100,
+   "b": 95,
+   "f": 100
+  },
+  "src/services/b6/PRO-B6-DEP-007.migration-orchestration.js": {
+   "l": 100,
+   "b": 80,
+   "f": 90.91
+  },
+  "src/services/b6/PRO-B6-DEP-010.feature-flag-rollout.js": {
+   "l": 100,
+   "b": 93.1,
+   "f": 87.5
+  },
+  "src/services/b6/PRO-B6-DEP-011.secret-injection.js": {
+   "l": 100,
+   "b": 95,
+   "f": 100
+  },
+  "src/services/b6/PRO-B6-DEP-012.tls-certificate-monitoring.js": {
+   "l": 100,
+   "b": 50,
+   "f": 58.33
+  },
+  "src/services/b6/PRO-B6-DEP-014.recovery-point-objective.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b6/PRO-B6-DEP-015.recovery-time-objective.js": {
+   "l": 100,
+   "b": 71.43,
+   "f": 100
+  },
+  "src/services/b6/PRO-B6-DEP-017.storage-provider-recovery.js": {
+   "l": 100,
+   "b": 100,
+   "f": 87.5
+  },
+  "src/services/b6/PRO-B6-DEP-018.database-outage-recovery.js": {
+   "l": 100,
+   "b": 83.87,
+   "f": 100
+  },
+  "src/services/b6/PRO-B6-DEP-019.post-recovery-reconciliation.js": {
+   "l": 100,
+   "b": 85.71,
+   "f": 86.67
+  },
+  "src/services/b6/PRO-B6-DEP-020.disaster-recovery-drills.js": {
+   "l": 100,
+   "b": 81.82,
+   "f": 100
+  },
+  "src/services/b6/PRO-B6-EVD-008.quarantine-workflow.js": {
+   "l": 100,
+   "b": 84.09,
+   "f": 80
+  },
+  "src/services/b6/PRO-B6-EVD-014.evidence-key-rotation.js": {
+   "l": 100,
+   "b": 83.33,
+   "f": 100
+  },
+  "src/services/b6/PRO-B6-EVD-017.download-tickets.js": {
+   "l": 100,
+   "b": 83.33,
+   "f": 100
+  },
+  "src/services/b6/PRO-B6-INC-005.evidence-completeness.js": {
+   "l": 100,
+   "b": 60,
+   "f": 75
+  },
+  "src/services/b6/PRO-B6-INC-019.duplicate-appeals.js": {
+   "l": 100,
+   "b": 66.67,
+   "f": 100
+  },
+  "src/services/b6/PRO-B6-INC-023.reviewer-disagreement.js": {
+   "l": 100,
+   "b": 95.56,
+   "f": 100
+  },
+  "src/services/b6/PRO-B6-INT-019.environment-separation.js": {
+   "l": 100,
+   "b": 77.27,
+   "f": 100
+  },
+  "src/services/b6/PRO-B6-INT-020.integration-credential-rotation.js": {
+   "l": 100,
+   "b": 71.43,
+   "f": 66.67
+  },
+  "src/services/b6/PRO-B6-MED-005.connection-health.js": {
+   "l": 100,
+   "b": 85,
+   "f": 88.89
+  },
+  "src/services/b6/PRO-B6-MED-006.stream-teardown.js": {
+   "l": 100,
+   "b": 100,
+   "f": 80
+  },
+  "src/services/b6/PRO-B6-MED-007.reconnection-backoff.js": {
+   "l": 100,
+   "b": 94.44,
+   "f": 85.71
+  },
+  "src/services/b6/PRO-B6-MED-010.packet-loss.js": {
+   "l": 100,
+   "b": 96.3,
+   "f": 100
+  },
+  "src/services/b6/PRO-B6-MED-011.jitter.js": {
+   "l": 100,
+   "b": 92.31,
+   "f": 100
+  },
+  "src/services/b6/PRO-B6-MED-017.microphone-recovery.js": {
+   "l": 100,
+   "b": 90,
+   "f": 83.33
+  },
+  "src/services/b6/PRO-B6-MED-024.media-capacity.js": {
+   "l": 100,
+   "b": 94.74,
+   "f": 88.89
+  },
+  "src/services/b6/PRO-B6-MED-027.abandoned-stream-cleanup.js": {
+   "l": 100,
+   "b": 85.71,
+   "f": 75
+  },
+  "src/services/b6/PRO-B6-NOT-012.interruption-notices.js": {
+   "l": 100,
+   "b": 87.5,
+   "f": 100
+  },
+  "src/services/b6/PRO-B6-NOT-013.assignment-notices.js": {
+   "l": 100,
+   "b": 71.43,
+   "f": 66.67
+  },
+  "src/services/b6/PRO-B6-NOT-014.appeal-notices.js": {
+   "l": 100,
+   "b": 60,
+   "f": 100
+  },
+  "src/services/b6/PRO-B6-NOT-019.notification-costs.js": {
+   "l": 100,
+   "b": 88.46,
+   "f": 88.89
+  },
+  "src/services/b6/PRO-B6-OBS-002.correlated-logging.js": {
+   "l": 100,
+   "b": 62.96,
+   "f": 72.73
+  },
+  "src/services/b6/PRO-B6-OBS-005.api-latency.js": {
+   "l": 100,
+   "b": 72,
+   "f": 90.91
+  },
+  "src/services/b6/PRO-B6-OBS-009.media-health-monitoring.js": {
+   "l": 100,
+   "b": 57.14,
+   "f": 80
+  },
+  "src/services/b6/PRO-B6-OBS-010.ai-inference-monitoring.js": {
+   "l": 100,
+   "b": 69.23,
+   "f": 88.89
+  },
+  "src/services/b6/PRO-B6-OBS-022.safe-diagnostic-export.js": {
+   "l": 100,
+   "b": 61.54,
+   "f": 70
+  },
+  "src/services/b6/PRO-B6-OBS-023.maintenance-status.js": {
+   "l": 100,
+   "b": 83.33,
+   "f": 88.89
+  },
+  "src/services/b6/PRO-B6-OPS-003.outage-communication.js": {
+   "l": 100,
+   "b": 76.92,
+   "f": 80
+  },
+  "src/services/b6/PRO-B6-OPS-007.maintenance-records.js": {
+   "l": 100,
+   "b": 75,
+   "f": 60
+  },
+  "src/services/b6/PRO-B6-OPS-008.recovery-drill-history.js": {
+   "l": 100,
+   "b": 84.21,
+   "f": 100
+  },
+  "src/services/b6/PRO-B6-OPS-009.capacity-planning-records.js": {
+   "l": 100,
+   "b": 84.21,
+   "f": 100
+  },
+  "src/services/b6/PRO-B6-OPS-010.residual-risk-register.js": {
+   "l": 100,
+   "b": 75.56,
+   "f": 100
+  },
+  "src/services/b6/PRO-B6-PERF-002.connection-sizing.js": {
+   "l": 100,
+   "b": 92.86,
+   "f": 100
+  },
+  "src/services/b6/PRO-B6-PERF-005.cpu-memory-profiling.js": {
+   "l": 100,
+   "b": 90.91,
+   "f": 100
+  },
+  "src/services/b6/PRO-B6-PERF-006.upload-throughput.js": {
+   "l": 100,
+   "b": 87.5,
+   "f": 100
+  },
+  "src/services/b6/PRO-B6-PERF-007.media-relay-load.js": {
+   "l": 100,
+   "b": 88.89,
+   "f": 100
+  },
+  "src/services/b6/PRO-B6-PERF-008.ai-intake-capacity.js": {
+   "l": 100,
+   "b": 66.67,
+   "f": 100
+  },
+  "src/services/b6/PRO-B6-PERF-009.dashboard-load.js": {
+   "l": 100,
+   "b": 50,
+   "f": 100
+  },
+  "src/services/b6/PRO-B6-PERF-010.index-performance.js": {
+   "l": 100,
+   "b": 80,
+   "f": 53.85
+  },
+  "src/services/b6/PRO-B6-PERF-011.bounded-memory.js": {
+   "l": 100,
+   "b": 70,
+   "f": 100
+  },
+  "src/services/b6/PRO-B6-PERF-012.connection-leak.js": {
+   "l": 100,
+   "b": 78.57,
+   "f": 100
+  },
+  "src/services/b6/PRO-B6-PERF-013.stateless-scaling.js": {
+   "l": 100,
+   "b": 71.43,
+   "f": 100
+  },
+  "src/services/b6/PRO-B6-PERF-014.shared-state-consistency.js": {
+   "l": 100,
+   "b": 100,
+   "f": 88.89
+  },
+  "src/services/b6/PRO-B6-PERF-015.cache-correctness.js": {
+   "l": 100,
+   "b": 66.67,
+   "f": 83.33
+  },
+  "src/services/b6/PRO-B6-PERF-016.load-shedding.js": {
+   "l": 100,
+   "b": 96,
+   "f": 100
+  },
+  "src/services/b6/PRO-B6-PERF-019.failure-under-load.js": {
+   "l": 100,
+   "b": 82.76,
+   "f": 88.89
+  },
+  "src/services/b6/PRO-B6-PERF-020.capacity-report.js": {
+   "l": 100,
+   "b": 65.38,
+   "f": 83.33
+  },
+  "src/services/b6/PRO-B6-QA-007.duplicate-submission-tests.js": {
+   "l": 100,
+   "b": 76.92,
+   "f": 90
+  },
+  "src/services/b6/PRO-B6-QA-008.evidence-integrity-tests.js": {
+   "l": 100,
+   "b": 83.33,
+   "f": 66.67
+  },
+  "src/services/b6/PRO-B6-QA-009.retention-deletion-tests.js": {
+   "l": 100,
+   "b": 100,
+   "f": 80
+  },
+  "src/services/b6/PRO-B6-QA-010.incident-workflow-tests.js": {
+   "l": 100,
+   "b": 73.33,
+   "f": 78.57
+  },
+  "src/services/b6/PRO-B6-QA-011.appeal-workflow-tests.js": {
+   "l": 100,
+   "b": 76.47,
+   "f": 100
+  },
+  "src/services/b6/PRO-B6-QA-015.media-interruption-tests.js": {
+   "l": 100,
+   "b": 75,
+   "f": 83.33
+  },
+  "src/services/b6/PRO-B6-QA-016.ai-outage-tests.js": {
+   "l": 100,
+   "b": 100,
+   "f": 83.33
+  },
+  "src/services/b6/PRO-B6-QA-017.integration-outage-tests.js": {
+   "l": 100,
+   "b": 80,
+   "f": 63.64
+  },
+  "src/services/b6/PRO-B6-QA-019.browser-workflow-tests.js": {
+   "l": 91.3,
+   "b": 50,
+   "f": 66.67
+  },
+  "src/services/b6/PRO-B6-QA-020.accessibility-tests.js": {
+   "l": 100,
+   "b": 65.22,
+   "f": 85.71
+  },
+  "src/services/b6/PRO-B6-QA-021.browser-compatibility-tests.js": {
+   "l": 100,
+   "b": 100,
+   "f": 70
+  },
+  "src/services/b6/PRO-B6-QA-023.load-soak-testing.js": {
+   "l": 100,
+   "b": 87.5,
+   "f": 100
+  },
+  "src/services/b6/PRO-B6-QA-024.backup-restoration-test.js": {
+   "l": 100,
+   "b": 100,
+   "f": 85.71
+  },
+  "src/services/b6/PRO-B6-QA-026.security-regression-tests.js": {
+   "l": 100,
+   "b": 91.11,
+   "f": 97.5
+  },
+  "src/services/b6/PRO-B6-QA-027.dependency-scan-workflow.js": {
+   "l": 100,
+   "b": 91.3,
+   "f": 91.67
+  },
+  "src/services/b6/PRO-B6-QA-028.test-data-isolation.js": {
+   "l": 100,
+   "b": 90.91,
+   "f": 77.78
+  },
+  "src/services/b6/PRO-B6-QA-032.failure-classification.js": {
+   "l": 100,
+   "b": 74.07,
+   "f": 100
+  },
+  "src/services/b6/PRO-B6-SEC-003.xss-scan.js": {
+   "l": 100,
+   "b": 94.44,
+   "f": 100
+  },
+  "src/services/b6/PRO-B6-SEC-005.ssrf-protection.js": {
+   "l": 100,
+   "b": 91.49,
+   "f": 87.5
+  },
+  "src/services/b6/PRO-B6-SEC-006.redirect-validation.js": {
+   "l": 100,
+   "b": 89.66,
+   "f": 100
+  },
+  "src/services/b6/PRO-B6-SEC-007.path-traversal.js": {
+   "l": 100,
+   "b": 88.89,
+   "f": 100
+  },
+  "src/services/b6/PRO-B6-SEC-008.deserialization-protection.js": {
+   "l": 100,
+   "b": 94.44,
+   "f": 80
+  },
+  "src/services/b6/PRO-B6-SEC-009.secret-leakage-detection.js": {
+   "l": 100,
+   "b": 96,
+   "f": 100
+  },
+  "src/services/b6/PRO-B6-SEC-017.dependency-scanning.js": {
+   "l": 100,
+   "b": 82.35,
+   "f": 100
+  },
+  "src/services/b6/PRO-B6-SEC-020.backup-access-controls.js": {
+   "l": 100,
+   "b": 82.61,
+   "f": 100
+  },
+  "src/services/b6/PRO-B6-SEC-021.evidence-access-abuse.js": {
+   "l": 100,
+   "b": 85.71,
+   "f": 71.43
+  },
+  "src/services/b6/PRO-B6-SEC-026.test-data-isolation.js": {
+   "l": 100,
+   "b": 93.1,
+   "f": 100
+  },
+  "src/services/b6/PRO-B6-SEC-027.admin-step-up.js": {
+   "l": 88,
+   "b": 71.43,
+   "f": 100
+  },
+  "src/services/b6/PRO-B6-UX-018.client-secret-prevention.js": {
+   "l": 100,
+   "b": 78.26,
+   "f": 100
+  },
+  "src/services/b6/PRO-B6-UX-019.route-permission-consistency.js": {
+   "l": 100,
+   "b": 96.43,
+   "f": 100
+  },
+  "src/services/b7/_support.js": {
+   "l": 100,
+   "b": 66.67,
+   "f": 80
+  },
+  "src/services/b7/_util.js": {
+   "l": 100,
+   "b": 96.3,
+   "f": 84.62
+  },
+  "src/services/b7/PRO-B7-AIM-003.model-provenance-verification.js": {
+   "l": 100,
+   "b": 90.48,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-AIM-006.inference-request-validation.js": {
+   "l": 100,
+   "b": 96.43,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-AIM-010.model-serving-health-checks.js": {
+   "l": 100,
+   "b": 100,
+   "f": 87.5
+  },
+  "src/services/b7/PRO-B7-AIM-013.confidence-calibration.js": {
+   "l": 100,
+   "b": 84.62,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-AIM-020.inference-data-minimization.js": {
+   "l": 100,
+   "b": 76.47,
+   "f": 75
+  },
+  "src/services/b7/PRO-B7-AIM-021.inference-provider-fallback.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-AIM-023.real-time-inference-prioritization.js": {
+   "l": 100,
+   "b": 94.74,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-AIM-025.ai-cost-attribution.js": {
+   "l": 100,
+   "b": 85.19,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-AIM-026.model-fairness-evaluation.js": {
+   "l": 100,
+   "b": 85.71,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-AIM-027.model-error-monitoring.js": {
+   "l": 100,
+   "b": 91.3,
+   "f": 85.71
+  },
+  "src/services/b7/PRO-B7-API-008.request-body-limit-audit.js": {
+   "l": 100,
+   "b": 80,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-AUT-001.oidc-metadata-validation.js": {
+   "l": 100,
+   "b": 87.5,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-AUT-002.signing-key-rotation.js": {
+   "l": 100,
+   "b": 90.63,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-AUT-003.token-claim-validation.js": {
+   "l": 100,
+   "b": 80.77,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-AUT-009.object-level-authorization-audit.js": {
+   "l": 100,
+   "b": 95.45,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-AUT-010.institution-isolation.js": {
+   "l": 100,
+   "b": 75,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-AUT-011.examination-scope-isolation.js": {
+   "l": 100,
+   "b": 92.86,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-AUT-014.service-to-service-authentication.js": {
+   "l": 100,
+   "b": 88.89,
+   "f": 83.33
+  },
+  "src/services/b7/PRO-B7-AUT-019.csrf-protection.js": {
+   "l": 100,
+   "b": 93.33,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-AUT-020.secure-cookie-configuration.js": {
+   "l": 100,
+   "b": 96,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-DB-001.migration-inventory.js": {
+   "l": 100,
+   "b": 95.24,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-DB-003.migration-recovery-procedures.js": {
+   "l": 100,
+   "b": 85,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-DB-004.connection-pool-monitoring.js": {
+   "l": 100,
+   "b": 81.82,
+   "f": 90
+  },
+  "src/services/b7/PRO-B7-DB-005.transaction-boundary-audit.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-DB-006.referential-integrity-validation.js": {
+   "l": 100,
+   "b": 92.86,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-DB-007.duplicate-record-prevention.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-DB-013.data-reconciliation.js": {
+   "l": 100,
+   "b": 70.59,
+   "f": 50
+  },
+  "src/services/b7/PRO-B7-DB-018.sensitive-field-encryption.js": {
+   "l": 100,
+   "b": 89.47,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-DB-022.migration-compatibility.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-DEP-008.release-version-tracking.js": {
+   "l": 100,
+   "b": 96.55,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-DEP-009.rollback-procedures.js": {
+   "l": 100,
+   "b": 80.77,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-DEP-013.encrypted-backup-scheduling.js": {
+   "l": 100,
+   "b": 90.7,
+   "f": 90
+  },
+  "src/services/b7/PRO-B7-DEP-016.disaster-recovery-runbook.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-EVD-005.multipart-upload-recovery.js": {
+   "l": 100,
+   "b": 89.66,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-EVD-007.upload-malware-scanning.js": {
+   "l": 100,
+   "b": 88.89,
+   "f": 84.62
+  },
+  "src/services/b7/PRO-B7-EVD-015.storage-provider-abstraction.js": {
+   "l": 100,
+   "b": 82.19,
+   "f": 90.24
+  },
+  "src/services/b7/PRO-B7-EVD-024.selective-evidence-restore.js": {
+   "l": 100,
+   "b": 86.21,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-EVD-025.deletion-propagation.js": {
+   "l": 100,
+   "b": 100,
+   "f": 80
+  },
+  "src/services/b7/PRO-B7-EVD-027.evidence-lifecycle-state-machine.js": {
+   "l": 100,
+   "b": 82.14,
+   "f": 85.71
+  },
+  "src/services/b7/PRO-B7-EVD-028.evidence-provenance-history.js": {
+   "l": 100,
+   "b": 90.63,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-INC-001.incident-deduplication.js": {
+   "l": 100,
+   "b": 95.45,
+   "f": 70
+  },
+  "src/services/b7/PRO-B7-INC-002.event-to-incident-correlation.js": {
+   "l": 100,
+   "b": 80.56,
+   "f": 85.71
+  },
+  "src/services/b7/PRO-B7-INC-007.reviewer-workload-balancing.js": {
+   "l": 100,
+   "b": 84,
+   "f": 87.5
+  },
+  "src/services/b7/PRO-B7-INC-013.appeal-acknowledgement.js": {
+   "l": 100,
+   "b": 90,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-INC-020.evidence-preservation-during-appeal.js": {
+   "l": 100,
+   "b": 76.92,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-INC-026.controlled-case-export.js": {
+   "l": 100,
+   "b": 81.82,
+   "f": 55
+  },
+  "src/services/b7/PRO-B7-INT-001.oidc-integration-adapter.js": {
+   "l": 100,
+   "b": 73.85,
+   "f": 92.86
+  },
+  "src/services/b7/PRO-B7-INT-002.candidate-identity-synchronization.js": {
+   "l": 100,
+   "b": 90,
+   "f": 83.33
+  },
+  "src/services/b7/PRO-B7-INT-003.examination-schedule-ingestion.js": {
+   "l": 100,
+   "b": 86.27,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-INT-004.eligibility-verification-adapter.js": {
+   "l": 100,
+   "b": 90.32,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-INT-005.policy-retrieval-adapter.js": {
+   "l": 100,
+   "b": 84,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-INT-006.session-launch-handoff.js": {
+   "l": 100,
+   "b": 83.33,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-INT-007.session-outcome-delivery.js": {
+   "l": 100,
+   "b": 81.25,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-INT-008.submission-receipt-integration.js": {
+   "l": 100,
+   "b": 88.89,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-INT-009.incident-outcome-integration.js": {
+   "l": 100,
+   "b": 82.61,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-INT-012.media-provider-adapter.js": {
+   "l": 100,
+   "b": 84.85,
+   "f": 93.33
+  },
+  "src/services/b7/PRO-B7-INT-014.webhook-replay-protection.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-INT-017.integration-schema-versioning.js": {
+   "l": 100,
+   "b": 81.82,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-INT-021.integration-contract-testing.js": {
+   "l": 100,
+   "b": 61.29,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-INT-022.integration-failure-reporting.js": {
+   "l": 100,
+   "b": 63.64,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-MED-002.stun-turn-configuration.js": {
+   "l": 100,
+   "b": 88.46,
+   "f": 95.65
+  },
+  "src/services/b7/PRO-B7-MED-004.ice-failure-recovery.js": {
+   "l": 100,
+   "b": 91.3,
+   "f": 71.43
+  },
+  "src/services/b7/PRO-B7-MED-008.stream-quality-telemetry.js": {
+   "l": 100,
+   "b": 78.79,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-MED-009.adaptive-media-quality.js": {
+   "l": 100,
+   "b": 95.45,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-MED-012.timestamp-synchronization.js": {
+   "l": 100,
+   "b": 82.14,
+   "f": 92.86
+  },
+  "src/services/b7/PRO-B7-MED-013.multi-camera-synchronization.js": {
+   "l": 100,
+   "b": 89.47,
+   "f": 90.91
+  },
+  "src/services/b7/PRO-B7-MED-014.stream-ownership-validation.js": {
+   "l": 100,
+   "b": 61.54,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-MED-015.device-conflict-detection.js": {
+   "l": 100,
+   "b": 88.24,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-MED-016.camera-permission-recovery.js": {
+   "l": 100,
+   "b": 92.86,
+   "f": 75
+  },
+  "src/services/b7/PRO-B7-MED-018.screen-share-failure-recovery.js": {
+   "l": 100,
+   "b": 100,
+   "f": 83.33
+  },
+  "src/services/b7/PRO-B7-MED-019.network-handover-recovery.js": {
+   "l": 100,
+   "b": 96,
+   "f": 83.33
+  },
+  "src/services/b7/PRO-B7-MED-020.low-bandwidth-degradation.js": {
+   "l": 100,
+   "b": 91.67,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-MED-021.live-view-authorization.js": {
+   "l": 100,
+   "b": 72.73,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-MED-022.secondary-camera-pairing-security.js": {
+   "l": 100,
+   "b": 68.18,
+   "f": 66.67
+  },
+  "src/services/b7/PRO-B7-MED-023.secondary-camera-pairing-expiry.js": {
+   "l": 100,
+   "b": 100,
+   "f": 87.5
+  },
+  "src/services/b7/PRO-B7-MED-025.media-provider-outage-handling.js": {
+   "l": 100,
+   "b": 84.62,
+   "f": 88.89
+  },
+  "src/services/b7/PRO-B7-MED-026.stream-access-audit.js": {
+   "l": 100,
+   "b": 75,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-MED-028.browser-capability-diagnostics.js": {
+   "l": 100,
+   "b": 88,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-NOT-015.security-alert-routing.js": {
+   "l": 100,
+   "b": 81.08,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-NOT-018.notification-provider-health-monitoring.js": {
+   "l": 100,
+   "b": 82.22,
+   "f": 85.71
+  },
+  "src/services/b7/PRO-B7-OBS-001.structured-application-logging.js": {
+   "l": 100,
+   "b": 81.4,
+   "f": 76.47
+  },
+  "src/services/b7/PRO-B7-OBS-003.distributed-tracing-exporter.js": {
+   "l": 100,
+   "b": 75.68,
+   "f": 91.67
+  },
+  "src/services/b7/PRO-B7-OBS-004.service-metrics-collection.js": {
+   "l": 100,
+   "b": 91.43,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-OBS-006.database-pool-monitoring.js": {
+   "l": 100,
+   "b": 66.67,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-OBS-011.upload-failure-monitoring.js": {
+   "l": 100,
+   "b": 71.43,
+   "f": 80
+  },
+  "src/services/b7/PRO-B7-OBS-014.notification-failure-monitoring.js": {
+   "l": 100,
+   "b": 93.33,
+   "f": 80
+  },
+  "src/services/b7/PRO-B7-OBS-016.security-event-monitoring.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-OBS-017.service-level-indicators.js": {
+   "l": 100,
+   "b": 88.89,
+   "f": 83.33
+  },
+  "src/services/b7/PRO-B7-OBS-018.service-level-objectives.js": {
+   "l": 100,
+   "b": 93.1,
+   "f": 90
+  },
+  "src/services/b7/PRO-B7-OBS-020.alert-escalation.js": {
+   "l": 100,
+   "b": 96.77,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-OBS-021.operational-runbook-registry.js": {
+   "l": 100,
+   "b": 94.74,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-OPS-001.runbook-execution-tracking.js": {
+   "l": 100,
+   "b": 86.96,
+   "f": 87.5
+  },
+  "src/services/b7/PRO-B7-OPS-002.on-call-ownership.js": {
+   "l": 100,
+   "b": 92.31,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-OPS-006.external-dependency-register.js": {
+   "l": 100,
+   "b": 94.59,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-PERF-001.performance-baseline-benchmarks.js": {
+   "l": 100,
+   "b": 88.89,
+   "f": 75
+  },
+  "src/services/b7/PRO-B7-PERF-003.queue-backpressure-testing.js": {
+   "l": 100,
+   "b": 72.73,
+   "f": 75
+  },
+  "src/services/b7/PRO-B7-PERF-004.api-concurrency-testing.js": {
+   "l": 100,
+   "b": 72.73,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-PERF-018.memory-soak-analysis.js": {
+   "l": 100,
+   "b": 83.33,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-QA-005.authorization-regression-baseline.js": {
+   "l": 100,
+   "b": 86.67,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-QA-006.session-lifecycle-exhaustive-tests.js": {
+   "l": 100,
+   "b": 85.29,
+   "f": 60
+  },
+  "src/services/b7/PRO-B7-QA-022.concurrency-test-suite.js": {
+   "l": 100,
+   "b": 80,
+   "f": 87.5
+  },
+  "src/services/b7/PRO-B7-QA-025.migration-testing.js": {
+   "l": 100,
+   "b": 76.92,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-QA-029.test-result-provenance.js": {
+   "l": 100,
+   "b": 76.67,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-QA-030.regression-comparison.js": {
+   "l": 100,
+   "b": 78.57,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-QA-031.acceptance-criteria-verification.js": {
+   "l": 100,
+   "b": 93.1,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-SEC-001.access-control-audit.js": {
+   "l": 100,
+   "b": 81.25,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-SEC-002.injection-protection.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-SEC-010.sensitive-response-minimization.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-SEC-011.rate-limit-bypass-testing.js": {
+   "l": 100,
+   "b": 96.15,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-SEC-013.race-condition-testing.js": {
+   "l": 100,
+   "b": 89.47,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-SEC-014.privilege-escalation-testing.js": {
+   "l": 100,
+   "b": 90,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-SEC-015.session-fixation-protection.js": {
+   "l": 100,
+   "b": 81.82,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-SEC-016.upload-vulnerability-testing.js": {
+   "l": 100,
+   "b": 95.83,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-SEC-019.key-management-controls.js": {
+   "l": 100,
+   "b": 72,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-SEC-022.security-incident-workflow.js": {
+   "l": 100,
+   "b": 81.08,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-SES-007.client-clock-skew-handling.js": {
+   "l": 100,
+   "b": 90.48,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-SES-010.network-interruption-recovery.js": {
+   "l": 100,
+   "b": 76.92,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-SES-017.finalization-recovery.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-SES-022.recovery-authorization.js": {
+   "l": 100,
+   "b": 85,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-SES-023.session-expiry-reconciliation.js": {
+   "l": 100,
+   "b": 84.21,
+   "f": 80
+  },
+  "src/services/b7/PRO-B7-SUP-001.support-queue.js": {
+   "l": 100,
+   "b": 64.29,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-SUP-002.session-lookup.js": {
+   "l": 100,
+   "b": 69.23,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-SUP-003.connectivity-troubleshooting.js": {
+   "l": 100,
+   "b": 57.89,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-SUP-004.device-check-troubleshooting.js": {
+   "l": 100,
+   "b": 45.45,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-SUP-005.upload-failure-diagnostics.js": {
+   "l": 100,
+   "b": 58.33,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-SUP-006.integration-error-inspection.js": {
+   "l": 100,
+   "b": 78.57,
+   "f": 88.89
+  },
+  "src/services/b7/PRO-B7-SUP-007.job-failure-inspection.js": {
+   "l": 100,
+   "b": 42.86,
+   "f": 66.67
+  },
+  "src/services/b7/PRO-B7-SUP-010.engineering-escalation.js": {
+   "l": 100,
+   "b": 45,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-SUP-011.resolution-notes.js": {
+   "l": 100,
+   "b": 55,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-SUP-012.service-outage-notices.js": {
+   "l": 100,
+   "b": 81.82,
+   "f": 100
+  },
+  "src/services/b7/PRO-B7-SUP-013.support-action-audit.js": {
+   "l": 100,
+   "b": 89.47,
+   "f": 83.33
+  },
+  "src/services/b8/_attention.js": {
+   "l": 100,
+   "b": 89.47,
+   "f": 83.33
+  },
+  "src/services/b8/_b8.js": {
+   "l": 100,
+   "b": 86.89,
+   "f": 88.46
+  },
+  "src/services/b8/_ui.js": {
+   "l": 100,
+   "b": 95.45,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-ADM-001.proctoring-service-overview.js": {
+   "l": 100,
+   "b": 90.91,
+   "f": 87.5
+  },
+  "src/services/b8/PRO-B8-ADM-002.dependency-health-dashboard.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-ADM-003.feature-implementation-register.js": {
+   "l": 100,
+   "b": 96.77,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-ADM-004.proctoring-policy-editor.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-ADM-005.policy-version-comparison.js": {
+   "l": 100,
+   "b": 83.33,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-ADM-006.policy-preview-and-validation.js": {
+   "l": 100,
+   "b": 87.88,
+   "f": 66.67
+  },
+  "src/services/b8/PRO-B8-ADM-007.policy-activation-and-rollback.js": {
+   "l": 100,
+   "b": 73.91,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-ADM-008.proctoring-template-management.js": {
+   "l": 100,
+   "b": 75,
+   "f": 85.71
+  },
+  "src/services/b8/PRO-B8-ADM-009.device-compatibility-configuration.js": {
+   "l": 100,
+   "b": 85.71,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-ADM-010.seb-configuration-management.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-ADM-011.trusted-origin-management.js": {
+   "l": 100,
+   "b": 93.75,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-ADM-012.camera-policy-management.js": {
+   "l": 100,
+   "b": 59.26,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-ADM-013.secondary-camera-policy-management.js": {
+   "l": 100,
+   "b": 51.85,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-ADM-014.accommodation-administration.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-ADM-016.identity-appeal-management.js": {
+   "l": 100,
+   "b": 91.67,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-ADM-017.incident-governance-settings.js": {
+   "l": 100,
+   "b": 83.33,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-ADM-018.evidence-retention-configuration.js": {
+   "l": 100,
+   "b": 86.96,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-ADM-021.key-and-certificate-status.js": {
+   "l": 100,
+   "b": 80.65,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-ADM-022.integration-configuration.js": {
+   "l": 100,
+   "b": 95.24,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-ADM-023.integration-failure-queue.js": {
+   "l": 100,
+   "b": 85.19,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-ADM-024.webhook-delivery-history.js": {
+   "l": 100,
+   "b": 94.12,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-ADM-025.notification-provider-configuration.js": {
+   "l": 100,
+   "b": 87.5,
+   "f": 85.71
+  },
+  "src/services/b8/PRO-B8-ADM-026.background-job-dashboard.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-ADM-029.ai-threshold-management.js": {
+   "l": 100,
+   "b": 93.1,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-ADM-030.ai-performance-dashboard.js": {
+   "l": 100,
+   "b": 89.47,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-ADM-031.evidence-storage-dashboard.js": {
+   "l": 100,
+   "b": 100,
+   "f": 85.71
+  },
+  "src/services/b8/PRO-B8-ADM-032.backup-and-restore-dashboard.js": {
+   "l": 100,
+   "b": 100,
+   "f": 85.71
+  },
+  "src/services/b8/PRO-B8-ADM-033.audit-report-generation.js": {
+   "l": 100,
+   "b": 96.15,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-ADM-036.performance-dashboard.js": {
+   "l": 100,
+   "b": 93.33,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-ADM-037.cost-monitoring-dashboard.js": {
+   "l": 100,
+   "b": 94.12,
+   "f": 88.89
+  },
+  "src/services/b8/PRO-B8-ADM-039.maintenance-mode-interface.js": {
+   "l": 100,
+   "b": 95.65,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-ADM-040.configuration-drift-view.js": {
+   "l": 100,
+   "b": 86.36,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-ADM-041.disaster-recovery-dashboard.js": {
+   "l": 100,
+   "b": 96.55,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-ADM-042.administrative-access-history.js": {
+   "l": 100,
+   "b": 87.5,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-AIM-002.model-version-pin-gate.js": {
+   "l": 100,
+   "b": 93.1,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-AUT-022.authorization-regression-matrix.js": {
+   "l": 100,
+   "b": 80,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-CAN-001.candidate-session-dashboard.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-CAN-002.session-instructions.js": {
+   "l": 100,
+   "b": 96.3,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-CAN-003.policy-disclosure.js": {
+   "l": 100,
+   "b": 84,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-CAN-004.accommodation-confirmation.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-CAN-005.identity-verification-status.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-CAN-006.identity-failure-recovery.js": {
+   "l": 100,
+   "b": 93.75,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-CAN-007.equipment-compatibility-checker.js": {
+   "l": 100,
+   "b": 97.3,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-CAN-008.camera-troubleshooting.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-CAN-009.microphone-troubleshooting.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-CAN-010.screen-sharing-permissions.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-CAN-011.network-diagnostic.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-CAN-015.preflight-checklist.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-CAN-016.session-waiting-room-status.js": {
+   "l": 100,
+   "b": 93.75,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-CAN-018.active-session-status.js": {
+   "l": 100,
+   "b": 88,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-CAN-020.pause-or-extension-request.js": {
+   "l": 100,
+   "b": 93.75,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-CAN-021.technical-support-request.js": {
+   "l": 100,
+   "b": 93.75,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-CAN-023.reconnection-recovery.js": {
+   "l": 100,
+   "b": 90.48,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-CAN-031.privacy-information.js": {
+   "l": 100,
+   "b": 100,
+   "f": 80
+  },
+  "src/services/b8/PRO-B8-CAN-033.browser-compatibility-help.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-DB-014.backup-verification.js": {
+   "l": 100,
+   "b": 81.48,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-DB-015.restore-verification.js": {
+   "l": 100,
+   "b": 73.53,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-EVD-022.orphaned-object-reconciliation.js": {
+   "l": 100,
+   "b": 82.61,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-INV-001.invigilator-dashboard.js": {
+   "l": 100,
+   "b": 94.74,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-INV-002.assigned-session-list.js": {
+   "l": 100,
+   "b": 75,
+   "f": 85.71
+  },
+  "src/services/b8/PRO-B8-INV-003.live-session-status-board.js": {
+   "l": 100,
+   "b": 91.67,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-INV-004.candidate-roster.js": {
+   "l": 100,
+   "b": 100,
+   "f": 75
+  },
+  "src/services/b8/PRO-B8-INV-005.waiting-room-controls.js": {
+   "l": 100,
+   "b": 83.33,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-INV-006.live-camera-wall.js": {
+   "l": 100,
+   "b": 96.15,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-INV-007.secondary-camera-monitor.js": {
+   "l": 100,
+   "b": 88,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-INV-008.screen-view-panel.js": {
+   "l": 100,
+   "b": 81.82,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-INV-009.candidate-session-timeline.js": {
+   "l": 100,
+   "b": 89.47,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-INV-010.real-time-alert-queue.js": {
+   "l": 100,
+   "b": 86.67,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-INV-011.explainable-risk-panel.js": {
+   "l": 100,
+   "b": 76.19,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-INV-013.evidence-integrity-indicator.js": {
+   "l": 100,
+   "b": 91.3,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-INV-014.technical-interruption-queue.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-INV-015.candidate-messaging-desk.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-INV-016.pause-and-resume-controls.js": {
+   "l": 100,
+   "b": 90,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-INV-017.escalation-and-handover.js": {
+   "l": 100,
+   "b": 92.86,
+   "f": 90.91
+  },
+  "src/services/b8/PRO-B8-INV-018.reviewer-notes.js": {
+   "l": 100,
+   "b": 92.31,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-INV-019.incident-creation-and-triage.js": {
+   "l": 100,
+   "b": 77.78,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-INV-020.case-assignment-desk.js": {
+   "l": 100,
+   "b": 95.65,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-INV-021.evidence-bookmarking.js": {
+   "l": 100,
+   "b": 95.65,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-INV-022.review-checklist.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-INV-023.candidate-explanation-viewer.js": {
+   "l": 100,
+   "b": 83.33,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-INV-024.incident-finding-form.js": {
+   "l": 100,
+   "b": 91.3,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-INV-025.connection-health-dashboard.js": {
+   "l": 100,
+   "b": 83.33,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-INV-026.invigilator-workload-dashboard.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-INV-027.supervisor-oversight-dashboard.js": {
+   "l": 100,
+   "b": 84,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-INV-028.intervention-audit-history.js": {
+   "l": 100,
+   "b": 97.22,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-REV-001.reviewer-work-queue.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-REV-002.evidence-completeness-workspace.js": {
+   "l": 100,
+   "b": 82.22,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-REV-003.incident-review-workspace.js": {
+   "l": 100,
+   "b": 92.86,
+   "f": 63.64
+  },
+  "src/services/b8/PRO-B8-REV-004.conflict-of-interest-declaration.js": {
+   "l": 100,
+   "b": 75,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-REV-005.independent-appeal-workspace.js": {
+   "l": 100,
+   "b": 86.36,
+   "f": 88.89
+  },
+  "src/services/b8/PRO-B8-REV-006.decision-history-viewer.js": {
+   "l": 100,
+   "b": 88.46,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-REV-007.case-comparison.js": {
+   "l": 100,
+   "b": 79.31,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-REV-008.procedural-fairness-checklist.js": {
+   "l": 100,
+   "b": 78.18,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-REV-009.evidence-access-audit-viewer.js": {
+   "l": 100,
+   "b": 92.11,
+   "f": 87.5
+  },
+  "src/services/b8/PRO-B8-REV-010.compliance-report-viewer.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-REV-011.controlled-report-export.js": {
+   "l": 100,
+   "b": 97.14,
+   "f": 85.71
+  },
+  "src/services/b8/PRO-B8-REV-012.case-closure-workspace.js": {
+   "l": 100,
+   "b": 94.12,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-SES-002.idempotent-session-creation-guard.js": {
+   "l": 100,
+   "b": 88.24,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-SES-020.session-termination-cleanup.js": {
+   "l": 100,
+   "b": 86.96,
+   "f": 80
+  },
+  "src/services/b8/PRO-B8-UX-001.responsive-layout-verification.js": {
+   "l": 100,
+   "b": 95.24,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-UX-002.accessible-form-labels.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-UX-003.keyboard-navigation.js": {
+   "l": 100,
+   "b": 96.43,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-UX-004.visible-focus-indicators.js": {
+   "l": 100,
+   "b": 91.67,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-UX-005.accessible-status-announcements.js": {
+   "l": 100,
+   "b": 95,
+   "f": 76.47
+  },
+  "src/services/b8/PRO-B8-UX-006.consistent-loading-states.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-UX-007.empty-state-handling.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-UX-008.recoverable-error-states.js": {
+   "l": 100,
+   "b": 91.43,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-UX-009.form-validation.js": {
+   "l": 100,
+   "b": 95.74,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-UX-010.duplicate-submit-prevention.js": {
+   "l": 100,
+   "b": 78.13,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-UX-011.destructive-action-confirmation.js": {
+   "l": 100,
+   "b": 84.85,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-UX-012.expired-authentication-recovery.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-UX-013.permission-denied-handling.js": {
+   "l": 100,
+   "b": 87.5,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-UX-014.stale-data-indication.js": {
+   "l": 100,
+   "b": 90.91,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-UX-015.pagination-and-filtering.js": {
+   "l": 100,
+   "b": 86.05,
+   "f": 85.71
+  },
+  "src/services/b8/PRO-B8-UX-016.safe-form-state-preservation.js": {
+   "l": 100,
+   "b": 80,
+   "f": 80
+  },
+  "src/services/b8/PRO-B8-UX-017.consistent-status-labels.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/b8/PRO-B8-UX-020.frontend-error-telemetry.js": {
+   "l": 100,
+   "b": 80.77,
+   "f": 100
+  },
+  "src/services/b9/_b9.js": {
+   "l": 100,
+   "b": 75,
+   "f": 100
+  },
+  "src/services/b9/PRO-B9-AIM-002.model-pin-enforcement.js": {
+   "l": 100,
+   "b": 89.47,
+   "f": 80
+  },
+  "src/services/b9/PRO-B9-AUT-004.token-revocation-strategy.js": {
+   "l": 100,
+   "b": 83.74,
+   "f": 76.19
+  },
+  "src/services/b9/PRO-B9-CAN-012.secondary-camera-pairing-page.js": {
+   "l": 100,
+   "b": 89.09,
+   "f": 92.31
+  },
+  "src/services/b9/PRO-B9-CAN-013.secondary-camera-preview.js": {
+   "l": 100,
+   "b": 85.48,
+   "f": 100
+  },
+  "src/services/b9/PRO-B9-CAN-014.seb-verification-page.js": {
+   "l": 100,
+   "b": 87.5,
+   "f": 100
+  },
+  "src/services/b9/PRO-B9-CAN-022.emergency-interruption-workflow.js": {
+   "l": 100,
+   "b": 77.5,
+   "f": 80
+  },
+  "src/services/b9/PRO-B9-CAN-024.session-resumption-confirmation.js": {
+   "l": 100,
+   "b": 75.34,
+   "f": 84.62
+  },
+  "src/services/b9/PRO-B9-DB-020.database-failure-recovery.js": {
+   "l": 100,
+   "b": 78.18,
+   "f": 89.47
+  },
+  "src/services/b9/PRO-B9-EVD-019.media-redaction.js": {
+   "l": 100,
+   "b": 86.44,
+   "f": 91.67
+  },
+  "src/services/b9/PRO-B9-QA-003.unit-test-expansion.js": {
+   "l": 100,
+   "b": 86.11,
+   "f": 100
+  },
+  "src/services/b9/PRO-B9-SEC-004.csrf-enforcement.js": {
+   "l": 100,
+   "b": 82.09,
+   "f": 91.67
+  },
+  "src/services/core/PRO-CORE-001.architecture.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/core/PRO-CORE-002.profiles.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/core/PRO-CORE-003.policy-inheritance.js": {
+   "l": 100,
+   "b": 75,
+   "f": 87.5
+  },
+  "src/services/core/PRO-CORE-004.feature-toggles.js": {
+   "l": 96.08,
+   "b": 80,
+   "f": 100
+  },
+  "src/services/core/PRO-CORE-005.candidate-policies.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/core/PRO-CORE-006.readiness-checklist.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/core/PRO-CORE-007.capability-detection.js": {
+   "l": 94.44,
+   "b": 88.57,
+   "f": 100
+  },
+  "src/services/core/PRO-CORE-008.graceful-degradation.js": {
+   "l": 100,
+   "b": 85,
+   "f": 100
+  },
+  "src/services/core/PRO-CORE-009.policy-snapshot.js": {
+   "l": 100,
+   "b": 81.82,
+   "f": 100
+  },
+  "src/services/core/PRO-CORE-010.health-monitoring.js": {
+   "l": 96.77,
+   "b": 75,
+   "f": 80
+  },
+  "src/services/core/PRO-QA-015.production-readiness-gate.js": {
+   "l": 100,
+   "b": 75,
+   "f": 100
+  },
+  "src/services/core/PRO-SEC-010.config-management.js": {
+   "l": 100,
+   "b": 86.21,
+   "f": 75
+  },
+  "src/services/evidence/PRO-CAM-013.snapshots.js": {
+   "l": 100,
+   "b": 50,
+   "f": 100
+  },
+  "src/services/evidence/PRO-CAM-014.timestamping.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/evidence/PRO-EVD-001.registry.js": {
+   "l": 93.02,
+   "b": 85,
+   "f": 100
+  },
+  "src/services/evidence/PRO-EVD-002.metadata.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/evidence/PRO-EVD-003.crypto-store.js": {
+   "l": 100,
+   "b": 86.36,
+   "f": 100
+  },
+  "src/services/evidence/PRO-EVD-004.access-control.js": {
+   "l": 100,
+   "b": 66.67,
+   "f": 100
+  },
+  "src/services/evidence/PRO-EVD-005.integrity-verification.js": {
+   "l": 89.66,
+   "b": 77.78,
+   "f": 100
+  },
+  "src/services/evidence/PRO-EVD-006.resumable-upload.js": {
+   "l": 100,
+   "b": 60.61,
+   "f": 83.33
+  },
+  "src/services/evidence/PRO-EVD-008.legal-hold.js": {
+   "l": 100,
+   "b": 72.41,
+   "f": 100
+  },
+  "src/services/evidence/PRO-EVD-009.controlled-export.js": {
+   "l": 100,
+   "b": 90,
+   "f": 83.33
+  },
+  "src/services/evidence/PRO-EVD-010.access-audit.js": {
+   "l": 88.24,
+   "b": 100,
+   "f": 66.67
+  },
+  "src/services/evidence/PRO-EVD-011.bookmarks.js": {
+   "l": 100,
+   "b": 66.67,
+   "f": 100
+  },
+  "src/services/evidence/PRO-EVD-012.timeline.js": {
+   "l": 90,
+   "b": 55.56,
+   "f": 100
+  },
+  "src/services/evidence/PRO-EVD-013.redaction.js": {
+   "l": 100,
+   "b": 86.3,
+   "f": 100
+  },
+  "src/services/evidence/PRO-EVD-014.deletion-verification.js": {
+   "l": 88.89,
+   "b": 66.67,
+   "f": 80
+  },
+  "src/services/evidence/PRO-EVD-015.case-linkage.js": {
+   "l": 100,
+   "b": 41.67,
+   "f": 100
+  },
+  "src/services/evidence/PRO-SEC-005.upload-validation.js": {
+   "l": 100,
+   "b": 62.5,
+   "f": 53.85
+  },
+  "src/services/evidence/PRO-SEC-014.retention-enforcement.js": {
+   "l": 88,
+   "b": 80,
+   "f": 100
+  },
+  "src/services/evidence/PRO-SEC-022.storage-reconciliation.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/identity/PRO-ID-003.student-id-verification.js": {
+   "l": 100,
+   "b": 55.56,
+   "f": 100
+  },
+  "src/services/identity/PRO-ID-004.photo-review.js": {
+   "l": 100,
+   "b": 50,
+   "f": 100
+  },
+  "src/services/identity/PRO-ID-005.live-identity-check.js": {
+   "l": 100,
+   "b": 62.5,
+   "f": 100
+  },
+  "src/services/identity/PRO-ID-006.roster-validation.js": {
+   "l": 100,
+   "b": 87.5,
+   "f": 100
+  },
+  "src/services/identity/PRO-ID-007.identity-status.js": {
+   "l": 100,
+   "b": 77.14,
+   "f": 100
+  },
+  "src/services/identity/PRO-ID-008.duplicate-identity.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/identity/PRO-ID-009.step-up.js": {
+   "l": 91.49,
+   "b": 70,
+   "f": 80
+  },
+  "src/services/identity/PRO-ID-010.identity-appeal.js": {
+   "l": 100,
+   "b": 46.15,
+   "f": 100
+  },
+  "src/services/identity/PRO-ID-011.manual-fallback.js": {
+   "l": 88.46,
+   "b": 85.71,
+   "f": 66.67
+  },
+  "src/services/identity/PRO-ID-012.biometric-controls.js": {
+   "l": 100,
+   "b": 100,
+   "f": 60
+  },
+  "src/services/incidents/PRO-RUL-006.case-creation.js": {
+   "l": 94.74,
+   "b": 66.67,
+   "f": 100
+  },
+  "src/services/incidents/PRO-RUL-007.case-assignment.js": {
+   "l": 88,
+   "b": 33.33,
+   "f": 66.67
+  },
+  "src/services/incidents/PRO-RUL-008.reviewer-findings.js": {
+   "l": 100,
+   "b": 81.25,
+   "f": 100
+  },
+  "src/services/incidents/PRO-RUL-009.candidate-explanation.js": {
+   "l": 100,
+   "b": 57.14,
+   "f": 100
+  },
+  "src/services/incidents/PRO-RUL-010.escalation.js": {
+   "l": 100,
+   "b": 42.86,
+   "f": 100
+  },
+  "src/services/incidents/PRO-RUL-011.decision-separation.js": {
+   "l": 95,
+   "b": 55,
+   "f": 100
+  },
+  "src/services/incidents/PRO-RUL-012.appeals.js": {
+   "l": 100,
+   "b": 57.14,
+   "f": 50
+  },
+  "src/services/incidents/PRO-RUL-013.case-audit.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/incidents/PRO-RUL-014.policy-consequences.js": {
+   "l": 91.3,
+   "b": 57.14,
+   "f": 100
+  },
+  "src/services/incidents/PRO-RUL-015.non-punitive.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/integration/PRO-INTG-001.lms-contract.js": {
+   "l": 100,
+   "b": 95.45,
+   "f": 100
+  },
+  "src/services/integration/PRO-INTG-002.exam-schedule.js": {
+   "l": 97.22,
+   "b": 40,
+   "f": 100
+  },
+  "src/services/integration/PRO-INTG-003.student-registry.js": {
+   "l": 100,
+   "b": 50,
+   "f": 100
+  },
+  "src/services/integration/PRO-INTG-004.registrar-outcomes.js": {
+   "l": 100,
+   "b": 80,
+   "f": 100
+  },
+  "src/services/integration/PRO-INTG-005.assessment-office.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/integration/PRO-INTG-006.support-tickets.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/integration/PRO-INTG-007.notifications.js": {
+   "l": 100,
+   "b": 71.43,
+   "f": 100
+  },
+  "src/services/integration/PRO-INTG-008.results-protection.js": {
+   "l": 100,
+   "b": 100,
+   "f": 50
+  },
+  "src/services/integration/PRO-INTG-009.practical-assessment.js": {
+   "l": 100,
+   "b": 74.24,
+   "f": 100
+  },
+  "src/services/integration/PRO-INTG-010.webhooks.js": {
+   "l": 100,
+   "b": 86.49,
+   "f": 100
+  },
+  "src/services/integration/PRO-INTG-011.postgres-status.js": {
+   "l": 100,
+   "b": 70,
+   "f": 100
+  },
+  "src/services/integration/PRO-INTG-012.event-reconciliation.js": {
+   "l": 97.14,
+   "b": 66.67,
+   "f": 27.27
+  },
+  "src/services/integration/PRO-INTG-013.external-video.js": {
+   "l": 97.96,
+   "b": 68,
+   "f": 100
+  },
+  "src/services/integration/PRO-INTG-014.integration-health.js": {
+   "l": 100,
+   "b": 50,
+   "f": 42.86
+  },
+  "src/services/integration/PRO-INTG-015.delivery-channels.js": {
+   "l": 98.18,
+   "b": 62,
+   "f": 90
+  },
+  "src/services/integration/PRO-INTG-016.portal-pull.js": {
+   "l": 100,
+   "b": 72.97,
+   "f": 86.67
+  },
+  "src/services/integrity/PRO-INT-001.browser-capability-profile.js": {
+   "l": 84.62,
+   "b": 33.33,
+   "f": 66.67
+  },
+  "src/services/integrity/PRO-INT-002.session-token.js": {
+   "l": 100,
+   "b": 83.33,
+   "f": 100
+  },
+  "src/services/integrity/PRO-INT-003.heartbeat.js": {
+   "l": 100,
+   "b": 66.67,
+   "f": 100
+  },
+  "src/services/integrity/PRO-INT-004.duplicate-sessions.js": {
+   "l": 100,
+   "b": 78.57,
+   "f": 100
+  },
+  "src/services/integrity/PRO-INT-005.device-binding.js": {
+   "l": 68.97,
+   "b": 100,
+   "f": 80
+  },
+  "src/services/integrity/PRO-INT-006.client-versions.js": {
+   "l": 100,
+   "b": 81.25,
+   "f": 100
+  },
+  "src/services/integrity/PRO-INT-007.network-changes.js": {
+   "l": 100,
+   "b": 83.33,
+   "f": 100
+  },
+  "src/services/integrity/PRO-INT-008.suspicious-requests.js": {
+   "l": 92.11,
+   "b": 64.29,
+   "f": 100
+  },
+  "src/services/integrity/PRO-INT-009.server-timing.js": {
+   "l": 100,
+   "b": 69.23,
+   "f": 100
+  },
+  "src/services/integrity/PRO-INT-010.replay-protection.js": {
+   "l": 100,
+   "b": 94.44,
+   "f": 100
+  },
+  "src/services/integrity/PRO-INT-011.content-access.js": {
+   "l": 100,
+   "b": 60,
+   "f": 100
+  },
+  "src/services/integrity/PRO-INT-012.tamper-log.js": {
+   "l": 98.59,
+   "b": 96.67,
+   "f": 100
+  },
+  "src/services/integrity/PRO-INT-013.risk-based-checks.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/integrity/PRO-INT-014.failure-workflow.js": {
+   "l": 96.77,
+   "b": 66.67,
+   "f": 100
+  },
+  "src/services/live/_media.js": {
+   "l": 93.6,
+   "b": 79.79,
+   "f": 92.31
+  },
+  "src/services/live/PRO-LIVE-001.dashboard.js": {
+   "l": 100,
+   "b": 92.31,
+   "f": 90.91
+  },
+  "src/services/live/PRO-LIVE-002.status-board.js": {
+   "l": 100,
+   "b": 55.56,
+   "f": 75
+  },
+  "src/services/live/PRO-LIVE-003.risk-queue.js": {
+   "l": 69.7,
+   "b": 60,
+   "f": 22.22
+  },
+  "src/services/live/PRO-LIVE-004.live-camera-wall.js": {
+   "l": 100,
+   "b": 76.19,
+   "f": 100
+  },
+  "src/services/live/PRO-LIVE-005.secondary-camera-view.js": {
+   "l": 100,
+   "b": 55.56,
+   "f": 100
+  },
+  "src/services/live/PRO-LIVE-006.live-screen-view.js": {
+   "l": 100,
+   "b": 60,
+   "f": 100
+  },
+  "src/services/live/PRO-LIVE-007.candidate-view.js": {
+   "l": 100,
+   "b": 71.43,
+   "f": 100
+  },
+  "src/services/live/PRO-LIVE-008.alert-timeline.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/live/PRO-LIVE-009.assignment.js": {
+   "l": 97.06,
+   "b": 80.95,
+   "f": 66.67
+  },
+  "src/services/live/PRO-LIVE-010.workload-balancing.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/live/PRO-LIVE-011.private-notes.js": {
+   "l": 100,
+   "b": 81.82,
+   "f": 100
+  },
+  "src/services/live/PRO-LIVE-012.candidate-messaging.js": {
+   "l": 100,
+   "b": 55.56,
+   "f": 100
+  },
+  "src/services/live/PRO-LIVE-013.technical-assistance.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/live/PRO-LIVE-014.pause-requests.js": {
+   "l": 95.92,
+   "b": 25,
+   "f": 75
+  },
+  "src/services/live/PRO-LIVE-015.session-lock.js": {
+   "l": 82.5,
+   "b": 60,
+   "f": 66.67
+  },
+  "src/services/live/PRO-LIVE-016.controlled-resume.js": {
+   "l": 100,
+   "b": 50,
+   "f": 100
+  },
+  "src/services/live/PRO-LIVE-017.escalation-routing.js": {
+   "l": 100,
+   "b": 75,
+   "f": 100
+  },
+  "src/services/live/PRO-LIVE-018.handover.js": {
+   "l": 100,
+   "b": 66.67,
+   "f": 100
+  },
+  "src/services/live/PRO-LIVE-019.oversight.js": {
+   "l": 100,
+   "b": 83.33,
+   "f": 80
+  },
+  "src/services/live/PRO-LIVE-020.live-service-health.js": {
+   "l": 100,
+   "b": 44.44,
+   "f": 60
+  },
+  "src/services/privacy/PRO-SEC-011.privacy-notice.js": {
+   "l": 100,
+   "b": 87.5,
+   "f": 100
+  },
+  "src/services/privacy/PRO-SEC-012.data-minimization.js": {
+   "l": 81.08,
+   "b": 100,
+   "f": 80
+  },
+  "src/services/privacy/PRO-SEC-013.purpose-limitation.js": {
+   "l": 100,
+   "b": 91.67,
+   "f": 100
+  },
+  "src/services/privacy/PRO-SEC-015.privacy-requests.js": {
+   "l": 85.94,
+   "b": 61.9,
+   "f": 77.78
+  },
+  "src/services/privacy/PRO-SEC-016.privacy-impact-assessment.js": {
+   "l": 100,
+   "b": 75,
+   "f": 100
+  },
+  "src/services/privacy/PRO-SEC-017.kenya-dpa-alignment.js": {
+   "l": 100,
+   "b": 78.95,
+   "f": 100
+  },
+  "src/services/privacy/PRO-SEC-018.vendor-governance.js": {
+   "l": 100,
+   "b": 75.47,
+   "f": 81.25
+  },
+  "src/services/privacy/PRO-SEC-019.breach-response.js": {
+   "l": 100,
+   "b": 93.75,
+   "f": 100
+  },
+  "src/services/privacy/PRO-SEC-023.change-history.js": {
+   "l": 100,
+   "b": 71.43,
+   "f": 66.67
+  },
+  "src/services/privacy/PRO-SEC-024.consent-records.js": {
+   "l": 100,
+   "b": 92.86,
+   "f": 100
+  },
+  "src/services/privacy/PRO-SEC-025.privacy-defaults.js": {
+   "l": 94.74,
+   "b": 100,
+   "f": 75
+  },
+  "src/services/qa/_provision.js": {
+   "l": 100,
+   "b": 88.89,
+   "f": 100
+  },
+  "src/services/qa/_runs.js": {
+   "l": 100,
+   "b": 80,
+   "f": 100
+  },
+  "src/services/qa/PRO-QA-003.seb-compatibility-tests.js": {
+   "l": 100,
+   "b": 92.31,
+   "f": 90
+  },
+  "src/services/qa/PRO-QA-004.camera-compatibility-tests.js": {
+   "l": 100,
+   "b": 66.67,
+   "f": 91.67
+  },
+  "src/services/qa/PRO-QA-005.browser-permission-tests.js": {
+   "l": 100,
+   "b": 52.17,
+   "f": 80
+  },
+  "src/services/qa/PRO-QA-007.load-tests.js": {
+   "l": 100,
+   "b": 88,
+   "f": 100
+  },
+  "src/services/qa/PRO-QA-008.soak-tests.js": {
+   "l": 100,
+   "b": 43.75,
+   "f": 100
+  },
+  "src/services/qa/PRO-QA-011.accessibility-tests.js": {
+   "l": 100,
+   "b": 60.71,
+   "f": 100
+  },
+  "src/services/qa/PRO-QA-012.false-positive-evaluation.js": {
+   "l": 100,
+   "b": 89.8,
+   "f": 92.31
+  },
+  "src/services/qa/PRO-SEB-019.seb-integration-testing.js": {
+   "l": 100,
+   "b": 85.71,
+   "f": 87.5
+  },
+  "src/services/rules/PRO-AI-014.human-decision.js": {
+   "l": 100,
+   "b": 66.67,
+   "f": 100
+  },
+  "src/services/rules/PRO-RUL-001.event-rules.js": {
+   "l": 100,
+   "b": 96.3,
+   "f": 100
+  },
+  "src/services/rules/PRO-RUL-002.severity.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/rules/PRO-RUL-003.warning-thresholds.js": {
+   "l": 95.35,
+   "b": 87.5,
+   "f": 100
+  },
+  "src/services/rules/PRO-RUL-004.warning-history.js": {
+   "l": 100,
+   "b": 88.89,
+   "f": 100
+  },
+  "src/services/rules/PRO-RUL-005.incident-classification.js": {
+   "l": 100,
+   "b": 100,
+   "f": 71.43
+  },
+  "src/services/seb/_lockdown.js": {
+   "l": 91.89,
+   "b": 88.46,
+   "f": 80
+  },
+  "src/services/seb/PRO-SEB-001.seb-detection.js": {
+   "l": 100,
+   "b": 87.5,
+   "f": 100
+  },
+  "src/services/seb/PRO-SEB-002.config-generator.js": {
+   "l": 100,
+   "b": 100,
+   "f": 85.71
+  },
+  "src/services/seb/PRO-SEB-003.launch-link.js": {
+   "l": 100,
+   "b": 62.5,
+   "f": 100
+  },
+  "src/services/seb/PRO-SEB-004.key-verification.js": {
+   "l": 100,
+   "b": 90,
+   "f": 100
+  },
+  "src/services/seb/PRO-SEB-005.server-verification.js": {
+   "l": 94.59,
+   "b": 77.78,
+   "f": 100
+  },
+  "src/services/seb/PRO-SEB-006.version-policy.js": {
+   "l": 100,
+   "b": 92.31,
+   "f": 100
+  },
+  "src/services/seb/PRO-SEB-007.url-allowlist.js": {
+   "l": 100,
+   "b": 82.05,
+   "f": 100
+  },
+  "src/services/seb/PRO-SEB-008.navigation-restrictions.js": {
+   "l": 100,
+   "b": 80,
+   "f": 100
+  },
+  "src/services/seb/PRO-SEB-009.clipboard-policy.js": {
+   "l": 100,
+   "b": 57.14,
+   "f": 100
+  },
+  "src/services/seb/PRO-SEB-010.printing-restrictions.js": {
+   "l": 100,
+   "b": 60,
+   "f": 100
+  },
+  "src/services/seb/PRO-SEB-011.transfer-policy.js": {
+   "l": 100,
+   "b": 74.07,
+   "f": 100
+  },
+  "src/services/seb/PRO-SEB-012.prohibited-apps.js": {
+   "l": 100,
+   "b": 94.44,
+   "f": 100
+  },
+  "src/services/seb/PRO-SEB-013.screen-capture-controls.js": {
+   "l": 100,
+   "b": 71.43,
+   "f": 100
+  },
+  "src/services/seb/PRO-SEB-014.virtual-machine-policy.js": {
+   "l": 100,
+   "b": 80,
+   "f": 100
+  },
+  "src/services/seb/PRO-SEB-015.secure-exit.js": {
+   "l": 93.33,
+   "b": 81.82,
+   "f": 100
+  },
+  "src/services/seb/PRO-SEB-016.config-integrity.js": {
+   "l": 100,
+   "b": 62.86,
+   "f": 92.31
+  },
+  "src/services/seb/PRO-SEB-017.failure-handling.js": {
+   "l": 100,
+   "b": 71.43,
+   "f": 100
+  },
+  "src/services/seb/PRO-SEB-018.device-instructions.js": {
+   "l": 100,
+   "b": 72.22,
+   "f": 100
+  },
+  "src/services/seb/PRO-SEB-020.seb-audit.js": {
+   "l": 100,
+   "b": 87.5,
+   "f": 100
+  },
+  "src/services/security/PRO-ID-001.portal-auth.js": {
+   "l": 94.74,
+   "b": 67.11,
+   "f": 91.67
+  },
+  "src/services/security/PRO-SEC-001.rbac.js": {
+   "l": 100,
+   "b": 86.67,
+   "f": 87.5
+  },
+  "src/services/security/PRO-SEC-002.mfa.js": {
+   "l": 100,
+   "b": 86.79,
+   "f": 94.44
+  },
+  "src/services/security/PRO-SEC-003.media-credentials.js": {
+   "l": 100,
+   "b": 88.24,
+   "f": 100
+  },
+  "src/services/security/PRO-SEC-004.transport.js": {
+   "l": 100,
+   "b": 91.67,
+   "f": 100
+  },
+  "src/services/security/PRO-SEC-006.api-authorization.js": {
+   "l": 100,
+   "b": 92.31,
+   "f": 100
+  },
+  "src/services/security/PRO-SEC-007.rate-limit.js": {
+   "l": 96.77,
+   "b": 88,
+   "f": 83.33
+  },
+  "src/services/security/PRO-SEC-008.audit-log.js": {
+   "l": 94.64,
+   "b": 87.5,
+   "f": 100
+  },
+  "src/services/security/PRO-SEC-009.secrets.js": {
+   "l": 92.59,
+   "b": 68.33,
+   "f": 91.67
+  },
+  "src/services/security/PRO-SEC-020.penetration-testing.js": {
+   "l": 100,
+   "b": 75.81,
+   "f": 85
+  },
+  "src/services/security/PRO-SEC-021.key-rotation.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/session/PRO-SES-001.eligibility.js": {
+   "l": 100,
+   "b": 57.14,
+   "f": 100
+  },
+  "src/services/session/PRO-SES-002.waiting-room.js": {
+   "l": 100,
+   "b": 93.02,
+   "f": 88.89
+  },
+  "src/services/session/PRO-SES-003.preflight.js": {
+   "l": 100,
+   "b": 50,
+   "f": 100
+  },
+  "src/services/session/PRO-SES-004.session-start.js": {
+   "l": 100,
+   "b": 69.23,
+   "f": 100
+  },
+  "src/services/session/PRO-SES-005.timer.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/session/PRO-SES-006.autosave.js": {
+   "l": 89.47,
+   "b": 57.89,
+   "f": 100
+  },
+  "src/services/session/PRO-SES-007.connection-recovery.js": {
+   "l": 100,
+   "b": 80,
+   "f": 100
+  },
+  "src/services/session/PRO-SES-008.recovery-reconciliation.js": {
+   "l": 96.15,
+   "b": 66.67,
+   "f": 100
+  },
+  "src/services/session/PRO-SES-009.camera-recovery.js": {
+   "l": 67.86,
+   "b": 100,
+   "f": 50
+  },
+  "src/services/session/PRO-SES-010.pause-rules.js": {
+   "l": 81.82,
+   "b": 46.67,
+   "f": 80
+  },
+  "src/services/session/PRO-SES-011.interruptions.js": {
+   "l": 88.89,
+   "b": 90,
+   "f": 71.43
+  },
+  "src/services/session/PRO-SES-012.submission.js": {
+   "l": 100,
+   "b": 77.27,
+   "f": 100
+  },
+  "src/services/session/PRO-SES-013.submission-integrity.js": {
+   "l": 100,
+   "b": 80,
+   "f": 100
+  },
+  "src/services/session/PRO-SES-014.closure.js": {
+   "l": 100,
+   "b": 91.67,
+   "f": 66.67
+  },
+  "src/services/session/PRO-SES-015.abandoned.js": {
+   "l": 81.4,
+   "b": 50,
+   "f": 100
+  },
+  "src/services/session/PRO-SES-016.attempt-reconciliation.js": {
+   "l": 75.76,
+   "b": 50,
+   "f": 100
+  },
+  "src/services/session/PRO-SES-017.extension.js": {
+   "l": 100,
+   "b": 73.68,
+   "f": 100
+  },
+  "src/services/session/PRO-SES-018.emergency.js": {
+   "l": 100,
+   "b": 40,
+   "f": 100
+  },
+  "src/services/streams/PRO-2CAM-001.secondary-camera.js": {
+   "l": 92.11,
+   "b": 66.67,
+   "f": 50
+  },
+  "src/services/streams/PRO-2CAM-002.companion-capability.js": {
+   "l": 100,
+   "b": 66.67,
+   "f": 100
+  },
+  "src/services/streams/PRO-2CAM-003.usb-camera.js": {
+   "l": 97.96,
+   "b": 78.79,
+   "f": 100
+  },
+  "src/services/streams/PRO-2CAM-004.smartphone-camera.js": {
+   "l": 100,
+   "b": 66.67,
+   "f": 100
+  },
+  "src/services/streams/PRO-2CAM-005.qr-pairing.js": {
+   "l": 100,
+   "b": 46.67,
+   "f": 100
+  },
+  "src/services/streams/PRO-2CAM-006.device-ownership.js": {
+   "l": 100,
+   "b": 72.73,
+   "f": 100
+  },
+  "src/services/streams/PRO-2CAM-007.streams.js": {
+   "l": 97.14,
+   "b": 89.66,
+   "f": 100
+  },
+  "src/services/streams/PRO-2CAM-008.placement-guide.js": {
+   "l": 100,
+   "b": 66.67,
+   "f": 100
+  },
+  "src/services/streams/PRO-2CAM-009.placement-preview.js": {
+   "l": 100,
+   "b": 89.47,
+   "f": 100
+  },
+  "src/services/streams/PRO-2CAM-010.multi-camera-dashboard.js": {
+   "l": 100,
+   "b": 75,
+   "f": 100
+  },
+  "src/services/streams/PRO-2CAM-011.stream-synchronization.js": {
+   "l": 86.36,
+   "b": 100,
+   "f": 88.89
+  },
+  "src/services/streams/PRO-2CAM-013.reconnection.js": {
+   "l": 100,
+   "b": 81.82,
+   "f": 66.67
+  },
+  "src/services/streams/PRO-2CAM-014.camera-roles.js": {
+   "l": 100,
+   "b": 90.48,
+   "f": 83.33
+  },
+  "src/services/streams/PRO-2CAM-015.camera-evidence-linking.js": {
+   "l": 61.11,
+   "b": 100,
+   "f": 50
+  },
+  "src/services/streams/PRO-2CAM-016.camera-conflicts.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/streams/PRO-2CAM-017.device-audit.js": {
+   "l": 100,
+   "b": 100,
+   "f": 80
+  },
+  "src/services/streams/PRO-2CAM-018.privacy-boundaries.js": {
+   "l": 100,
+   "b": 93.75,
+   "f": 100
+  },
+  "src/services/streams/PRO-AUD-001.microphone-preflight.js": {
+   "l": 100,
+   "b": 72.22,
+   "f": 100
+  },
+  "src/services/streams/PRO-AUD-002.audio-monitoring.js": {
+   "l": 100,
+   "b": 53.85,
+   "f": 100
+  },
+  "src/services/streams/PRO-AUD-003.audio-activity.js": {
+   "l": 88.46,
+   "b": 42.86,
+   "f": 100
+  },
+  "src/services/streams/PRO-AUD-004.speech-activity.js": {
+   "l": 100,
+   "b": 76.47,
+   "f": 100
+  },
+  "src/services/streams/PRO-AUD-005.multiple-speakers.js": {
+   "l": 100,
+   "b": 58.33,
+   "f": 100
+  },
+  "src/services/streams/PRO-AUD-007.audio-quality.js": {
+   "l": 90,
+   "b": 36.36,
+   "f": 100
+  },
+  "src/services/streams/PRO-AUD-008.audio-evidence-retention.js": {
+   "l": 100,
+   "b": 86.67,
+   "f": 77.78
+  },
+  "src/services/streams/PRO-AUD-009.live-audio-monitoring.js": {
+   "l": 100,
+   "b": 75,
+   "f": 71.43
+  },
+  "src/services/streams/PRO-AUD-010.audio-accessibility-exceptions.js": {
+   "l": 100,
+   "b": 75,
+   "f": 71.43
+  },
+  "src/services/streams/PRO-CAM-001.webcam-preflight.js": {
+   "l": 100,
+   "b": 76.19,
+   "f": 100
+  },
+  "src/services/streams/PRO-CAM-002.camera-selection.js": {
+   "l": 100,
+   "b": 81.25,
+   "f": 100
+  },
+  "src/services/streams/PRO-CAM-003.live-webcam-stream.js": {
+   "l": 100,
+   "b": 87.5,
+   "f": 100
+  },
+  "src/services/streams/PRO-CAM-004.candidate-preview.js": {
+   "l": 96.67,
+   "b": 92.86,
+   "f": 75
+  },
+  "src/services/streams/PRO-CAM-005.face-presence.js": {
+   "l": 100,
+   "b": 83.33,
+   "f": 100
+  },
+  "src/services/streams/PRO-CAM-006.face-count.js": {
+   "l": 100,
+   "b": 83.33,
+   "f": 100
+  },
+  "src/services/streams/PRO-CAM-007.face-visibility.js": {
+   "l": 80,
+   "b": 87.5,
+   "f": 50
+  },
+  "src/services/streams/PRO-CAM-008.occlusion.js": {
+   "l": 90.91,
+   "b": 66.67,
+   "f": 100
+  },
+  "src/services/streams/PRO-CAM-010.camera-quality.js": {
+   "l": 100,
+   "b": 92.86,
+   "f": 100
+  },
+  "src/services/streams/PRO-CAM-011.sampling.js": {
+   "l": 100,
+   "b": 91.67,
+   "f": 100
+  },
+  "src/services/streams/PRO-CAM-012.camera-health-timeline.js": {
+   "l": 100,
+   "b": 57.14,
+   "f": 33.33
+  },
+  "src/services/streams/PRO-CAM-015.preview-recovery.js": {
+   "l": 100,
+   "b": 85.71,
+   "f": 100
+  },
+  "src/services/streams/PRO-SCR-001.screen-share-consent.js": {
+   "l": 100,
+   "b": 80,
+   "f": 100
+  },
+  "src/services/streams/PRO-SCR-002.live-screen-sharing.js": {
+   "l": 100,
+   "b": 85.71,
+   "f": 66.67
+  },
+  "src/services/streams/PRO-SCR-003.screen-capture-recording.js": {
+   "l": 100,
+   "b": 85.29,
+   "f": 100
+  },
+  "src/services/streams/PRO-SCR-004.multi-display.js": {
+   "l": 100,
+   "b": 88.89,
+   "f": 100
+  },
+  "src/services/streams/PRO-SCR-005.display-changes.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/streams/PRO-SCR-007.screen-webcam-sync.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  },
+  "src/services/streams/PRO-SCR-008.fullscreen-state.js": {
+   "l": 83.33,
+   "b": 60,
+   "f": 100
+  },
+  "src/services/streams/PRO-SCR-009.focus-changes.js": {
+   "l": 86.36,
+   "b": 60,
+   "f": 40
+  },
+  "src/services/streams/PRO-SCR-010.approved-surfaces.js": {
+   "l": 100,
+   "b": 66.67,
+   "f": 100
+  },
+  "src/services/streams/PRO-SCR-011.screen-bookmarks.js": {
+   "l": 73.68,
+   "b": 50,
+   "f": 100
+  },
+  "src/services/streams/PRO-SCR-012.capture-health.js": {
+   "l": 100,
+   "b": 100,
+   "f": 100
+  }
+ }
+}

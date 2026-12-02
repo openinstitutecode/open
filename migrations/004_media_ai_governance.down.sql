@@ -1,0 +1,15 @@
+DROP TABLE IF EXISTS qa_runs;
+DROP TABLE IF EXISTS practical_observations;
+DROP TABLE IF EXISTS practical_assessments;
+DROP TABLE IF EXISTS pentest_findings;
+DROP TABLE IF EXISTS pentest_runs;
+DROP TABLE IF EXISTS vendors;
+DROP TABLE IF EXISTS redaction_jobs;
+DROP TABLE IF EXISTS rate_limit_buckets;
+DROP TABLE IF EXISTS recording_segments;
+DROP TABLE IF EXISTS ai_circuits;
+DROP TABLE IF EXISTS ai_jobs;
+DROP TABLE IF EXISTS ai_samples;
+DROP TABLE IF EXISTS media_signals;
+DROP TABLE IF EXISTS media_viewers;
+DROP TABLE IF EXISTS media_rooms;

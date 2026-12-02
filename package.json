@@ -1,0 +1,28 @@
+{
+  "name": "measur-proctoring",
+  "version": "0.1.0",
+  "description": "MEASUR LMS proctoring / lockdown / invigilation subsystem (Batch 1)",
+  "type": "module",
+  "engines": {
+    "node": ">=22.5"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "migrate": "node scripts/migrate.js",
+    "register": "node scripts/gen-register.js",
+    "register:b5": "node scripts/gen-register-b5.js",
+    "docs:b5": "node scripts/gen-docs-b5.js",
+    "test:pg": "TEST_DB=pg node --test --test-concurrency=1 --experimental-sqlite --no-warnings tests/*.test.js",
+    "test": "node --test --experimental-sqlite --no-warnings tests/*.test.js",
+    "test:e2e": "node --test --test-timeout=240000 --experimental-sqlite --no-warnings tests/e2e/*.test.js",
+    "portal:reference": "node portal-reference/run.js",
+    "backup": "node scripts/backup.js",
+    "restore": "node scripts/restore.js",
+    "test:coverage": "node scripts/coverage-gate.mjs",
+    "test:coverage:update": "node scripts/coverage-gate.mjs --update",
+    "test:unit": "node --test --experimental-sqlite --no-warnings tests/unit-*.test.js"
+  },
+  "optionalDependencies": {
+    "pg": "^8.11.0"
+  }
+}

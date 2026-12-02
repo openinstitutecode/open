@@ -1,0 +1,16 @@
+import { defineService } from '../../kernel/define.js';
+import { need, can, rows, one, count, put, nowIso, audit, pageOf, paged, round, pct, median, percentile, DAY, HOUR, hex, badRequest, conflict, forbidden, notFound, marks, SEV_RANK, newId } from './_b8.js';
+import { ms, iso, pj, j, sha256 } from '../../kernel/util.js';
+import { candSession, policyOf } from './_b8.js';
+
+export default defineService(
+  { code: 'PRO-B8-CAN-008', key: 'b8CanCameraHelp', name: "Camera Troubleshooting", status: 'ui_untested', limitations: "The candidate-side back end is tested through the API with a candidate principal; the candidate page (public/app/me.html) was NOT opened in a browser, and no real camera, microphone or screen share was used." },
+  (ctx) => ({
+
+    steps(error, os, browser) {
+      const ERR = { NotAllowedError: { cause: 'The browser was not given permission to use the camera.', fix: [`Click the camera icon in the address bar and choose Allow.`, 'Reload this page.', 'If you cannot see an icon, open the browser\'s site settings and allow the camera for this site.'] }, NotFoundError: { cause: 'No camera was found.', fix: ['Check the camera is plugged in (external cameras).', 'Try a different USB port.', 'Check the device\'s privacy switch or shutter.'] }, NotReadableError: { cause: 'Another program is using the camera.', fix: ['Close Zoom, Teams, Meet and any camera app.', 'Close other browser tabs that use the camera.', 'Restart the browser. If it still fails, restart the computer.'] }, OverconstrainedError: { cause: 'The camera cannot give the picture size asked for.', fix: ['Try another camera if you have one.', 'Reload the page; the system will ask for a lower quality.'] }, SecurityError: { cause: 'The page is blocked from using the camera by this browser.', fix: ['Open the exam link directly in the browser, not inside another app.'] }, AbortError: { cause: 'The camera stopped starting.', fix: ['Unplug and plug in the camera, then reload.'] } };
+      const e = ERR[error] || { cause: 'The camera could not be started.', fix: ['Reload the page and allow the camera when asked.'] }; const os2 = { windows: 'Windows: Settings > Privacy > Camera > allow desktop apps to use the camera.', macos: 'Mac: System Settings > Privacy & Security > Camera > tick your browser.', android: 'Android: Settings > Apps > your browser > Permissions > Camera.', ios: 'iPhone: Settings > your browser > Camera.' }[os]; return { kind: 'camera', error: error || 'unknown', cause: e.cause, steps: [...e.fix, ...(os2 ? [os2] : [])], escalate: 'If this does not work, press "I have a problem" and a person will help you.' };
+    },
+    async help(p, sessionId, { error, os = null, browser = null }) { const s = await candSession(ctx, p, sessionId); const r = this.steps(String(error || '').slice(0, 40), os, browser); const open = await one(ctx, "SELECT id,attempts FROM b7_perm_recovery WHERE session_id=$1 AND device_kind='camera' AND state<>'resolved'", [sessionId]); if (open) await ctx.db.query('UPDATE b7_perm_recovery SET attempts=attempts+1, error_name=$1 WHERE id=$2', [r.error, open.id]); else await put(ctx, 'b7_perm_recovery', { session_id: s.id, device_kind: 'camera', error_name: r.error, attempts: 1, state: 'guided', steps: r.steps, at: nowIso(ctx) }); return r; },
+  }),
+);

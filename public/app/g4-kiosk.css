@@ -1,0 +1,17 @@
+/* Exam program (kiosk) screens: candidate setup, invigilator list, admin setup. Uses the shared tokens from g1.css. */
+.kx .kx-download { display:flex; justify-content:space-between; gap:16px; align-items:center; flex-wrap:wrap; padding:12px 0; border-top:1px solid var(--line); }
+.kx .kx-download:first-child { border-top:0; padding-top:0; }
+.kx .kx-hash { display:block; font-family:Consolas, "Cascadia Mono", monospace; font-size:.85rem; word-break:break-all; background:var(--soft); border:1px solid var(--line); border-radius:var(--r-sm); padding:8px 10px; margin:6px 0; user-select:text; }
+.kx .kx-code { font-size:1.1rem; letter-spacing:.04em; }
+.kx .kx-steps { margin:0; padding-left:1.25rem; display:grid; gap:8px; line-height:1.55; }
+.kx .kx-faq { border-top:1px solid var(--line); padding:10px 0; } .kx .kx-faq:first-child { border-top:0; } .kx .kx-faq summary { cursor:pointer; font-weight:600; } .kx .kx-faq p { margin:8px 0 0; }
+.kx .kx-link { margin-top:8px; }
+.kx .kx-tabs { display:flex; gap:6px; flex-wrap:wrap; border-bottom:1px solid var(--line); }
+.kx .kx-tab { font:inherit; background:none; border:0; border-bottom:3px solid transparent; padding:10px 14px; cursor:pointer; color:var(--ink-2); }
+.kx .kx-tab:hover { color:var(--ink); } .kx .kx-tab.on { color:var(--primary-text); border-bottom-color:var(--primary); font-weight:600; }
+.kx .kx-form { max-width:520px; } .kx .kx-form .input, .kx .kx-form .select { width:100%; }
+.kx-choice { display:flex; gap:10px; align-items:flex-start; padding:8px 10px; border:1px solid var(--line); border-radius:var(--r-sm); cursor:pointer; }
+.kx-choice:hover { background:var(--soft); } .kx-choice input { margin-top:4px; }
+@media (max-width: 640px) { .kx .kx-download { flex-direction:column; align-items:flex-start; } }
+
+.kx :focus-visible, .kx-choice:focus-within, .kx .kx-tab:focus-visible { outline:3px solid var(--focus-ring, #1a73e8); outline-offset:2px; }

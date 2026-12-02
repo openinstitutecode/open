@@ -1,0 +1,23 @@
+{
+  "apiBase": "https://proctor.example.org",
+  "allowedApiHosts": [
+    "proctor.example.org"
+  ],
+  "pinnedKeys": [
+    {
+      "kid": "k-2026-11",
+      "publicKey": "REPLACE_WITH_OUTPUT_OF_gen-keys.js"
+    }
+  ],
+  "devMode": false,
+  "maxOfflineMinutes": 10,
+  "clockServers": [
+    "time.cloudflare.com",
+    "time.google.com"
+  ],
+  "uiLanguage": "en",
+  "allowedUpdateHosts": [
+    "downloads.example.org"
+  ],
+  "signerPin": "Example University ICT"
+}

@@ -1,0 +1,482 @@
+MASTER IMPLEMENTATION PROMPT: MEASUR LMS — ENTERPRISE EXAM PROCTORING, LOCKDOWN AND INVIGILATION PLATFORM
+
+1. Mission and implementation rules
+
+Act as a senior examination-security architect, full-stack engineer, computer-vision engineer, cybersecurity specialist and educational assessment systems developer.
+
+Build a comprehensive, modular, production-grade proctoring subsystem for MEASUR Business College. The system must support ordinary quizzes, continuous assessments, high-stakes examinations, practical assessments, oral examinations and TVETA/CDACC-aligned competency assessments.
+
+The proctoring system must integrate with the existing MEASUR LMS, examination engine, student identity system, registrar, official assessment records and audit infrastructure.
+
+Mandatory implementation rules
+
+1. Inspect the existing repository, architecture, database schema, authentication, examination engine and permissions before modifying anything.
+2. Preserve existing functionality. Do not replace working modules or create duplicate services.
+3. Give every feature below a unique permanent feature code.
+4. Implement real working functionality, not placeholder buttons, mock data, hardcoded success messages or frontend-only security.
+5. Use the existing TypeScript/JavaScript and PostgreSQL architecture where appropriate. Introduce a native desktop client, Python computer-vision service or separate media service only where justified.
+6. Keep proctoring policies configurable at institution, department, course, examination and individual-candidate levels.
+7. Separate technical violations, AI-generated risk indicators and confirmed examination misconduct.
+8. Make every consequential action auditable, including session termination, manual warnings, accommodation overrides and assessment referrals.
+9. Do not assume that a browser-only website can reliably control the entire operating system, enumerate all running processes, detect every virtual machine or enforce access to every camera. Use supported native capabilities where necessary.
+10. Implement security, accessibility, privacy, low-bandwidth operation, recovery from interruptions and human review as core requirements.
+
+---
+
+2. Feature catalogue
+
+A. Core architecture and proctoring configuration
+
+- PRO-CORE-001 — Proctoring Service Architecture: Create a modular proctoring service with defined interfaces for the LMS, exam engine, identity verification, evidence storage and invigilation dashboard.
+- PRO-CORE-002 — Examination Security Profiles: Support configurable security profiles for low-stakes quizzes, continuous assessments, practical examinations and high-stakes examinations.
+- PRO-CORE-003 — Policy Inheritance: Inherit institution-wide defaults while allowing authorized departments and examination administrators to configure approved exceptions.
+- PRO-CORE-004 — Per-Exam Feature Selection: Enable or disable webcam, microphone, screen capture, secondary camera, lockdown browser and live invigilation independently.
+- PRO-CORE-005 — Candidate-Specific Policies: Apply approved accommodations, device restrictions and alternative verification arrangements to individual candidates.
+- PRO-CORE-006 — Proctoring Readiness Checklist: Generate a checklist of required equipment, permissions, software versions, connectivity and candidate identity checks.
+- PRO-CORE-007 — Capability Detection: Detect which required features the current device, browser and operating system can actually support.
+- PRO-CORE-008 — Graceful Degradation: Prevent an unsupported feature from being falsely reported as active; offer an approved alternative or block exam entry when policy requires it.
+- PRO-CORE-009 — Policy Versioning: Store a versioned snapshot of the security policy used for each examination attempt.
+- PRO-CORE-010 — Proctoring Health Monitoring: Track service availability, event delivery, evidence upload health and monitoring-service errors.
+
+B. Safe Exam Browser integration and lockdown
+
+Integrate the official Safe Exam Browser (SEB) rather than attempting to recreate all its operating-system security controls inside a normal website. SEB supports configurable kiosk behaviour, URL filtering, exam-key verification and supported integrations with examination systems. See the official documentation: https://safeexambrowser.org/ and https://safeexambrowser.org/developer/seb-config-key.html.
+
+- PRO-SEB-001 — SEB Compatibility: Detect supported SEB installations and verify compatibility with the examination configuration.
+- PRO-SEB-002 — Exam-Specific Configuration: Generate or distribute an appropriate ".seb" configuration for each examination.
+- PRO-SEB-003 — Secure Launch Workflow: Provide an exam launch link that guides candidates into the approved SEB configuration.
+- PRO-SEB-004 — Browser Exam Key Verification: Validate the appropriate Browser Exam Key or supported Config Key according to the selected integration method.
+- PRO-SEB-005 — Server-Side Verification: Perform exam-client verification on the server; do not trust a client-side JavaScript flag as proof of lockdown.
+- PRO-SEB-006 — Version Policy: Define supported SEB versions and approved operating systems per examination.
+- PRO-SEB-007 — URL Allowlisting: Restrict navigation to explicitly approved examination resources where supported.
+- PRO-SEB-008 — Navigation Restrictions: Configure permitted tabs, windows, pop-ups, back navigation and external links using SEB's supported settings.
+- PRO-SEB-009 — Clipboard Policy: Apply appropriate restrictions on copying, pasting and clipboard access.
+- PRO-SEB-010 — Printing Restrictions: Disable printing where the examination policy and platform support it.
+- PRO-SEB-011 — Download and Upload Policy: Control permitted file transfers using supported SEB settings and the LMS assessment policy.
+- PRO-SEB-012 — Prohibited Application Policy: Configure supported restrictions on unauthorized applications and operating-system interactions.
+- PRO-SEB-013 — Screen-Capture Controls: Apply supported capture restrictions and disclose their limitations; do not claim every external recording method is blocked.
+- PRO-SEB-014 — Virtual Machine Policy: Apply supported environment-integrity checks where available, with a documented exception process for legitimate assistive or institutional environments.
+- PRO-SEB-015 — Secure Session Exit: Define approved exam exit, timeout, crash recovery and administrator-assisted termination procedures.
+- PRO-SEB-016 — Configuration Integrity: Detect configuration mismatches and reject unauthorized or obsolete examination configurations.
+- PRO-SEB-017 — SEB Failure Handling: Record unsupported versions, launch errors and failed verification without silently downgrading a mandatory lockdown examination to an ordinary browser.
+- PRO-SEB-018 — Device-Specific Instructions: Provide tested Windows, macOS and supported mobile-device instructions.
+- PRO-SEB-019 — Integration Testing: Test supported SEB versions against login, exam entry, question navigation, autosave and final submission.
+- PRO-SEB-020 — SEB Audit Events: Record launch verification, configuration identifiers, client version, exit events and verification failures.
+
+C. Primary webcam monitoring
+
+- PRO-CAM-001 — Webcam Preflight: Test camera availability, permission, frame delivery and image quality before the examination.
+- PRO-CAM-002 — Camera Selection: Allow the candidate to select an available camera where supported.
+- PRO-CAM-003 — Live Webcam Stream: Display the candidate's camera feed to authorized invigilators.
+- PRO-CAM-004 — Candidate Preview: Show the candidate what the camera captures before starting.
+- PRO-CAM-005 — Face Presence Detection: Estimate whether a face is visible in the camera frame.
+- PRO-CAM-006 — Face Count Detection: Flag frames in which multiple faces are detected for human review.
+- PRO-CAM-007 — Face Visibility Events: Record prolonged camera obstruction or the apparent absence of a face.
+- PRO-CAM-008 — Camera Occlusion Detection: Detect likely obstruction, sustained darkness or major camera-view changes.
+- PRO-CAM-009 — Camera Disconnection Alerts: Record unexpected loss of the camera stream and recovery.
+- PRO-CAM-010 — Camera Quality Monitoring: Track resolution, frame delivery, lighting conditions and usability.
+- PRO-CAM-011 — Configurable Sampling: Configure appropriate capture or analysis intervals according to examination risk, device capacity and privacy policy.
+- PRO-CAM-012 — Camera Health Timeline: Show camera interruptions, warnings and recovery periods on the attempt timeline.
+- PRO-CAM-013 — Authorized Snapshot Capture: Capture policy-defined still images with transparent notice and controlled retention.
+- PRO-CAM-014 — Evidence Timestamping: Associate captured evidence with server-validated session times and event identifiers.
+- PRO-CAM-015 — Camera Preview Recovery: Allow candidates to restore a permitted camera selection after a technical interruption.
+
+D. Secondary camera and multiple-camera monitoring
+
+Treat this as a distinct subsystem. A second physical camera is not guaranteed to be accessible through every browser or operating system. If the required multi-camera functionality is unsupported in the browser, implement a compatible native client or a separately connected device with an explicit pairing workflow.
+
+- PRO-2CAM-001 — Secondary Camera Support: Support an additional camera independently of the primary webcam.
+- PRO-2CAM-002 — Device Capability Check: Determine whether the selected client supports two simultaneous camera inputs.
+- PRO-2CAM-003 — External USB Camera: Support compatible external USB cameras where the operating system and client permit access.
+- PRO-2CAM-004 — Smartphone Secondary Camera: Permit a second smartphone to serve as a camera through a secure, authenticated companion session.
+- PRO-2CAM-005 — QR Device Pairing: Pair a secondary device using a short-lived QR code or pairing token.
+- PRO-2CAM-006 — Device Ownership Confirmation: Display the identity of the paired device and its intended camera role.
+- PRO-2CAM-007 — Independent Camera Streams: Track the primary and secondary streams independently.
+- PRO-2CAM-008 — Secondary Camera Placement Guide: Display institution-configured positioning instructions for the desk, workspace or permitted surrounding area.
+- PRO-2CAM-009 — Placement Preview: Allow the candidate and invigilator to confirm that the intended area is visible before starting.
+- PRO-2CAM-010 — Multi-Camera Dashboard: Display both feeds together for authorized live invigilators.
+- PRO-2CAM-011 — Stream Synchronization: Associate both camera streams with the same examination session and a consistent event timeline.
+- PRO-2CAM-012 — Secondary Camera Loss Alerts: Record loss of the additional feed independently of primary-camera status.
+- PRO-2CAM-013 — Reconnection Workflow: Allow secure re-pairing following an approved network or device interruption.
+- PRO-2CAM-014 — Camera Role Configuration: Define whether the second camera is mandatory, optional or restricted to selected examinations.
+- PRO-2CAM-015 — Camera Evidence Linking: Link reviewable evidence from either camera to a common examination event.
+- PRO-2CAM-016 — Camera Conflict Detection: Detect unsupported camera combinations, resource contention and incompatible device configurations.
+- PRO-2CAM-017 — Separate Device Audit: Record device pairing, disconnection, session changes and authorized replacement.
+- PRO-2CAM-018 — Privacy Boundaries: Ensure the second camera captures only the approved assessment area, avoiding unnecessary collection from private spaces.
+
+E. Microphone and audio monitoring
+
+- PRO-AUD-001 — Microphone Preflight: Verify microphone availability and permissions.
+- PRO-AUD-002 — Configurable Audio Monitoring: Enable audio collection only when required and disclosed by the examination policy.
+- PRO-AUD-003 — Audio Activity Detection: Identify periods of unusually high audio activity without automatically classifying them as misconduct.
+- PRO-AUD-004 — Speech Activity Events: Detect speech-like activity for review where permitted.
+- PRO-AUD-005 — Multiple Speaker Indicators: Flag possible additional speakers for human review without asserting their identity.
+- PRO-AUD-006 — Audio Interruption Alerts: Record microphone loss, muting and recovery.
+- PRO-AUD-007 — Audio Quality Monitoring: Identify excessive noise, clipping or an unusable audio feed.
+- PRO-AUD-008 — Audio Evidence Retention: Apply exam-specific retention, access and deletion policies.
+- PRO-AUD-009 — Live Audio Monitoring: Allow authorized invigilators to monitor audio during examinations that explicitly require it.
+- PRO-AUD-010 — Audio Accessibility Exceptions: Support candidates who require alternative arrangements because of disability, equipment limitations or approved accommodations.
+
+F. Screen monitoring and activity telemetry
+
+- PRO-SCR-001 — Screen Capture Consent: Explain the screen-sharing requirements and obtain the required authorization before capture begins.
+- PRO-SCR-002 — Live Screen Sharing: Allow supported clients to share the designated examination display with authorized invigilators.
+- PRO-SCR-003 — Screen Capture Recording: Record approved screen evidence for later review.
+- PRO-SCR-004 — Multi-Display Awareness: Detect additional displays only where supported by the client and operating system.
+- PRO-SCR-005 — Display Configuration Changes: Record observable changes in screen-sharing or display configuration.
+- PRO-SCR-006 — Screen Stream Interruption: Record capture suspension, permission loss and recovery.
+- PRO-SCR-007 — Screen and Webcam Synchronization: Align screen events with camera and examination activity.
+- PRO-SCR-008 — Full-Screen State Events: Record changes in the browser's full-screen state without treating them as definitive evidence of cheating.
+- PRO-SCR-009 — Focus Change Events: Record supported browser visibility and focus changes.
+- PRO-SCR-010 — Approved Screen Regions: Support policy-defined capture regions where technically supported.
+- PRO-SCR-011 — Screen Evidence Bookmarks: Allow invigilators to bookmark relevant moments for subsequent review.
+- PRO-SCR-012 — Evidence Capture Health: Show whether the screen feed is actually arriving, not merely whether sharing was requested.
+
+G. Browser and device integrity monitoring
+
+- PRO-INT-001 — Browser Capability Profile: Record the supported browser features required for the assessment.
+- PRO-INT-002 — Session Integrity Token: Issue a short-lived, server-validated token for the examination session.
+- PRO-INT-003 — Session Heartbeat: Maintain a secure heartbeat to detect lost or expired sessions.
+- PRO-INT-004 — Duplicate Session Detection: Flag simultaneous or conflicting sessions associated with the same attempt.
+- PRO-INT-005 — Device Session Binding: Associate the attempt with approved device-session information, subject to a documented replacement policy.
+- PRO-INT-006 — Client Version Verification: Record the client and browser versions relevant to security validation.
+- PRO-INT-007 — Network Change Events: Record significant connection changes and possible session disruption.
+- PRO-INT-008 — Suspicious Request Detection: Flag invalid assessment requests, unexpected sequence changes and unauthorized API access.
+- PRO-INT-009 — Server-Side Timing: Enforce exam start, deadline and submission rules using server time.
+- PRO-INT-010 — Request Replay Protection: Reject reused, expired or otherwise invalid session actions.
+- PRO-INT-011 — Exam Content Access Controls: Enforce authorization for question retrieval, answer submission and evidence access.
+- PRO-INT-012 — Tamper-Evident Event Logging: Store security events with integrity protections and restricted modification.
+- PRO-INT-013 — Risk-Based Integrity Checks: Apply additional checks to examinations with higher security requirements.
+- PRO-INT-014 — Integrity Failure Workflow: Route detected failures into a configurable warning, pause or review process.
+
+H. Student identity verification
+
+- PRO-ID-001 — Pre-Exam Authentication: Require the institution's approved login and authentication process.
+- PRO-ID-002 — Candidate Record Matching: Match the authenticated account against the scheduled examination roster.
+- PRO-ID-003 — Student ID Verification: Support approved student identification procedures.
+- PRO-ID-004 — Photo Identity Review: Permit an authorized invigilator to compare a submitted identity image with the candidate where required.
+- PRO-ID-005 — Live Identity Check: Support a live visual identity check before granting exam entry.
+- PRO-ID-006 — Roster Validation: Reject or flag attempts by users not authorized for the examination.
+- PRO-ID-007 — Identity Review Status: Track pending, passed, failed and manually reviewed identity checks.
+- PRO-ID-008 — Duplicate Identity Review: Flag possible conflicting identity submissions for investigation.
+- PRO-ID-009 — Authentication Step-Up: Require an additional authentication step when risk or institutional policy justifies it.
+- PRO-ID-010 — Identity Appeal: Allow candidates to challenge an incorrect identity decision.
+- PRO-ID-011 — Manual Verification Fallback: Provide an approved route for poor lighting, camera failure or unavailable identity documents.
+- PRO-ID-012 — Biometric Processing Controls: If facial matching is introduced, require explicit legal, privacy and accuracy assessment, restricted access and a non-biometric alternative where appropriate.
+
+I. AI-assisted proctoring and anomaly detection
+
+- PRO-AI-001 — Face Presence Model: Estimate whether a face is visible in an authorized camera feed.
+- PRO-AI-002 — Multiple Face Indicator: Flag possible additional faces for review.
+- PRO-AI-003 — Camera Obstruction Model: Estimate sustained obstruction or unusable camera conditions.
+- PRO-AI-004 — Head Pose Indicators: Detect sustained changes in estimated head orientation without interpreting gaze direction as proof of misconduct.
+- PRO-AI-005 — Audio Activity Model: Identify audio activity that may warrant review.
+- PRO-AI-006 — Screen Anomaly Indicators: Flag unusual screen activity using signals genuinely available to the selected client.
+- PRO-AI-007 — Event Correlation: Combine relevant events across camera, audio, screen and browser telemetry.
+- PRO-AI-008 — Configurable Risk Score: Calculate a review-priority score using documented, configurable rules.
+- PRO-AI-009 — Explainable Alerts: Show which observable events contributed to an alert.
+- PRO-AI-010 — Confidence Indicators: Distinguish uncertain model predictions from strong technical observations.
+- PRO-AI-011 — False-Positive Review: Allow authorized reviewers to mark alerts as irrelevant, inconclusive or worthy of further investigation.
+- PRO-AI-012 — Model Version Tracking: Record the model version, settings and applicable confidence threshold for each AI-generated event.
+- PRO-AI-013 — Model Performance Evaluation: Measure false positives, false negatives and performance across supported devices and relevant demographic groups.
+- PRO-AI-014 — Human Decision Requirement: Prohibit AI-only findings from automatically establishing academic misconduct or imposing a final academic penalty.
+- PRO-AI-015 — Processing Efficiency: Support configurable frame sampling, bounded inference queues and graceful degradation when server resources are limited.
+- PRO-AI-016 — On-Device Processing Option: Evaluate local inference for supported clients to reduce transmission of raw camera data.
+- PRO-AI-017 — AI Service Isolation: Run optional computer-vision processing separately from the main LMS request-handling path.
+- PRO-AI-018 — Model Failure Handling: Report unavailable or unhealthy AI services without inventing detection results.
+- PRO-AI-019 — Reviewer Feedback Loop: Use properly governed, reviewed outcomes to improve detection quality without treating unverified allegations as ground truth.
+- PRO-AI-020 — AI Audit Trail: Record generated alerts, model provenance, reviewer actions and changes to scoring rules.
+
+J. Human invigilation and live monitoring
+
+- PRO-LIVE-001 — Live Examination Dashboard: Display active candidates, remaining time, verification status and monitoring health.
+- PRO-LIVE-002 — Candidate Status Board: Show whether a candidate is waiting, admitted, active, disconnected, paused or submitted.
+- PRO-LIVE-003 — Risk-Prioritized Queue: Sort candidates by review priority while keeping low-confidence alerts distinguishable.
+- PRO-LIVE-004 — Live Camera Wall: Display authorized primary webcam feeds in a configurable grid.
+- PRO-LIVE-005 — Secondary Camera View: Display the additional camera when enabled and available.
+- PRO-LIVE-006 — Live Screen View: Display a supported shared screen alongside camera feeds.
+- PRO-LIVE-007 — Individual Candidate View: Open an expanded view of one examination session.
+- PRO-LIVE-008 — Alert Timeline: Display warnings, interruptions and review events chronologically.
+- PRO-LIVE-009 — Invigilator Assignment: Assign candidates or examination groups to authorized invigilators.
+- PRO-LIVE-010 — Workload Balancing: Distribute review queues across available invigilators.
+- PRO-LIVE-011 — Private Invigilator Notes: Record internal observations with appropriate access controls.
+- PRO-LIVE-012 — Candidate Messaging: Send standardized warnings, instructions and requests for clarification.
+- PRO-LIVE-013 — Technical Assistance: Open a support interaction without unnecessarily exposing unrelated student information.
+- PRO-LIVE-014 — Pause Request Handling: Receive, evaluate and record requests to pause an examination.
+- PRO-LIVE-015 — Authorized Session Lock: Temporarily lock an examination session when supported and justified by policy.
+- PRO-LIVE-016 — Controlled Session Resume: Resume a paused attempt through a logged, authorized workflow.
+- PRO-LIVE-017 — Escalation Routing: Escalate suspected misconduct to the designated assessment authority.
+- PRO-LIVE-018 — Invigilator Handover: Transfer responsibility while preserving notes and session history.
+- PRO-LIVE-019 — Supervisory Oversight: Allow authorized supervisors to review invigilator actions.
+- PRO-LIVE-020 — Live Service Health: Display monitoring delays, missing streams and service interruptions.
+
+K. Examination session lifecycle
+
+- PRO-SES-001 — Scheduled Exam Eligibility: Validate candidate eligibility before opening the examination.
+- PRO-SES-002 — Secure Waiting Room: Hold candidates until admission requirements are met.
+- PRO-SES-003 — Pre-Flight Validation: Check identity, device capabilities, connectivity and required permissions.
+- PRO-SES-004 — Explicit Session Start: Start the examination only after required checks and policy acknowledgements.
+- PRO-SES-005 — Authoritative Timer: Enforce the deadline using server-side time.
+- PRO-SES-006 — Autosave Integration: Save answers reliably throughout the examination.
+- PRO-SES-007 — Connection Recovery: Re-establish an authorized session after a network interruption.
+- PRO-SES-008 — Recovery Reconciliation: Reconcile saved answers and events without silently duplicating submissions.
+- PRO-SES-009 — Camera Recovery: Restore permitted camera streams after a documented interruption.
+- PRO-SES-010 — Approved Pause Rules: Apply configurable rules for technical or accessibility-related pauses.
+- PRO-SES-011 — Incident Documentation: Record interruptions and the action taken by the candidate or invigilator.
+- PRO-SES-012 — Final Submission Confirmation: Confirm the server has accepted the submitted answers.
+- PRO-SES-013 — Submission Integrity: Prevent unauthorized changes to finalized answers and submission records.
+- PRO-SES-014 — Session Closure: End monitoring and release temporary resources according to policy.
+- PRO-SES-015 — Abandoned Attempt Handling: Apply defined rules to incomplete or abandoned sessions.
+- PRO-SES-016 — Attempt Reconciliation: Resolve inconsistent states across the LMS, exam engine and proctoring service.
+- PRO-SES-017 — Exam Extension Integration: Apply approved extensions from the authoritative assessment system.
+- PRO-SES-018 — Emergency Interruption: Support authorized handling of outages and institution-wide examination incidents.
+
+L. Evidence management and examination review
+
+- PRO-EVD-001 — Evidence Registry: Maintain a central registry of authorized screenshots, recordings, event logs and reviewer notes.
+- PRO-EVD-002 — Evidence Metadata: Record evidence type, session identifier, capture time, source and relevant policy version.
+- PRO-EVD-003 — Encrypted Evidence Storage: Encrypt evidence in transit and at rest.
+- PRO-EVD-004 — Restricted Evidence Access: Apply role-based access controls to sensitive recordings and identity information.
+- PRO-EVD-005 — Evidence Integrity Verification: Use cryptographic hashes and integrity checks for stored evidence.
+- PRO-EVD-006 — Evidence Upload Recovery: Resume supported uploads following connection failures.
+- PRO-EVD-007 — Evidence Retention Policies: Define retention periods by evidence category and examination type.
+- PRO-EVD-008 — Legal Hold: Suspend routine deletion where a formally authorized investigation or legal obligation requires preservation.
+- PRO-EVD-009 — Controlled Export: Permit authorized evidence exports with access logging and integrity metadata.
+- PRO-EVD-010 — Evidence Access Audit: Record who viewed, downloaded, exported or otherwise accessed evidence.
+- PRO-EVD-011 — Event Bookmarks: Let invigilators mark significant moments for efficient review.
+- PRO-EVD-012 — Evidence Timeline: Combine permitted evidence types into one chronological view.
+- PRO-EVD-013 — Redaction Support: Redact irrelevant personal information before authorized sharing where technically appropriate.
+- PRO-EVD-014 — Deletion Verification: Record successful deletion or report failed deletion operations.
+- PRO-EVD-015 — Investigation Case Linkage: Link relevant evidence to a formal examination incident or misconduct case.
+
+M. Rules, warnings and incident management
+
+- PRO-RUL-001 — Configurable Event Rules: Define which observable events generate notifications, warnings or review tasks.
+- PRO-RUL-002 — Severity Levels: Classify events by configurable operational severity.
+- PRO-RUL-003 — Warning Thresholds: Apply configurable thresholds for repeated technical interruptions.
+- PRO-RUL-004 — Candidate Warning History: Record warnings delivered and the candidate's acknowledgement where available.
+- PRO-RUL-005 — Technical Incident Classification: Separate equipment and connectivity problems from potential integrity concerns.
+- PRO-RUL-006 — Incident Case Creation: Create a review case from selected events and evidence.
+- PRO-RUL-007 — Incident Assignment: Assign cases to authorized examination officers.
+- PRO-RUL-008 — Reviewer Findings: Record substantiated, unsubstantiated, inconclusive or technically invalid findings.
+- PRO-RUL-009 — Candidate Explanation: Allow candidates to submit an explanation and relevant supporting information.
+- PRO-RUL-010 — Escalation Workflow: Route serious concerns through the institution's approved assessment and disciplinary process.
+- PRO-RUL-011 — Decision Separation: Keep the proctor's observations separate from the final academic or disciplinary decision.
+- PRO-RUL-012 — Appeal Management: Support appeals, review deadlines and documented outcomes.
+- PRO-RUL-013 — Case Audit History: Record changes in case status, assignments, findings and decisions.
+- PRO-RUL-014 — Policy-Based Consequences: Apply only consequences explicitly authorized by the examination policy.
+- PRO-RUL-015 — Non-Punitive Technical Recovery: Ensure a camera or connectivity failure does not automatically constitute a misconduct finding.
+
+N. Accessibility, fairness and low-bandwidth support
+
+- PRO-ACC-001 — Accessibility Accommodations: Apply approved examination accommodations without compromising the intended assessment outcomes.
+- PRO-ACC-002 — Screen Reader Compatibility: Test the candidate and invigilator interfaces with supported screen readers.
+- PRO-ACC-003 — Keyboard Navigation: Support complete keyboard operation of essential controls.
+- PRO-ACC-004 — Accessible Alerts: Provide clear textual alerts rather than relying solely on colour or sound.
+- PRO-ACC-005 — Alternative Identity Verification: Offer approved alternatives when standard camera-based verification is inaccessible.
+- PRO-ACC-006 — Approved Assistive Technology: Define compatibility exceptions for assistive software and devices.
+- PRO-ACC-007 — Low-Bandwidth Mode: Reduce stream quality and optional processing costs while preserving required evidence collection.
+- PRO-ACC-008 — Adaptive Video Quality: Adjust video bitrate and resolution within permitted policy limits.
+- PRO-ACC-009 — Audio and Video Prioritization: Prioritize essential streams and suspend nonessential processing when resources are constrained.
+- PRO-ACC-010 — Offline Event Buffer: Queue supported non-sensitive events locally for secure upload when connectivity returns.
+- PRO-ACC-011 — Data Usage Indicator: Show estimated or actual monitoring data consumption where measurable.
+- PRO-ACC-012 — Alternative Examination Route: Provide an institution-approved supervised alternative when the candidate's device cannot meet technical requirements.
+- PRO-ACC-013 — Fairness Review: Allow review of decisions potentially affected by lighting, disability, cultural differences or environmental circumstances.
+- PRO-ACC-014 — Language Support: Provide accessible candidate instructions in institution-approved languages.
+
+O. Security, privacy and governance
+
+- PRO-SEC-001 — Role-Based Permissions: Define least-privilege access for administrators, examination officers, invigilators, reviewers and support staff.
+- PRO-SEC-002 — Multi-Factor Authentication: Require additional authentication for privileged roles according to institutional policy.
+- PRO-SEC-003 — Short-Lived Media Credentials: Use scoped, expiring credentials for authorized media access.
+- PRO-SEC-004 — Secure Media Transport: Protect live media and evidence transfers using appropriate encrypted transport.
+- PRO-SEC-005 — Secure Upload Validation: Validate evidence size, content type, ownership and upload authorization.
+- PRO-SEC-006 — API Authorization: Enforce server-side authorization on every protected endpoint.
+- PRO-SEC-007 — Rate Limiting: Protect login, session, media-signalling and evidence endpoints against abuse.
+- PRO-SEC-008 — Audit Log Protection: Restrict modification and deletion of security-relevant logs.
+- PRO-SEC-009 — Secrets Management: Keep signing keys, API credentials and storage secrets outside source code.
+- PRO-SEC-010 — Secure Configuration Management: Protect examination security configurations from unauthorized changes.
+- PRO-SEC-011 — Privacy Notice: Explain the data collected, purpose, access, retention and relevant processing arrangements before monitoring begins.
+- PRO-SEC-012 — Data Minimization: Collect only the media, telemetry and identity information justified by the examination policy.
+- PRO-SEC-013 — Purpose Limitation: Prevent proctoring evidence from being repurposed for unrelated monitoring.
+- PRO-SEC-014 — Retention Enforcement: Apply documented retention schedules and deletion workflows.
+- PRO-SEC-015 — Access and Correction Requests: Provide a process for handling applicable personal-data requests.
+- PRO-SEC-016 — Privacy Impact Assessment: Assess risks associated with webcam recordings, secondary cameras, audio and automated analysis before deployment.
+- PRO-SEC-017 — Kenya Data Protection Alignment: Review the design against applicable Kenyan data-protection requirements and guidance from the Office of the Data Protection Commissioner.
+- PRO-SEC-018 — Vendor Governance: Document third-party processors, hosting locations, subprocessors and cross-border data transfers where relevant.
+- PRO-SEC-019 — Breach Response: Integrate security incident detection, containment, investigation and applicable notification procedures.
+- PRO-SEC-020 — Penetration Testing: Test authentication, authorization, evidence isolation, session integrity and media access controls.
+- PRO-SEC-021 — Data Encryption Keys: Apply appropriate key rotation and access restrictions.
+- PRO-SEC-022 — Backup and Recovery: Protect essential records and test recovery procedures.
+- PRO-SEC-023 — Administrative Change History: Record changes to proctoring policies, retention rules and privileged access.
+- PRO-SEC-024 — Consent and Lawful Basis Records: Document the applicable lawful basis and required notices or permissions; do not treat a consent checkbox as automatically resolving every legal obligation.
+- PRO-SEC-025 — Privacy-Safe Defaults: Disable optional recording and secondary-camera collection unless the examination policy explicitly enables them.
+
+P. Integrations with MEASUR systems
+
+- PRO-INTG-001 — LMS Integration: Integrate with the existing LMS assessment engine and its authentication model.
+- PRO-INTG-002 — Examination Scheduling: Obtain examination times, durations and permitted attempt windows from the authoritative assessment system.
+- PRO-INTG-003 — Student Registry Integration: Validate enrolment and examination eligibility against authorized institutional records.
+- PRO-INTG-004 — Registrar Integration: Provide the relevant review outcomes and audit references to authorized registrar workflows.
+- PRO-INTG-005 — Assessment Office Integration: Route incident cases to authorized examination and assessment officers.
+- PRO-INTG-006 — Support Ticket Integration: Create technical-support tickets for persistent camera, browser, network or session failures.
+- PRO-INTG-007 — Notification Integration: Send approved email, portal and other configured notifications without exposing sensitive evidence.
+- PRO-INTG-008 — Official Results Protection: Ensure proctoring alerts cannot directly alter official grades or independently invalidate a result.
+- PRO-INTG-009 — Practical Assessment Integration: Support evidence-based practical examinations, demonstrations and competency assessment workflows.
+- PRO-INTG-010 — API and Webhook Contracts: Define authenticated, versioned interfaces and signed or otherwise verifiable event delivery.
+- PRO-INTG-011 — PostgreSQL Integration: Reuse existing authoritative student and assessment records where appropriate; avoid unnecessary duplicate databases.
+- PRO-INTG-012 — Event Reconciliation: Reconcile failed, delayed or duplicated integration events.
+- PRO-INTG-013 — External Video Infrastructure: Support a separately deployed, secure real-time media service when required for multi-camera or live monitoring.
+- PRO-INTG-014 — Integration Health Dashboard: Monitor dependencies and surface failures without exposing secrets or private recordings.
+
+Q. Administration, reporting and analytics
+
+- PRO-ADM-001 — Proctoring Policy Editor: Provide an authorized interface for configuring examination security policies.
+- PRO-ADM-002 — Examination Templates: Save reusable security profiles for common assessment types.
+- PRO-ADM-003 — Device Compatibility Reports: Report supported and unsupported device configurations.
+- PRO-ADM-004 — Session Analytics: Report session starts, completions, interruptions and technical failures.
+- PRO-ADM-005 — Alert Analytics: Track alert volumes, review outcomes and false-positive rates.
+- PRO-ADM-006 — Invigilator Workload Reports: Measure assignments, response times and unresolved cases.
+- PRO-ADM-007 — Evidence Storage Analytics: Monitor media volume, storage utilization and retention operations.
+- PRO-ADM-008 — Connectivity Analytics: Identify recurring network and device problems.
+- PRO-ADM-009 — Audit Reports: Generate access-controlled records for institutional reviews.
+- PRO-ADM-010 — Exportable Reports: Support authorized CSV and PDF exports with appropriate privacy protections.
+- PRO-ADM-011 — Service Cost Monitoring: Track media bandwidth, storage, inference usage and per-exam operating costs.
+- PRO-ADM-012 — Configuration Comparison: Compare security profiles and identify unintended policy differences.
+- PRO-ADM-013 — Feature Rollout Controls: Enable features for selected examination groups before institution-wide deployment.
+- PRO-ADM-014 — Operational Alerts: Notify administrators about failing services, storage pressure and persistent media interruptions.
+- PRO-ADM-015 — Service-Level Monitoring: Track availability, latency and incident resolution times.
+
+R. Testing, deployment and production readiness
+
+- PRO-QA-001 — Unit Tests: Test policy evaluation, event classification, authorization and session-state transitions.
+- PRO-QA-002 — Integration Tests: Test the complete LMS, proctoring and assessment workflow.
+- PRO-QA-003 — SEB Compatibility Tests: Validate supported operating systems, configurations and exam-key verification.
+- PRO-QA-004 — Camera Compatibility Tests: Test integrated webcams, supported USB cameras and secondary-device configurations.
+- PRO-QA-005 — Browser Permission Tests: Test permission denial, revocation and restoration.
+- PRO-QA-006 — Network Interruption Tests: Simulate connection loss, reconnection and incomplete media uploads.
+- PRO-QA-007 — Load Tests: Test concurrent examination sessions, video streams and event processing under realistic workloads.
+- PRO-QA-008 — Soak Tests: Test stability during prolonged examinations.
+- PRO-QA-009 — Security Tests: Test unauthorized access, session replay, expired tokens and evidence isolation.
+- PRO-QA-010 — Recovery Tests: Test application crashes, service restarts and database recovery.
+- PRO-QA-011 — Accessibility Tests: Validate essential candidate workflows using supported assistive technologies.
+- PRO-QA-012 — False-Positive Evaluation: Measure the quality of AI alerts using appropriately governed test datasets.
+- PRO-QA-013 — Retention Tests: Verify that evidence is retained and deleted according to policy.
+- PRO-QA-014 — Migration Safety: Make database changes backward-compatible where feasible and provide tested rollback procedures.
+- PRO-QA-015 — Production Readiness Gate: Require passing automated tests, security review, operational monitoring and documented recovery procedures before release.
+
+---
+
+3. Mandatory technical architecture
+
+Implement the following logical components, reusing existing MEASUR services wherever suitable:
+
+1. LMS integration layer: Connects proctoring to student identity, examinations, scheduling and submission.
+2. Proctoring API: Manages sessions, policy evaluation, events, warnings and review workflows.
+3. Media gateway: Handles authorized live camera, audio and screen streams where required.
+4. Evidence service: Stores approved evidence with encryption, integrity verification, access control and retention enforcement.
+5. AI analysis service: Performs optional, independently scalable analysis of permitted media and telemetry.
+6. Invigilator dashboard: Provides real-time session monitoring, alerts, messaging and review tools.
+7. Incident management module: Manages human findings, candidate explanations, escalation and appeals.
+8. Audit and reporting service: Produces traceable, access-controlled institutional records.
+
+Use PostgreSQL for authoritative structured records. Use object storage for larger recordings and images rather than placing large media blobs directly in ordinary relational tables. Use a supported real-time transport such as WebRTC when necessary for live media, with secure signalling and scoped authorization.
+
+Do not introduce Redis, message queues, a Python service or a separate media server simply for architectural appearance. Add each dependency only when justified by the expected workload, reliability needs and existing codebase.
+
+Minimum data entities
+
+Implement or reuse suitable equivalents of:
+
+- "proctoring_policies"
+- "proctoring_policy_versions"
+- "proctoring_sessions"
+- "proctoring_devices"
+- "proctoring_device_pairings"
+- "proctoring_streams"
+- "proctoring_events"
+- "proctoring_alerts"
+- "proctoring_evidence"
+- "proctoring_evidence_access_logs"
+- "proctoring_incidents"
+- "proctoring_incident_reviews"
+- "proctoring_candidate_responses"
+- "proctoring_accommodations"
+- "proctoring_audit_logs"
+- "proctoring_service_health"
+
+Define foreign keys, indexes, tenant or institutional scope where relevant, retention metadata and suitable uniqueness constraints. Avoid storing duplicate copies of student identity data when a secure reference to the authoritative record is sufficient.
+
+---
+
+4. Required operational workflows
+
+Workflow A — Candidate starts an examination
+
+1. Authenticate the candidate.
+2. Confirm examination eligibility and permitted attempt.
+3. Present the monitoring notice and applicable requirements.
+4. Check the required browser, SEB configuration, cameras, microphone, screen-sharing capability and network.
+5. Verify identity using the configured procedure.
+6. Pair the secondary camera if the examination requires one.
+7. Record successful checks and unresolved limitations.
+8. Admit the candidate only when mandatory requirements are satisfied or an authorized exception is approved.
+9. Start the examination timer using server time.
+10. Monitor session health and save answers through the existing examination engine.
+
+Workflow B — A monitoring event occurs
+
+1. Record the observable event and its timestamp.
+2. Identify the source, relevant session and policy version.
+3. Classify the event as technical, informational or requiring review.
+4. Notify the candidate or invigilator when appropriate.
+5. Preserve relevant evidence only where permitted.
+6. Allow an authorized invigilator to inspect the event.
+7. Record the review outcome and supporting rationale.
+8. Escalate suspected misconduct through the established institutional process.
+9. Preserve the candidate's right to respond and appeal.
+
+Workflow C — A camera or network fails
+
+1. Detect the missing stream or failed heartbeat.
+2. Inform the candidate and invigilator.
+3. Preserve unsent permitted events locally where supported.
+4. Attempt authorized recovery.
+5. Record the interruption duration and whether the stream resumed.
+6. Apply the examination's approved pause or continuation rules.
+7. Escalate unresolved failures to technical support.
+8. Do not automatically label a technical failure as cheating.
+
+Workflow D — Examination review and finalization
+
+1. Close the session after confirmed submission.
+2. Generate the relevant event and evidence timeline.
+3. Route review-worthy incidents to authorized officers.
+4. Allow candidates to submit explanations when applicable.
+5. Record findings, decisions and appeals separately.
+6. Send only authorized outcomes to the appropriate institutional workflow.
+7. Leave official grade approval with the designated academic authority.
+8. Apply evidence retention and deletion rules.
+
+---
+
+5. Definition of done
+
+Do not report the proctoring system as complete until the following are demonstrated:
+
+- Safe Exam Browser integration has been tested against the actual LMS exam workflow.
+- Required primary and secondary cameras work on explicitly supported device configurations.
+- The system detects and records real monitoring failures.
+- Live invigilators can view authorized feeds and act on alerts.
+- Session authentication, evidence authorization and audit trails are enforced server-side.
+- AI-generated alerts are reviewable and do not independently determine misconduct.
+- Candidate accommodations and technical recovery workflows function.
+- Sensitive recordings have documented access, retention and deletion controls.
+- Load and security tests have been executed with documented results.
+- Every implemented feature code maps to real code, tests, configuration or a documented external dependency.
+- Unsupported features are marked as unsupported rather than falsely declared complete.
+- The deployment documentation explains prerequisites, infrastructure costs, operational responsibilities and recovery procedures.
+
+Deliver a feature-to-code implementation matrix, database migrations, API contracts, automated tests, environment configuration examples, deployment instructions and an honest list of any remaining limitations.
+
+Do not merely generate a large frontend dashboard. Build the backend enforcement, actual media flows, integration logic, evidence lifecycle and operational controls required to make the system usable in real examinations.

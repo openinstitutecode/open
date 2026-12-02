@@ -1,0 +1,14 @@
+import { defineService } from '../../kernel/define.js';
+import { need, can, rows, one, count, put, nowIso, audit, pageOf, paged, round, pct, median, percentile, DAY, HOUR, hex, badRequest, conflict, forbidden, notFound, marks, SEV_RANK, newId } from './_b8.js';
+import { ms, iso, pj, j, sha256 } from '../../kernel/util.js';
+
+export default defineService(
+  { code: 'PRO-B8-ADM-035', key: 'b8AdmOpsAlerts', name: "Operational Alert Console", status: 'ui_untested', limitations: "The back end (data gathering, rules and validation) is tested through the API; the console page (public/app/console.html) was NOT opened in a browser." },
+  (ctx) => ({
+
+    async list(p, { state = 'open' } = {}) { need(ctx, p, 'ops.manage', 'admin.console'); const now = ctx.clock.now(); const list = await rows(ctx, 'SELECT a.id,a.kind,a.detail,a.state,a.created_at,k.acked_by,k.note FROM ops_alerts a LEFT JOIN b8_ops_acks k ON k.alert_id=a.id WHERE a.state=$1 ORDER BY a.created_at DESC LIMIT 300', [state]); const rank = { critical: 0, high: 1, medium: 2, low: 3, info: 4 }; return { count: list.length, items: list.map((a) => { const d = pj(a.detail, {}) || {}; return { id: a.id, kind: a.kind, severity: d.severity || 'medium', message: d.message || a.kind, ageMin: Math.round((now - ms(a.created_at)) / 60000), acknowledgedBy: a.acked_by, ackNote: a.note }; }).sort((a, b) => (rank[a.severity] ?? 9) - (rank[b.severity] ?? 9) || b.ageMin - a.ageMin), unacknowledgedCritical: list.filter((a) => ['critical', 'high'].includes((pj(a.detail, {}) || {}).severity) && !a.acked_by).length }; },
+    async acknowledge(p, id, note) { need(ctx, p, 'ops.manage'); const a = await one(ctx, "SELECT id FROM ops_alerts WHERE id=$1 AND state='open'", [id]); if (!a) throw notFound('No open alert with that id'); if (String(note || '').trim().length < 5) throw badRequest('Say what you are doing about it (at least 5 characters)'); if (await one(ctx, 'SELECT 1 AS x FROM b8_ops_acks WHERE alert_id=$1', [id])) throw conflict('Already acknowledged', 'already_acknowledged'); await ctx.db.query('INSERT INTO b8_ops_acks (alert_id,acked_by,note,at) VALUES ($1,$2,$3,$4)', [id, p.userRef, String(note).trim(), nowIso(ctx)]); await audit(ctx, p, 'ops.alert.ack', 'ops_alert', id, {}); return { id, acknowledgedBy: p.userRef }; },
+    /** Resolving needs an acknowledgement first, so every resolved alert shows who took it. */
+    async resolve(p, id, note) { need(ctx, p, 'ops.manage'); const k = await one(ctx, 'SELECT acked_by FROM b8_ops_acks WHERE alert_id=$1', [id]); if (!k) throw conflict('Acknowledge the alert before resolving it', 'not_acknowledged'); if (String(note || '').trim().length < 5) throw badRequest('Say what fixed it'); await ctx.db.query("UPDATE ops_alerts SET state='resolved' WHERE id=$1 AND state='open'", [id]); await audit(ctx, p, 'ops.alert.resolve', 'ops_alert', id, { note }); return { id, state: 'resolved' }; },
+  }),
+);

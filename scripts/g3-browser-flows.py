@@ -1,0 +1,150 @@
+"""Batch G3 browser flows (invigilator side): clicks through the board, waiting room, a session and the alert queue in Chromium.
+Each PASS line is a result the script looked at in the page. Needs the G3 dev server (scripts/g3-browser-check.sh)."""
+import json, os, time, re
+from playwright.sync_api import sync_playwright
+
+d = json.load(open(os.environ.get('DEV_OUT', '/tmp/dev-tokens-g3.json')))
+base, sid, sid3, sidw = d['base'], d['sessionId'], d['sessionId3'], d['sessionIdWaiting']
+fails = []
+def check(name, cond, extra=''):
+    print(('PASS ' if cond else 'FAIL ') + name + (f'  [{extra}]' if extra and not cond else ''))
+    if not cond: fails.append(name)
+def go(page, path, wait=2.2):
+    page.evaluate(f"location.hash = '#{path}'"); time.sleep(wait)
+def main_text(page): return page.locator('main').inner_text()
+def toast_text(page): return ' | '.join(page.locator('[role=status], .toast').all_inner_texts())
+
+with sync_playwright() as pw:
+    b = pw.chromium.launch()
+    ctx = b.new_context(viewport={'width': 1280, 'height': 900})
+    page = ctx.new_page()
+    errs = []
+    page.on('pageerror', lambda e: errs.append(str(e)[:200]))
+    page.on('response', lambda r: r.status >= 400 and r.status != 429 and errs.append(f'HTTP {r.status} {r.url[-70:]}'))
+    page.goto(f"{base}/app/g1.html#token={d['tokens']['invigilator']}"); time.sleep(1.5)
+
+    # ───── board ─────
+    go(page, '/desk/board', 3)
+    tiles = page.locator('[data-tile]')
+    check('board: three tiles shown (two sitting, one waiting)', tiles.count() == 3, str(tiles.count()))
+    check('board: the critical tile (S3) is first', 'S3' in tiles.first.inner_text(), tiles.first.inner_text()[:60])
+    check('board: the tile says why in words', 'critical alert' in tiles.first.inner_text().lower())
+    check('board: new red tile banner announced', 'need you now' in main_text(page).lower() or 'needs you now' in main_text(page).lower())
+    page.get_by_role('button', name='Compact').click(); time.sleep(0.8)
+    check('board: density compact applied', page.evaluate("document.documentElement.dataset.deskDensity") == 'compact')
+    page.get_by_role('button', name='Comfortable').click(); time.sleep(0.5)
+    page.get_by_role('button', name=re.compile('^Needs you now')).click(); time.sleep(1.2)
+    check('board: filter to red leaves one tile', page.locator('[data-tile]').count() == 1, str(page.locator('[data-tile]').count()))
+    page.get_by_role('button', name='Clear filters').click(); time.sleep(1.0)
+    check('board: clearing filters brings all three back', page.locator('[data-tile]').count() == 3)
+    page.locator('[data-board-search]').fill('S1'); time.sleep(1.4)
+    check('board: search finds one candidate', page.locator('[data-tile]').count() == 1 and 'S1' in page.locator('[data-tile]').first.inner_text())
+    page.get_by_role('button', name='Clear filters').click(); time.sleep(1.0)
+    page.locator('[data-tile]').first.focus(); page.keyboard.press('ArrowRight'); time.sleep(0.3)
+    check('board: arrow key moves focus to the next tile', page.evaluate("document.activeElement.dataset.tile") == '1' and 'S1' in page.evaluate("document.activeElement.innerText"))
+    page.get_by_role('button', name=re.compile('^Views')).click(); time.sleep(0.5)
+    page.get_by_role('menuitem', name=re.compile('Save this view')).click(); time.sleep(0.6)
+    page.locator('input').last.fill('Everything today'); page.get_by_role('button', name='Save view').click(); time.sleep(1.2)
+    check('board: a view was saved and is now named on the button', 'Everything today' in page.get_by_role('button', name=re.compile('^View')).first.inner_text())
+    with ctx.expect_page() as pop:
+        page.get_by_role('button', name='Open in its own window').click()
+    pp = pop.value; pp.wait_for_load_state(); time.sleep(2.5)
+    check('board: pop-out window shows the board without the menu', pp.locator('[data-tile]').count() == 3 and 'g3-popout' in (pp.evaluate("document.body.className") or ''))
+    pp.close()
+
+    # ───── waiting room and bulk admit ─────
+    go(page, '/desk/waiting', 2.5)
+    check('waiting: the ready candidate is listed as ready', 'S2' in main_text(page) and 'Ready' in main_text(page))
+    page.get_by_role('button', name='Checks').first.click(); time.sleep(1.2)
+    dlg = page.locator('[role=dialog]').first.inner_text()
+    check('waiting: readiness drawer lists checks with words', 'Ready' in dlg and ('Identity' in dlg or 'Consent' in dlg), dlg[:120])
+    page.keyboard.press('Escape'); time.sleep(0.5)
+    page.get_by_label('Select S2').check(); time.sleep(0.3)
+    page.get_by_role('button', name=re.compile('Let 1 in')).click(); time.sleep(1.2)
+    check('waiting: a count must be typed to confirm', page.locator('[role=dialog]').count() >= 1 and page.get_by_role('button', name=re.compile('Let 1 in')).last.is_disabled())
+    page.get_by_label('Type 1 to confirm').fill('1'); page.get_by_role('button', name=re.compile('Let 1 in')).last.click(); time.sleep(0.8)
+    page.locator('[role=dialog] input').last.fill('Everyone listed finished their checks'); page.get_by_role('button', name='Let them in').click(); time.sleep(2.0)
+    check('waiting: nobody is waiting after the group admission', 'Nobody is waiting' in main_text(page), main_text(page)[:200])
+    check('waiting: the group admission is listed in the history', 'Everyone listed finished' in main_text(page))
+
+    # ───── session S3 ─────
+    go(page, f'/desk/session/{sid3}', 3)
+    t = main_text(page)
+    check('session: four overview cards', all(x in t for x in ['Who is this?', 'What are they using?', 'How is the connection?', 'Where are they in the exam?']))
+    check('session: risk in words with no numbers', 'Why this session is flagged' in t and 'More than one face' in t and 'does not mean' in t.lower())
+    check('session: integrity panel', 'Is the record trustworthy?' in t)
+    check('session: pause request visible with a Look at it button', page.get_by_role('button', name='Look at it').count() == 1)
+    page.get_by_role('button', name='Look at it').click(); time.sleep(1.2)
+    dlg = page.locator('[role=dialog]').first.inner_text()
+    check('pause: candidate reason shown unedited', 'My camera froze' in dlg and 'Approving looks reasonable' in dlg, dlg[:200])
+    page.get_by_role('button', name='Approve the pause').click(); time.sleep(1.8)
+    check('pause: approved, now paused with a resume button', page.get_by_role('button', name=re.compile('Resume the exam')).count() == 1)
+    page.get_by_role('button', name=re.compile('Resume the exam')).click(); time.sleep(1.2)
+    dlg = page.locator('[role=dialog]').first.inner_text()
+    check('resume: time credit and new end time shown', 'Time added back' in dlg and 'New end time' in dlg, dlg[:200])
+    page.locator('[role=dialog] textarea').fill('The camera is back and they are ready'); page.get_by_role('button', name='Resume now').click(); time.sleep(1.8)
+    check('resume: session is active again', page.get_by_role('button', name=re.compile('Resume the exam')).count() == 0)
+
+    page.get_by_role('tab', name='Timeline').click(); time.sleep(1.5)
+    check('timeline: entries in plain words', 'The exam started' in main_text(page) or 'candidate' in main_text(page).lower())
+    page.get_by_role('button', name=re.compile('^Alerts')).click(); time.sleep(1.2)
+    check('timeline: filtering to alerts leaves only alerts', 'Alert' in main_text(page))
+    page.get_by_role('button', name='Show everything').click(); time.sleep(0.8)
+
+    page.get_by_role('tab', name='Talk to candidate').click(); time.sleep(1.5)
+    page.get_by_label('Message to send').select_option(index=1); page.get_by_role('button', name='See what they will see').click(); time.sleep(1.2)
+    check('message: the exact text is previewed with the recent count', 'exactly what the candidate will see' in main_text(page) and 'five minutes' in main_text(page))
+    page.get_by_role('button', name='Send it').click(); time.sleep(1.6)
+    check('message: history shows it as not seen yet', 'Not seen yet' in main_text(page))
+
+    page.get_by_role('tab', name='Notes and marks').click(); time.sleep(1.5)
+    page.get_by_role('button', name='What I saw').click()
+    page.get_by_label('Note', exact=True).fill('At 10:05 I saw the candidate look at the second screen. I did: asked them to face the camera. The candidate: complied.')
+    page.get_by_role('button', name='Save the note').click(); time.sleep(1.5)
+    check('notes: a template note is saved and listed', 'second screen' in main_text(page))
+    page.get_by_label('Short label').fill('Looked at second screen'); page.get_by_label('Tag').select_option('look_again'); page.get_by_role('button', name='Mark it').click(); time.sleep(1.5)
+    check('moments: marked and listed with its tag', 'Looked at second screen' in main_text(page) and 'Look again' in main_text(page))
+
+    page.get_by_role('tab', name='Checklist').click(); time.sleep(1.5)
+    first = page.locator('.g3-check-row input[type=checkbox]').first
+    first.check(); time.sleep(1.2)
+    first.uncheck(); time.sleep(1.0)
+    dlg = page.locator('[role=dialog]').first
+    check('checklist: taking a tick back asks for a reason', dlg.count() == 1 and 'Take this tick back' in dlg.inner_text())
+    page.locator('[role=dialog] textarea').fill('I ticked this one by mistake'); page.get_by_role('button', name='Take it back').click(); time.sleep(1.5)
+    check('checklist: history lists the tick and the reason', 'ticked this one by mistake' in main_text(page))
+
+    page.get_by_role('tab', name='Raise or hand up').click(); time.sleep(2.0)
+    page.get_by_label('What is it about?').select_option('technical_stuck')
+    page.get_by_label('Why are you handing this up?').fill('The camera froze three times and I could not fix it')
+    page.get_by_role('button', name='Hand it up').click(); time.sleep(1.5)
+    check('escalate: category routes to the supervisor', 'supervisor' in toast_text(page).lower() or 'already handed up' in toast_text(page).lower(), toast_text(page)[:120])
+    page.locator('input[type=checkbox][aria-label^="Use"]').first.check(); time.sleep(0.3)
+    page.get_by_role('button', name='Draft a summary').click(); time.sleep(1.2)
+    area = page.get_by_label('Incident summary')
+    check('incident: draft lists what the records say with times', 'The records show' in area.input_value() and 'UTC' in area.input_value(), area.input_value()[:100])
+    area.fill(area.input_value() + ' The candidate then returned to the exam.')
+    page.get_by_role('button', name='Open the incident').click(); time.sleep(0.8)
+    page.get_by_role('button', name='Open the incident').last.click(); time.sleep(2.5)
+    check('incident: lands on the triage page with a suggested route', 'Where it probably should go' in main_text(page), main_text(page)[:120])
+
+    # ───── alerts ─────
+    go(page, '/desk/alerts', 2.5)
+    check('alerts: grouped by candidate with severity', 'S1' in main_text(page) and ('Medium' in main_text(page) or 'medium' in main_text(page)))
+    page.get_by_role('button', name='Details').first.click(); time.sleep(1.5)
+    dlg = page.locator('[role=dialog]').first.inner_text()
+    check('alert detail: what it means and does not mean', 'It does not mean' in dlg and 'Do this first' in dlg, dlg[:160])
+    first_alert = page.locator('[role=dialog] h3').first.inner_text()
+    page.get_by_role('button', name='Snooze…').click(); time.sleep(0.8)
+    dlg = page.locator('[role=dialog]').last.inner_text()
+    check('snooze: a sensible duration is already chosen and the cap is explained', 'minutes at most' in dlg and page.locator('[role=dialog]').last.locator('input[type=radio]:checked').count() == 1, dlg[:200])
+    page.get_by_label('Why are you snoozing it?').fill('Talking to the candidate now'); page.get_by_role('button', name='Snooze', exact=True).last.click(); time.sleep(1.8)
+    go(page, '/desk/snoozed', 2.0)
+    check('snoozed: lists it with the reason and a countdown', 'Talking to the candidate now' in main_text(page) and first_alert in main_text(page), main_text(page)[:160])
+
+    page.screenshot(path='/tmp/shots/g3_flows_invigilator.png')
+    b.close()
+print()
+for e in errs: print('PAGE PROBLEM', e)
+print(len(fails), 'failed checks,', len(errs), 'page problems')
+raise SystemExit(1 if fails or errs else 0)

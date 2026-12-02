@@ -1,0 +1,13 @@
+DROP TABLE IF EXISTS b7_capability_diagnostics; DROP TABLE IF EXISTS b7_live_view_decisions; DROP TABLE IF EXISTS b7_pairing_attempts; DROP TABLE IF EXISTS b7_provider_circuit; DROP TABLE IF EXISTS b7_network_observations;
+DROP TABLE IF EXISTS b7_share_losses; DROP TABLE IF EXISTS b7_perm_recovery; DROP TABLE IF EXISTS b7_clock_samples; DROP TABLE IF EXISTS b7_quality_decisions; DROP TABLE IF EXISTS b7_quality_state;
+DROP TABLE IF EXISTS b7_stream_quality; DROP TABLE IF EXISTS b7_ice_steps; DROP TABLE IF EXISTS b7_ice_probes;
+DROP TABLE IF EXISTS b7_contract_versions; DROP TABLE IF EXISTS b7_webhook_nonces; DROP TABLE IF EXISTS b7_incident_releases; DROP TABLE IF EXISTS b7_receipt_acks; DROP TABLE IF EXISTS b7_launch_tickets;
+DROP TABLE IF EXISTS b7_eligibility_checks; DROP TABLE IF EXISTS b7_schedule_runs; DROP TABLE IF EXISTS b7_students;
+DROP TABLE IF EXISTS b7_provider_calls; DROP TABLE IF EXISTS b7_model_health; DROP TABLE IF EXISTS b7_ai_usage; DROP TABLE IF EXISTS b7_jwks_snapshots; DROP TABLE IF EXISTS b7_pool_samples;
+DROP TABLE IF EXISTS b7_runbooks; DROP TABLE IF EXISTS b7_escalations; DROP TABLE IF EXISTS b7_escalation_levels; DROP TABLE IF EXISTS b7_slos; DROP TABLE IF EXISTS b7_security_playbook_steps; DROP TABLE IF EXISTS b7_key_registry;
+DROP TABLE IF EXISTS b7_restore_runs; DROP TABLE IF EXISTS b7_provenance; DROP TABLE IF EXISTS b7_evidence_derivatives; DROP TABLE IF EXISTS b7_evidence_lifecycle; DROP TABLE IF EXISTS b7_scan_results;
+DROP TABLE IF EXISTS b7_acceptance; DROP TABLE IF EXISTS b7_test_runs; DROP TABLE IF EXISTS b7_authz_baselines;
+DROP TABLE IF EXISTS b7_case_exports; DROP TABLE IF EXISTS b7_appeal_acks; DROP TABLE IF EXISTS b7_incident_suggestions; DROP TABLE IF EXISTS b7_recovery_grants; DROP TABLE IF EXISTS b7_finalization_repairs;
+DROP TABLE IF EXISTS b7_time_credits; DROP TABLE IF EXISTS b7_client_skew; DROP TABLE IF EXISTS b7_expiry_runs;
+DROP TABLE IF EXISTS b7_support_notes; DROP TABLE IF EXISTS b7_support_escalations; DROP TABLE IF EXISTS b7_provider_health; DROP TABLE IF EXISTS b7_alert_routes; DROP TABLE IF EXISTS b7_dependencies;
+DROP TABLE IF EXISTS b7_runbook_runs; DROP TABLE IF EXISTS b7_oncall; DROP TABLE IF EXISTS b7_releases; DROP TABLE IF EXISTS b7_benchmarks;

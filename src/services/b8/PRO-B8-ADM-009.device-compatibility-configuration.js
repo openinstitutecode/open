@@ -1,0 +1,20 @@
+import { defineService } from '../../kernel/define.js';
+import { need, can, rows, one, count, put, nowIso, audit, pageOf, paged, round, pct, median, percentile, DAY, HOUR, hex, badRequest, conflict, forbidden, notFound, marks, SEV_RANK, newId } from './_b8.js';
+import { ms, iso, pj, j, sha256 } from '../../kernel/util.js';
+
+export default defineService(
+  { code: 'PRO-B8-ADM-009', key: 'b8AdmDeviceRules', name: "Device Compatibility Configuration", status: 'ui_untested', limitations: "The back end (data gathering, rules and validation) is tested through the API; the console page (public/app/console.html) was NOT opened in a browser." },
+  (ctx) => ({
+
+    parseAgent(ua) { const s = String(ua || ''); const os = /Windows NT/.test(s) ? 'windows' : /Mac OS X/.test(s) ? 'macos' : /Android/.test(s) ? 'android' : /iPhone|iPad/.test(s) ? 'ios' : /Linux/.test(s) ? 'linux' : 'other'; const pick = (re) => { const m = re.exec(s); return m ? Number(m[1]) : null; }; let browser = 'other', version = null; if (/Edg\//.test(s)) { browser = 'edge'; version = pick(/Edg\/(\d+)/); } else if (/OPR\//.test(s)) { browser = 'opera'; version = pick(/OPR\/(\d+)/); } else if (/Firefox\//.test(s)) { browser = 'firefox'; version = pick(/Firefox\/(\d+)/); } else if (/Chrome\//.test(s)) { browser = 'chrome'; version = pick(/Chrome\/(\d+)/); } else if (/Safari\//.test(s)) { browser = 'safari'; version = pick(/Version\/(\d+)/); } return { browser, version, os }; },
+    async set(p, { browser, os = 'any', minVersion, status, note = '' }) {
+      need(ctx, p, 'config.manage', 'admin.console'); if (!/^[a-z]{3,12}$/.test(String(browser))) throw badRequest('browser invalid'); if (!/^[a-z]{3,10}$/.test(String(os))) throw badRequest('os invalid'); if (!['supported', 'warn', 'blocked'].includes(status)) throw badRequest('status must be supported, warn or blocked'); if (!Number.isInteger(minVersion) || minVersion < 0 || minVersion > 999) throw badRequest('minVersion must be a whole number');
+      const ex = await one(ctx, 'SELECT id FROM b8_device_rules WHERE browser=$1 AND os=$2', [browser, os]); if (ex) await ctx.db.query('UPDATE b8_device_rules SET min_version=$1,status=$2,note=$3,updated_by=$4,updated_at=$5 WHERE id=$6', [minVersion, status, String(note).slice(0, 200), p.userRef, nowIso(ctx), ex.id]); else await put(ctx, 'b8_device_rules', { browser, min_version: minVersion, os, status, note: String(note).slice(0, 200), updated_by: p.userRef, updated_at: nowIso(ctx) }); await put(ctx, 'b8_admin_changes', { actor: p.userRef, area: 'device_rules', target: `${browser}/${os}`, before: ex ? { updated: true } : null, after: { minVersion, status }, note, at: nowIso(ctx) }); return { browser, os, minVersion, status };
+    },
+    /** The rules without a sign-in, for the public browser-help page. */
+    async publicRules() { return rows(ctx, 'SELECT browser,os,min_version,status,note FROM b8_device_rules ORDER BY browser, os'); },
+    async list(p) { need(ctx, p, 'config.manage', 'admin.console', 'report.view'); return rows(ctx, 'SELECT browser,os,min_version,status,note,updated_by,updated_at FROM b8_device_rules ORDER BY browser, os'); },
+    /** Most specific rule wins (browser+os over browser+any). A version below the minimum makes the rule's status "blocked" instead of the stated one. */
+    async evaluate(userAgent) { const a = this.parseAgent(userAgent); const rs = await rows(ctx, 'SELECT * FROM b8_device_rules WHERE browser=$1 AND (os=$2 OR os=$3)', [a.browser, a.os, 'any']); const r = rs.find((x) => x.os === a.os) || rs.find((x) => x.os === 'any'); if (!r) return { ...a, verdict: 'unknown', message: 'No rule for this browser; the standard capability check decides.' }; const old = a.version !== null && a.version < Number(r.min_version); const verdict = old ? 'blocked' : r.status; return { ...a, verdict, rule: { minVersion: Number(r.min_version), status: r.status }, message: old ? `Version ${a.version} is older than the minimum ${r.min_version}. Update the browser.` : r.note || (verdict === 'supported' ? 'Supported' : verdict === 'warn' ? 'Works, but not recommended' : 'Not allowed') }; },
+  }),
+);

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MEASUR Exam Kiosk</title>
+<link rel="stylesheet" href="shell.css">
+</head>
+<body>
+<div id="live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+<div id="alert" class="sr-only" role="alert" aria-live="assertive"></div>
+
+<main id="screen" tabindex="-1">
+  <header class="brand">
+    <span class="logo" aria-hidden="true">M</span>
+    <span id="app-name" class="brand-name">MEASUR Exam Kiosk</span>
+    <span class="brand-spacer"></span>
+    <span id="clock" class="clock" aria-hidden="true"></span>
+    <button id="help-btn" class="link" type="button">Help</button>
+    <button id="exit-btn" class="link link-danger" type="button" hidden>Leave exam</button>
+    <button id="lang" class="link" type="button" aria-label="Change language">EN</button>
+  </header>
+  <section id="panel" class="panel" aria-live="off"></section>
+</main>
+
+<div id="strip" class="strip" hidden role="region" aria-label="Notices"></div>
+
+<div id="dialog-backdrop" class="backdrop" hidden>
+  <div id="dialog" class="dialog" role="dialog" aria-modal="true" tabindex="-1"></div>
+</div>
+
+<div id="shield" class="shield" hidden role="alert"><p id="shield-text"></p></div>
+
+<script src="ks-i18n.js"></script>
+<script src="ks-core.js"></script>
+<script src="ks-screens-start.js"></script>
+<script src="ks-screen-rules.js"></script>
+<script src="ks-screen-check.js"></script>
+<script src="ks-screen-ready.js"></script>
+<script src="ks-screen-running.js"></script>
+<script src="ks-screens-blocked.js"></script>
+<script src="ks-screens-states.js"></script>
+<script src="ks-dialogs.js"></script>
+<script src="ks-app.js"></script>
+</body>
+</html>

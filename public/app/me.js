@@ -1,0 +1,60 @@
+// Candidate hub (PRO-B8-CAN-001 to CAN-034): preparation, help during the exam, and what happens afterwards.
+import { mountConsole } from './ui8.js';
+import { h } from './common.js';
+import { qrNode, gridNode } from './qr-view.js';
+const f = (name, label, o = {}) => ({ name, label, kind: 'text', ...o });
+const sid = f('sid', 'Session id', { in: 'path', required: true }); const iid = f('iid', 'Case id', { in: 'path', required: true });
+const M = ['', 'v1', 'b8', 'me'].join('/'); const ERR = ['NotAllowedError', 'NotFoundError', 'NotReadableError', 'OverconstrainedError', 'SecurityError', 'AbortError'];
+/** Reads what this browser can do; nothing leaves the device except the answer to the check. */
+const equipment = async () => { let hasCamera = false, hasMic = false; try { const d = await navigator.mediaDevices.enumerateDevices(); hasCamera = d.some((x) => x.kind === 'videoinput'); hasMic = d.some((x) => x.kind === 'audioinput'); } catch { /* no access to device list */ } return { userAgent: navigator.userAgent, hasCamera, hasMic, canShareScreen: !!(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia), screenWidth: screen.width, memoryGb: navigator.deviceMemory || 0, canFullscreen: !!document.fullscreenEnabled }; };
+mountConsole({ title: 'My exam', intro: 'Everything here is about your own exam. You can ask for help at any time.', publicOk: true, sections: [
+  { label: 'My exams', path: `${M}/dashboard`, live: true },
+  { label: 'Instructions', path: `${M}/sessions/:sid/instructions`, fields: [sid] },
+  { label: 'I have read the instructions', method: 'POST', path: `${M}/sessions/:sid/instructions/acknowledge`, fields: [sid], button: 'I have read them' },
+  { label: 'What is recorded', path: `${M}/sessions/:sid/disclosure`, fields: [sid] },
+  { label: 'My arrangements', path: `${M}/sessions/:sid/accommodation`, fields: [sid] },
+  { label: 'Identity check', path: `${M}/sessions/:sid/identity`, fields: [sid] },
+  { label: 'Ask for help with my identity check', method: 'POST', path: `${M}/sessions/:sid/identity/help`, fields: [sid, f('kind', 'What do you need', { kind: 'select', options: ['in_person', 'dispute'], required: true }), f('detail', 'Anything we should know', { kind: 'textarea' })], button: 'Ask' },
+  { label: 'Check my equipment', method: 'POST', path: `${M}/sessions/:sid/equipment`, prepare: equipment, fields: [sid], button: 'Check now' },
+  { label: 'Camera problem', method: 'POST', path: `${M}/sessions/:sid/help/camera`, fields: [sid, f('error', 'Message from the browser', { kind: 'select', options: ERR }), f('os', 'My system', { kind: 'select', options: ['windows', 'macos', 'android', 'ios'] })], button: 'Show me what to do' },
+  { label: 'Microphone problem', method: 'POST', path: `${M}/sessions/:sid/help/microphone`, fields: [sid, f('error', 'Message from the browser', { kind: 'select', options: ERR }), f('os', 'My system', { kind: 'select', options: ['windows', 'macos', 'android', 'ios'] })], button: 'Show me what to do' },
+  { label: 'Screen sharing help', path: `${M}/sessions/:sid/help/screen`, fields: [sid, f('browser', 'My browser', { kind: 'select', options: ['chrome', 'edge', 'firefox', 'safari'] })] },
+  { label: 'Check my connection', method: 'POST', path: `${M}/sessions/:sid/network`, fields: [sid, f('rttMs', 'Delay (ms)', { kind: 'number', required: true }), f('downKbps', 'Download (kbps)', { kind: 'number', required: true }), f('upKbps', 'Upload (kbps)', { kind: 'number', required: true }), f('lossPct', 'Lost data (%)', { kind: 'number', required: true })], button: 'Check' },
+  { label: 'Am I ready?', path: `${M}/sessions/:sid/preflight`, fields: [sid] },
+  { label: 'Waiting room', path: `${M}/sessions/:sid/waiting`, live: true, fields: [sid] },
+  { label: 'I am ready', method: 'POST', path: `${M}/sessions/:sid/ready`, fields: [sid], button: 'I am ready' },
+  { label: 'My exam now', path: `${M}/sessions/:sid/status`, live: true, fields: [sid] },
+  { label: 'Messages from staff', path: `${M}/sessions/:sid/warnings`, fields: [sid] },
+  { label: 'Ask for a pause', method: 'POST', path: `${M}/sessions/:sid/pause`, fields: [sid, f('kind', 'Why', { kind: 'select', options: ['technical', 'accessibility', 'welfare'], required: true }), f('reason', 'Tell us what happened', { kind: 'textarea', required: true })], button: 'Ask' },
+  { label: 'Ask for more time', method: 'POST', path: `${M}/sessions/:sid/extension`, fields: [sid, f('minutes', 'Minutes', { kind: 'number', required: true }), f('reason', 'Why', { kind: 'textarea', required: true })], button: 'Ask' },
+  { label: 'My requests', path: `${M}/sessions/:sid/requests`, fields: [sid] },
+  { label: 'I have a problem', method: 'POST', path: `${M}/sessions/:sid/support`, fields: [sid, f('kind', 'Problem', { kind: 'select', options: ['camera', 'microphone', 'screen', 'network', 'browser', 'other'], required: true }), f('detail', 'What happened', { kind: 'textarea', required: true })], button: 'Get help' },
+  { label: 'I lost my connection', path: `${M}/sessions/:sid/reconnect`, live: true, fields: [sid] },
+  { label: 'Is my work saved?', path: `${M}/sessions/:sid/submission`, live: true, fields: [sid] },
+  { label: 'My receipt', path: `${M}/sessions/:sid/receipt`, fields: [sid] },
+  { label: 'What happens next', path: `${M}/sessions/:sid/completion`, fields: [sid] },
+  { label: 'Saved recordings', path: `${M}/sessions/:sid/evidence-status`, fields: [sid] },
+  { label: 'Explain a concern', path: `${M}/incidents/:iid/explanation`, fields: [iid] },
+  { label: 'Send my explanation', method: 'POST', path: `${M}/incidents/:iid/explanation`, submitToken: 'explanation_form', fields: [iid, f('text', 'Your explanation', { kind: 'textarea', required: true })], button: 'Send' },
+  { label: 'Appeal a decision', path: `${M}/incidents/:iid/appeal`, fields: [iid] },
+  { label: 'Send my appeal', method: 'POST', path: `${M}/incidents/:iid/appeal`, submitToken: 'appeal_form', fields: [iid, f('grounds', 'Why the decision was wrong', { kind: 'textarea', required: true })], button: 'Send appeal' },
+  { label: 'Appeal progress', path: `${M}/incidents/:iid/appeal-status`, fields: [iid] },
+  { label: 'Accessibility help', path: `${M}/accessibility` },
+  { label: 'Ask for accessibility support', method: 'POST', path: `${M}/sessions/:sid/accessibility`, fields: [sid, f('detail', 'What you need', { kind: 'textarea', required: true })], button: 'Ask' },
+  { label: 'Second camera: connect my phone', path: `${M}/sessions/:sid/secondary/pairing`, live: true, fields: [sid] },
+  { label: 'Show pairing code', method: 'POST', path: `${M}/sessions/:sid/secondary/pairing`, fields: [sid, f('replace', 'Use a different phone', { kind: 'checkbox' })], button: 'Show pairing code', extra: (d) => (d && d.url ? [h('p', {}, 'Scan this with your phone camera:'), qrNode(d.url, { label: 'Code that connects your phone as the second camera' }), h('p', {}, 'Or open this link on the phone: ', h('code', { id: 'pair-link' }, d.url))] : []), transform: (d) => d },
+  { label: 'Disconnect my phone', method: 'POST', path: `${M}/sessions/:sid/secondary/pairing/remove`, fields: [sid], button: 'Disconnect' },
+  { label: 'Second camera: check its view', path: `${M}/sessions/:sid/secondary/preview`, live: true, fields: [sid], extra: (d) => (d && d.measurement && d.measurement.miniPreview ? [h('p', {}, 'What the phone sees (coarse):'), gridNode(d.measurement.miniPreview.values)] : []), transform: (d) => { if (!d || !d.diagramSvg) return d; const { diagramSvg, ...rest } = d; return rest; } },
+  { label: 'My approved area is in view', method: 'POST', path: `${M}/sessions/:sid/secondary/preview/confirm`, fields: [sid, f('areaVisible', 'I can see my approved area on the phone', { kind: 'checkbox' })], button: 'Confirm' },
+  { label: 'Safe Exam Browser check', path: `${M}/sessions/:sid/seb`, live: true, fields: [sid] },
+  { label: 'Check Safe Exam Browser now', method: 'POST', path: `${M}/sessions/:sid/seb/verify`, fields: [sid], button: 'Check now', prepare: async () => ({}) },
+  { label: 'Open Safe Exam Browser', path: `${M}/sessions/:sid/seb/launch`, fields: [sid] },
+  { label: 'How to install Safe Exam Browser', path: `${M}/sessions/:sid/seb/instructions`, fields: [sid, f('os', 'My system', { kind: 'select', options: ['windows', 'macos', 'ios'], required: true })] },
+  { label: 'I have an emergency', method: 'POST', path: `${M}/sessions/:sid/emergency`, danger: true, fields: [sid, f('kind', 'What kind', { kind: 'select', options: ['medical', 'safety', 'power', 'family', 'other'], required: true }), f('detail', 'Only if you want to tell us (no medical details needed)', { kind: 'textarea' })], button: 'Pause my exam and get help' },
+  { label: 'Emergency status', path: `${M}/sessions/:sid/emergency`, live: true, fields: [sid] },
+  { label: 'I can continue', method: 'POST', path: `${M}/sessions/:sid/emergency/ready`, fields: [sid], button: 'I can continue' },
+  { label: 'Resume my exam', path: `${M}/sessions/:sid/resume`, live: true, fields: [sid] },
+  { label: 'I am ready to continue', method: 'POST', path: `${M}/sessions/:sid/resume`, fields: [sid], button: 'I have read this and I am ready', prepare: async () => ({ understood: true, traits: { screen: `${screen.width}x${screen.height}` } }), transform: (d) => { if (!d || !d.token) return d; const { token, signingKey, expiresAt, ...rest } = d; return rest; } },
+  { label: 'Privacy information', path: '/v1/b8/public/privacy-info' },
+  { label: 'Which browsers work', path: '/v1/b8/public/browser-help' },
+] });

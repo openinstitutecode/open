@@ -1,0 +1,38 @@
+/* MEASUR Proctoring frontend, Batch G1: public pages. */
+.public-hero {
+  padding: var(--s-6) 0;
+}
+.check-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: var(--s-3);
+}
+.check-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+}
+.status-banner-live {
+  scroll-margin-top: var(--s-6);
+}
+.glossary-term {
+  border-bottom: 1px dotted var(--muted);
+  cursor: help;
+}
+.help-search {
+  max-width: 560px;
+}
+.help-article {
+  max-width: 68ch;
+  line-height: 28px;
+}
+
+.help-article { line-height: 1.55; max-width: 68ch; }
+.help-search { max-width: 480px; }
+
+.faq-item summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+.faq-item[open] summary { margin-bottom: 8px; }
+.expect-list { list-style: none; padding: 0; margin: 0; }

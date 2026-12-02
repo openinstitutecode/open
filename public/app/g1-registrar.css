@@ -1,0 +1,26 @@
+/* MEASUR Proctoring frontend, Batch G1: registrar styles. Shared table and card styles cover this module. */
+.registrar-note {
+  color: var(--muted);
+}
+.outcome-summary {
+  display: grid;
+  gap: var(--s-4);
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+.delivery-line {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-3) 0;
+  border-bottom: 1px solid var(--line);
+}
+.delivery-line:last-child {
+  border-bottom: 0;
+}
+@media print {
+  .app-nav,
+  .app-top,
+  .pager {
+    display: none;
+  }
+}

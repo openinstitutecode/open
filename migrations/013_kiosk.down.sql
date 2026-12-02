@@ -1,0 +1,13 @@
+DROP TABLE IF EXISTS kiosk_watchdog_alerts;
+DROP TABLE IF EXISTS kiosk_policy_overrides;
+DROP TABLE IF EXISTS kiosk_releases;
+DROP TABLE IF EXISTS kiosk_blocklist_versions;
+DROP TABLE IF EXISTS kiosk_commands;
+DROP TABLE IF EXISTS kiosk_pin_attempts;
+DROP TABLE IF EXISTS kiosk_exam_pins;
+DROP TABLE IF EXISTS kiosk_exit_tokens;
+DROP TABLE IF EXISTS kiosk_chain_records;
+DROP TABLE IF EXISTS kiosk_chain_heads;
+DROP TABLE IF EXISTS kiosk_preflight_reports;
+DROP TABLE IF EXISTS kiosk_instances;
+DROP TABLE IF EXISTS kiosk_tickets;
