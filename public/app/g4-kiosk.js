@@ -2,7 +2,7 @@
 //   candidate  → get the program, open the exam in it, see that it is running
 //   invigilator / supervisor → see every candidate's program at a glance and act on one candidate
 //   admin → program releases, prohibited-program list, exit PIN per exam, per-exam rules
-// NOT RUN IN A BROWSER AGAINST A LIVE SERVER YET. Written against the helper signatures in g1-ui.js / g1-core.js and the endpoints in routes-kiosk.js.
+// Browser pages smoke-tested against seeded EX1 data. Native Electron handoff, signed installers, and OS lockdown still need platform-specific testing.
 import { h, route, api, fmt, mount, poll, parseHash } from './g1-core.js';
 import { pageHead, card, chip, button, banner, empty, stat, table, toast, toastError, confirmDialog, promptDialog, modal, copyButton, announce } from './g1-ui.js';
 import { examPicker, withLoading } from './g3-kit.js';

@@ -23,7 +23,7 @@ Then see `docs/K1-KIOSK-NATIVE-BUILD.md`. Keep `native-build.log` and `native-ve
 
 ## Also untested
 - `kiosk/src/renderer/ks-i18n.js`: the Kiswahili wording is a draft and has not been reviewed by a native speaker.
-- `public/app/g4-kiosk.js`: the three new web screens (candidate, invigilator, admin) have not been opened in a browser against a live server. They pass the project's static UX audits and use only helper signatures that were read from the source.
+- `public/app/g4-kiosk.js`: candidate setup, invigilator fleet and admin setup screens have been smoke-tested against seeded EX1 data in a live browser session. This proves only that the browser pages render; no signed installer release is published, and Electron handoff/native lockdown has not been exercised on Windows or macOS.
 
 ## Checklist for the first real Windows run (K1d)
 1. `native-build.log` ends without errors under MSVC; `native-verify.json` lists every Windows function.

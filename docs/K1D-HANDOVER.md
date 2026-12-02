@@ -31,6 +31,6 @@ Built on K1c. Scope: review of the proctoring service + kiosk, Windows defects, 
 ## Still open (be honest in integration)
 1. **Windows has never run the code.** Use the checklist in `kiosk/UNTESTED-WINDOWS.md`. Items 2, 3 and 6 there are the likeliest surprises.
 2. Kiosk modules still without tests: `vpn-detect`, `usb-monitor` (only the new fallback), `media-lock`, `accessibility`, and the main-process guards (clipboard, capture, display, focus, shortcut, webview, network, window-manager). A first attempt to write these was interrupted; they are the next batch.
-3. macOS addon never built; Swahili strings unreviewed; `g4-kiosk.js` screens never opened in a live browser (see K1 handover).
+3. macOS addon never built; Swahili strings unreviewed. The G4 browser screens now render against seeded EX1 data, but the Electron protocol handoff, published installer, and native lockdown still need platform testing.
 4. The module-scan rule now trusts any valid Authenticode signature. A malicious DLL signed with a purchased certificate would pass; the pinned-signer option remains the strict route.
 5. The B8 UX audits are static heuristics; real screen-reader and slow-network checks are still manual.
