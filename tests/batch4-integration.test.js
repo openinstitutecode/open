@@ -26,6 +26,25 @@ async function withPortal(x, over = {}) {
 }
 const login = async (url, body) => (await fetch(url + '/login', { method: 'POST', body: JSON.stringify(body) })).json();
 
+test('Vercel Web Analytics is injected into production HTML only (PRO-INTG-ANALYTICS)', async (x) => {
+  const previous = process.env.VERCEL;
+  x.after(() => { if (previous === undefined) delete process.env.VERCEL; else process.env.VERCEL = previous; });
+  const t = await boot(); x.after(t.close);
+  delete process.env.VERCEL;
+  const local = await t.api('GET', '/app/g1.html');
+  assert.equal(local.status, 200);
+  assert.equal(local.body.includes('/_vercel/insights/script.js'), false);
+  process.env.VERCEL = '1';
+  const production = await t.api('GET', '/app/g1.html');
+  assert.equal(production.status, 200);
+  assert.ok(production.body.includes('/app/vercel-analytics-init.js'));
+  assert.ok(production.body.includes('/_vercel/insights/script.js'));
+  assert.match(production.headers.get('content-security-policy'), /script-src 'self'/);
+  const bootstrap = await t.api('GET', '/app/vercel-analytics-init.js');
+  assert.equal(bootstrap.status, 200);
+  assert.match(bootstrap.body, /window\.va/);
+});
+
 test('OIDC: RS256 tokens from the portal are verified against its JWKS; wrong key, HS256 confusion and disabled HS256 are refused (PRO-ID-001)', async (x) => {
   const { t, portal, url } = await withPortal(x);
   assert.equal((await t.ctx.svc.portalAuth.refreshKeys()).keys, 1);
