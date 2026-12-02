@@ -392,17 +392,10 @@ export function buildRoutes(ctx) {
   const APP_CSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
   const APP_HEADERS = { 'content-security-policy': APP_CSP, 'permissions-policy': 'camera=(self), microphone=(self), display-capture=(self), fullscreen=(self), geolocation=()', 'cache-control': 'no-cache' };
   const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', woff2: 'font/woff2', svg: 'image/svg+xml' };
-  const VERCEL_ANALYTICS_TAGS = '<script defer src="/app/vercel-analytics-init.js"></script><script defer src="/_vercel/insights/script.js"></script>';
   const serve = async (name) => {
     const m = /^([a-z0-9-]+)\.(html|js|css|woff2|svg)$/.exec(name); if (!m) throw notFound('No such file');
     const { readFile } = await import('node:fs/promises'); const { fileURLToPath } = await import('node:url');
-    try {
-      const file = await readFile(fileURLToPath(new URL(`../../public/app/${name}`, import.meta.url)));
-      const raw = m[2] === 'html' && process.env.VERCEL === '1'
-        ? Buffer.from(file.toString('utf8').replace('</head>', `${VERCEL_ANALYTICS_TAGS}</head>`))
-        : file;
-      return { raw, contentType: TYPES[m[2]], headers: m[2] === 'woff2' ? { ...APP_HEADERS, 'cache-control': 'public, max-age=604800, immutable' } : APP_HEADERS };
-    } catch { throw notFound('No such file'); }
+    try { return { raw: await readFile(fileURLToPath(new URL(`../../public/app/${name}`, import.meta.url))), contentType: TYPES[m[2]], headers: m[2] === 'woff2' ? { ...APP_HEADERS, 'cache-control': 'public, max-age=604800, immutable' } : APP_HEADERS }; } catch { throw notFound('No such file'); }
   };
   add('GET', '/app/:file', { auth: 'public', rate: 'static' }, async (x) => serve(String(x.params.file)));
   add('GET', '/app', { auth: 'public' }, async () => serve('index.html'));

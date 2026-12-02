@@ -26,23 +26,21 @@ async function withPortal(x, over = {}) {
 }
 const login = async (url, body) => (await fetch(url + '/login', { method: 'POST', body: JSON.stringify(body) })).json();
 
-test('Vercel Web Analytics is injected into production HTML only (PRO-INTG-ANALYTICS)', async (x) => {
-  const previous = process.env.VERCEL;
-  x.after(() => { if (previous === undefined) delete process.env.VERCEL; else process.env.VERCEL = previous; });
+test('Vercel Web Analytics is bootstrapped on every static app page without breaking the local preview (PRO-INTG-ANALYTICS)', async (x) => {
   const t = await boot(); x.after(t.close);
-  delete process.env.VERCEL;
-  const local = await t.api('GET', '/app/g1.html');
-  assert.equal(local.status, 200);
-  assert.equal(local.body.includes('/_vercel/insights/script.js'), false);
-  process.env.VERCEL = '1';
-  const production = await t.api('GET', '/app/g1.html');
-  assert.equal(production.status, 200);
-  assert.ok(production.body.includes('/app/vercel-analytics-init.js'));
-  assert.ok(production.body.includes('/_vercel/insights/script.js'));
-  assert.match(production.headers.get('content-security-policy'), /script-src 'self'/);
+  const pages = fs.readdirSync(new URL('../public/app/', import.meta.url)).filter((name) => name.endsWith('.html'));
+  for (const page of pages) {
+    const response = await t.api('GET', `/app/${page}`);
+    assert.equal(response.status, 200, page);
+    assert.ok(response.body.includes('/app/vercel-analytics-init.js'), page);
+    assert.equal(response.body.includes('/_vercel/insights/script.js'), false, page);
+    assert.match(response.headers.get('content-security-policy'), /script-src 'self'/, page);
+  }
   const bootstrap = await t.api('GET', '/app/vercel-analytics-init.js');
   assert.equal(bootstrap.status, 200);
   assert.match(bootstrap.body, /window\.va/);
+  assert.match(bootstrap.body, /_vercel\/insights\/script\.js/);
+  assert.match(bootstrap.body, /\.v0\.build/);
 });
 
 test('OIDC: RS256 tokens from the portal are verified against its JWKS; wrong key, HS256 confusion and disabled HS256 are refused (PRO-ID-001)', async (x) => {
